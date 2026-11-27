@@ -24,6 +24,7 @@
     "log": "node --import tsx scripts/build-log.ts",
     "mutate": "node --import tsx scripts/mutate.ts",
     "measure": "node --import tsx scripts/measure.ts",
+    "trace": "node --import tsx scripts/build-trace.ts",
     "gate": "node --import tsx litmus-gate/src/cli.ts",
     "gate:build": "esbuild litmus-gate/src/cli.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=litmus-gate/dist/cli.js",
     "gate:smoke": "npm run gate:build && node --import tsx litmus-gate/scripts/smoke.ts"
