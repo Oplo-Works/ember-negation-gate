@@ -11,3 +11,4 @@
 | 2026-11-27 | Day 1 | `--live --case case-001` smoke (G1) | `muse-ember-1.0` | 1 | 3,169 | $0.0014 | $0.0084 | $9.9916 | `build/results/ember-smoke/meta-muse-ember-1.0-low-2026-11-27T12-29-09-230Z.json` (`$0.0013984`, `correct-pass`, 9/9 verified) |
 | 2026-11-27 | Day 1 | 50-case non-agentic baseline (G2/G3) | `muse-ember-1.0` | 50 | 3,871 | $0.0490 | $0.0574 | $9.9426 | `build/results/ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json` (`$0.0490441`, 47/50 agreement) |
 | 2026-11-27 | Day 1 | 5-case agentic spot-check | `muse-ember-1.0` | 5 | 8,165 | $0.0071 | $0.0646 | $9.9354 | `build/results/ember-agentic-spot/meta-muse-ember-1.0-low-agentic-2026-11-27T12-30-09-092Z.json` (`$0.0071476`, 5/5 agreement) |
+| 2026-11-27 | Day 2 | Deterministic second pass + unit tests + 5-case tuning check | none (offline) | 0 | 0 | $0.0000 | $0.0646 | $9.9354 | `negation-gate.ts`, `case-split.ts`, `harness.ts`, `negation-gate.test.ts` |

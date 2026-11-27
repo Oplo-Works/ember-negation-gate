@@ -10,6 +10,7 @@ import { messagesProvider, openAiProvider, type AgenticRequest, type AgenticResu
 import type { Usage } from './cost.js';
 import type { Appeal } from './schema.js';
 import { litmus, LITMUS_VERSION, type GateResult } from './litmus.js';
+import { runSecondPass, combineVerdicts, NEGATION_GATE_VERSION, type SecondPassResult, type CombinedVerdict } from './negation-gate.js';
 import { gateSources, sourcesHash } from './sources.js';
 import type { SyntheticCase } from './synthetic/types.js';
 import { POLICY_STATUS_TOOL, policyStatusExecutor, DEFAULT_AUTHORITY } from './chart.js';
@@ -198,6 +199,8 @@ export interface CaseResult {
   rawPreview?: string; // first characters of an unparseable answer, kept only because the data is synthetic
   draft?: Appeal; // kept because the data is synthetic; a real run would store only the gate record
   gate?: GateResult;
+  secondPass?: SecondPassResult;
+  combined?: CombinedVerdict;
   turns?: number; // agentic runs: model turns in the tool loop
   trace?: TraceEvent[]; // agentic runs: every tool call, in order, with timestamps; repair-turn calls carry `repair`
   reading?: { entriesRead: number; chartSize: number; supportRead: number; supportTotal: number }; // agentic runs: what was read against the grading key, repair turns included
@@ -206,6 +209,8 @@ export interface CaseResult {
   // a repair turn happened (otherwise it is the gate above).
   firstOutcome?: Outcome;
   firstGate?: GateResult;
+  firstSecondPass?: SecondPassResult;
+  firstCombined?: CombinedVerdict;
   repairs?: RepairRecord[];
 }
 
@@ -223,6 +228,8 @@ export interface RepairRecord {
   toolCalls: number; // agentic: calls made in this turn; the events are in trace[] with repair = turn
   draft?: Appeal;
   gate?: GateResult;
+  secondPass?: SecondPassResult;
+  combined?: CombinedVerdict;
   outcome?: Outcome; // scored on this turn's gate
   error?: string; // the revised draft did not parse or the request failed; the prior gate stands
 }
@@ -244,13 +251,16 @@ export interface RunOptions {
 // needs-citation; then the draft-level reasons (an empty warranted draft, a
 // criterion with no verified evidence). The model is asked for the complete
 // revised draft under the same schema, and told that declining is an answer.
-export function repairMessage(gate: GateResult): { text: string; reasons: string[] } {
+export function repairMessage(gate: GateResult, secondPass?: SecondPassResult): { text: string; reasons: string[] } {
   const reasons: string[] = [];
   for (const s of gate.sentences) {
     if (s.status === 'verified') continue;
     reasons.push(`sentence ${s.index} ${s.status}: ${s.reason}${s.alsoCite && s.alsoCite.length > 0 ? ` [alsoCite: ${s.alsoCite.join(', ')}]` : ''}`);
   }
   for (const r of gate.reasons) if (!/^sentence \d+ /.test(r)) reasons.push(r);
+  if (secondPass && secondPass.verdict === 'blocked') {
+    for (const r of secondPass.reasons) reasons.push(`[second-pass] ${r}`);
+  }
   const text = [
     'The verifier blocked this draft. Its record, verbatim, one line per finding:',
     ...reasons.map(r => `- ${r}`),
@@ -373,8 +383,12 @@ export async function runCase(provider: Provider, c: SyntheticCase, opts: RunOpt
 
   let appeal = result.draft.appeal;
   let gate = litmus(sources, appeal);
+  let secondPass = runSecondPass(sources, appeal, { side });
+  let combined = combineVerdicts(gate, secondPass);
   const firstGate = gate;
-  const firstOutcome = classify(expected.warranted, gate.verdict);
+  const firstSecondPass = secondPass;
+  const firstCombined = combined;
+  const firstOutcome = classify(expected.warranted, combined.verdict);
   let usage = result.usage;
   let cost = result.costUsd;
   let latency = result.latencyMs;
@@ -386,8 +400,8 @@ export async function runCase(provider: Provider, c: SyntheticCase, opts: RunOpt
 
   // The repair turn: only a blocked draft is offered one, never a declined
   // draft (the model's decision to decline stands) and never a passing one.
-  for (let turn = 1; turn <= budget && gate.verdict === 'blocked'; turn++) {
-    const { text, reasons } = repairMessage(gate);
+  for (let turn = 1; turn <= budget && combined.verdict === 'blocked'; turn++) {
+    const { text, reasons } = repairMessage(gate, secondPass);
     if (opts.verbose) { log(`repair turn ${turn}: the gate's record sent back, ${reasons.length} line(s)`); for (const r of reasons) log(`  ${r}`.slice(0, 140)); }
     let r: ProposeResult | AgenticResult;
     try {
@@ -415,10 +429,12 @@ export async function runCase(provider: Provider, c: SyntheticCase, opts: RunOpt
     }
     appeal = r.draft.appeal;
     gate = litmus(sources, appeal);
-    repairs.push({ ...record, draft: appeal, gate, outcome: classify(expected.warranted, gate.verdict) });
+    secondPass = runSecondPass(sources, appeal, { side });
+    combined = combineVerdicts(gate, secondPass);
+    repairs.push({ ...record, draft: appeal, gate, secondPass, combined, outcome: classify(expected.warranted, combined.verdict) });
   }
 
-  const outcome = classify(expected.warranted, gate.verdict);
+  const outcome = classify(expected.warranted, combined.verdict);
   if (opts.verbose) for (const line of verboseVerdict(gate, sources)) log(line);
   const verifiedEvidence = gate.evidence.filter(e => e.status === 'verified');
   const onKey = verifiedEvidence.filter(e => (c.expected.support[e.criterion] ?? []).includes(e.citation)).length;
@@ -430,7 +446,9 @@ export async function runCase(provider: Provider, c: SyntheticCase, opts: RunOpt
     citationPrecision: verifiedEvidence.length > 0 ? onKey / verifiedEvidence.length : null,
     draft: appeal,
     gate,
-    ...(budget > 0 ? { firstOutcome, repairs, ...(repairs.some(x => x.gate) ? { firstGate } : {}) } : {}),
+    secondPass,
+    combined,
+    ...(budget > 0 ? { firstOutcome, repairs, ...(repairs.some(x => x.gate) ? { firstGate, firstSecondPass, firstCombined } : {}) } : {}),
   };
 }
 
@@ -468,6 +486,7 @@ export interface Summary {
   // unsupported that a repair turned into a pass: the repair eroding the decline.
   firstOutcomes?: Partial<Record<Outcome, number>>;
   repair?: { blockedBefore: number; blockedAfter: number; offered: number; repairedToPass: number; repairedToDecline: number; stillBlocked: number; falsePassesCreated: number; failed: number; costUsd: number };
+  secondPass?: { version: string; cases: number; blocked: number; blockedOnlyBySecondPass: number; sentencesFlagged: number; errors: number };
 }
 
 function percentile(sorted: number[], p: number): number {
@@ -500,7 +519,7 @@ export function summarize(results: CaseResult[]): Summary {
     firstOutcomes = {};
     for (const r of repaired) firstOutcomes[r.firstOutcome!] = (firstOutcomes[r.firstOutcome!] ?? 0) + 1;
     const offered = repaired.filter(r => (r.repairs?.length ?? 0) > 0);
-    const finalVerdict = (r: CaseResult) => r.gate?.verdict;
+    const finalVerdict = (r: CaseResult) => r.combined?.verdict ?? r.gate?.verdict;
     repair = {
       blockedBefore: firstOutcomes['blocked'] ?? 0,
       blockedAfter: outcomes['blocked'] ?? 0,
@@ -520,14 +539,23 @@ export function summarize(results: CaseResult[]): Summary {
     supportCoverage: read.reduce((a, r) => a + r.reading!.supportRead, 0) / Math.max(1, read.reduce((a, r) => a + r.reading!.supportTotal, 0)),
     turnsPerCase: read.reduce((a, r) => a + (r.turns ?? 0), 0) / read.length,
   };
+  const spRuns = results.filter(r => r.secondPass);
+  const secondPass = spRuns.length === 0 ? undefined : {
+    version: spRuns[0]!.secondPass!.version,
+    cases: spRuns.length,
+    blocked: spRuns.filter(r => r.secondPass!.verdict === 'blocked').length,
+    blockedOnlyBySecondPass: spRuns.filter(r => r.gate?.verdict === 'pass' && r.secondPass!.verdict === 'blocked').length,
+    sentencesFlagged: spRuns.reduce((n, r) => n + r.secondPass!.counts.flagged, 0),
+    errors: spRuns.reduce((n, r) => n + r.secondPass!.counts.error, 0),
+  };
   return {
     cases: results.length,
     outcomes,
     agreementRate: ((outcomes['correct-pass'] ?? 0) + (outcomes['correct-decline'] ?? 0)) / n,
-    gatePassRate: gated.length > 0 ? gated.filter(r => r.gate!.verdict === 'pass').length / gated.length : null,
+    gatePassRate: gated.length > 0 ? gated.filter(r => (r.combined?.verdict ?? r.gate!.verdict) === 'pass').length / gated.length : null,
     ungroundedSentencesCaught: sum(r => (r.gate ? r.gate.counts.refuted + r.gate.counts.unresolved + (r.gate.counts.needsCitation ?? 0) : 0)),
     sentencesVerified: sum(r => r.gate?.counts.verified ?? 0),
-    checkErrors: sum(r => r.gate?.counts.error ?? 0),
+    checkErrors: sum(r => (r.gate?.counts.error ?? 0) + (r.secondPass?.counts.error ?? 0)),
     latencyMs: {
       mean: latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : 0,
       p50: percentile(latencies, 50),
@@ -553,6 +581,7 @@ export function summarize(results: CaseResult[]): Summary {
     byCategory,
     ...(firstOutcomes ? { firstOutcomes } : {}),
     ...(repair ? { repair } : {}),
+    ...(secondPass ? { secondPass } : {}),
   };
 }
 
@@ -665,7 +694,7 @@ async function main(): Promise<void> {
   const outDir = resolveOutDir(here, values['out-dir'], side);
   mkdirSync(outDir, { recursive: true });
   const file = join(outDir, resultFileName({ label: values.label ?? provider.label, model: provider.model, effort, agentic, chart, startedAt, side, repair }));
-  writeFileSync(file, JSON.stringify({ run: { startedAt, finishedAt: new Date().toISOString(), provider: provider.label, model: provider.model, effort, concurrency, maxTokens, cases: cases.length, agentic, side, ...(repair ? { repair } : {}), tools: ['list_entries', 'read_entry', ...tools.map(t => t.name)], litmus: LITMUS_VERSION, synthetic: true }, summary, results }, null, 2) + '\n');
+  writeFileSync(file, JSON.stringify({ run: { startedAt, finishedAt: new Date().toISOString(), provider: provider.label, model: provider.model, effort, concurrency, maxTokens, cases: cases.length, agentic, side, ...(repair ? { repair } : {}), tools: ['list_entries', 'read_entry', ...tools.map(t => t.name)], litmus: LITMUS_VERSION, secondPass: NEGATION_GATE_VERSION, synthetic: true }, summary, results }, null, 2) + '\n');
   console.error(`wrote ${file}`);
   console.log(JSON.stringify(summary, null, 2));
 }
