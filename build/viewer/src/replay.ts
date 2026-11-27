@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // Replay logic for the judge-facing viewer: pure functions over a results
 // file and the synthetic case it was run on. No DOM here, so the tests run
 // under node and the page is a thin renderer over `stateAt`.

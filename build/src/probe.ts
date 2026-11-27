@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // Probe for three roadmap assumptions on muse-ember-1.0, Nov 27, 2026:
 //   1. how many reasoning tokens a realistic appeal prompt spends at each effort
 //   2. whether output_config.format with a flat JSON schema is honored

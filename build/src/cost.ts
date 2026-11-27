@@ -1,9 +1,13 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // List prices per 1M tokens, USD, read from dev.meta.ai/docs/pricing-rate-limits
-// and the Baseten and Fireworks model pages on Oct 26, 2026. Thinking tokens
-// are already counted inside output_tokens by the Meta API, so they are not
-// billed twice here; they are kept in usage for the results table. Meta
-// publishes no cache-write price, so cache writes bill at the input rate and
-// are tracked separately so the assumption is visible in every result.
+// and the Baseten and Fireworks model pages on Oct 26, 2026. We assume
+// thinking_tokens are already counted inside output_tokens by the Meta API
+// (consistent with outputTokens >= thinkingTokens across all 68 Ember records,
+// though not separately invoiced in API responses), so costUsd() does not add
+// a separate thinking charge; thinkingTokens are kept in usage for sensitivity
+// accounting (see docs/TRACE.md). Meta publishes no cache-write price, so cache
+// writes bill at the input rate and are tracked separately so the assumption is
+// visible in every result.
 export interface Price {
   input: number;
   cachedInput: number;
@@ -24,7 +28,7 @@ export interface Usage {
   inputTokens: number; // uncached, non-cache-write input, as the API reports it
   cachedInputTokens: number; // read from cache
   cacheWriteTokens: number; // written to cache on this call
-  outputTokens: number; // includes thinking
+  outputTokens: number; // assumed to include thinking (see sensitivity in docs/TRACE.md)
   thinkingTokens: number;
 }
 

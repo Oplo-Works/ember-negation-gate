@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isAbsolute, join, resolve } from 'node:path';

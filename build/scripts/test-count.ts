@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // The test count the documents state, taken from the suite itself. `npm run log`
 // writes it between markers in README.md (2.8 Reproducibility) and
 // build/README.md; tests/test-count.test.ts fails when a stated count differs.

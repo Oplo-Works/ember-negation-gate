@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // Live smoke test of the provider seam: one synthetic denial through each
 // configured Messages-protocol host, in parallel. Costs a few cents. Prints
 // usage and the parse verdict, never the draft text, and exits non-zero when

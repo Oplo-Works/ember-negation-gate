@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // One test call to muse-ember-1.0 on the Meta Model API through the Anthropic
 // SDK with only the base URL, token, and model name changed.
 //

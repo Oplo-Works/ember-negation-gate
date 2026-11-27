@@ -5,6 +5,7 @@
 // 3.8 Flash TTS (`gemini-3.8-flash-tts`) Voice Design + `speech_metadata.style`
 // and encoded with `ffmpeg`.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
@@ -137,6 +138,11 @@ class GeminiTtsRotator {
   constructor(pool: GeminiKeyEntry[], ffmpeg: string) {
     this.pool = pool;
     this.ffmpeg = ffmpeg;
+    if (pool[0]?.name === 'GEMINI_API_KEY') {
+      const seedVoice = process.env['EMBER_DEMO_VOICE_ID']?.trim() || 'voice_u8xntfvxhr9o';
+      this.voiceIds.set(0, seedVoice);
+      this.usedVoices.push({ keyName: pool[0].name, voiceId: seedVoice });
+    }
   }
 
   private async ensureVoice(i: number): Promise<string> {
@@ -203,6 +209,9 @@ class GeminiTtsRotator {
         });
         const bodyText = await res.text();
         if (!res.ok) {
+          if (res.status === 400 || res.status === 404) {
+            this.voiceIds.delete(i);
+          }
           const err = new Error(`Interactions HTTP ${res.status} (${entry.name}): ${bodyText.slice(0, 240)}`) as Error & { status?: number };
           err.status = res.status;
           throw err;
@@ -301,11 +310,15 @@ async function recordHtmlScene(browser: Browser, workDir: string, name: string, 
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir: workDir, size: { width: 1920, height: 1080 } } });
   const page = await ctx.newPage();
   await page.goto(`file:///${htmlPath.replace(/\\/g, '/')}`, { waitUntil: 'load' });
-  await page.waitForTimeout(Math.ceil((minSec + 1.2) * 1000));
+  await page.waitForTimeout(Math.ceil((minSec + 2.5) * 1000));
   const video = page.video()!;
   await page.close();
   await ctx.close();
   return await video.path();
+}
+
+function sha256Upper(file: string): string {
+  return createHash('sha256').update(readFileSync(file)).digest('hex').toUpperCase();
 }
 
 async function main(): Promise<void> {
@@ -334,29 +347,29 @@ async function main(): Promise<void> {
       {
         id: '01-hook',
         narration:
-          'When health insurers deny claims automatically, LITMUS v1.7 blocks fabricated numbers and quotes with zero misses: 8,602 of 8,602 hard corruptions caught. But it caught 0 of 2,382 negation and pronoun flips. Drop one word "not", and LITMUS still passes it. Ember Negation Gate closes that blind spot with a deterministic second pass on Muse Ember: 93.0 percent held-out soft detection, and 2.8 percent held-out, or 1.2 percent across all 50 cases, false rejections.',
+          'Ember Negation Gate forks James Rosing\'s Apache-2.0 LITMUS benchmark, ports it to Muse Ember, and adds a new deterministic second pass. LITMUS v1.7 caught 8,602 of 8,602 hard fabrications, yet 0 of 2,382 negation and pronoun flips. Drop one word "not", and it passes. Our second pass catches 93 of 100 held-out injected corruptions — moving soft detection from 0 to 88 to 93 percent — at 2.8 percent sentence or 2 of 10 draft held-out false rejections, sending blocked drafts to physician review.',
         run: async (br, dir, minSec) => {
           const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CARD_BASE_CSS}</style></head><body><div class="wrap">
             <div>
-              <div class="eyebrow">Ember Negation Gate · Muse Ember (muse-ember-1.0) · Administrative Appeal Verification</div>
-              <h1>The Missing "Not": Closing a 0 / 2,382 Verification Blind Spot</h1>
-              <p class="sub">LITMUS v1.7 catches 8,602 / 8,602 hard fabrications — yet passes every dropped negation or swapped pronoun because every quoted token still exists in the chart.</p>
+              <div class="eyebrow">Ember Negation Gate · Muse Ember (muse-ember-1.0) · Apache-2.0 Fork of LITMUS v1.7</div>
+              <h1>The Missing "Not": Moving Soft Detection from 0% to 88–93%</h1>
+              <p class="sub">Ember generates drafts; deterministic LITMUS v1.7 + Second Pass v1.1 (877 lines) only verify and route blocked packets to human physician review.</p>
               <div class="grid2">
                 <div class="card warn">
-                  <div class="big red">8,602 / 8,602 <span style="font-size:38px;color:#97A1AB">vs</span> 0 / 2,382</div>
-                  <div class="lbl">Published LITMUS v1.7: 100% of hard token corruptions caught, <b>0% of soft negation &amp; pronoun flips</b> caught.</div>
+                  <div class="big red">8,602 / 8,602 <span style="font-size:36px;color:#97A1AB">vs</span> 0 / 2,382</div>
+                  <div class="lbl">Reused LITMUS v1.7: 100% hard token corruptions caught, <b>0% soft negation &amp; pronoun flips</b> caught.</div>
                 </div>
                 <div class="card pass">
-                  <div class="big green">93.0% <span style="font-size:34px;color:#CDD3D9">detected · 2.8% / 1.2% false rej.</span></div>
-                  <div class="lbl">Measured on sealed 25 held-out cases (zero model calls): <b>92.0%</b> negation flips, <b>100.0%</b> pronoun swaps, <b>100.0%</b> hard classes (464/464).</div>
+                  <div class="big green">93 / 100 <span style="font-size:34px;color:#CDD3D9">(93.0% held-out)</span></div>
+                  <div class="lbl">Soft false rej.: <b>2.8%</b> sent. / <b>20.0% (2/10)</b> drafts held-out · <b>1.2% / 7.4% (2/27)</b> all-50 (<i>incl. 25 tuning @ 0/147</i>) · <b>23.2% (26/112)</b> large-N.<br><span class="mono" style="font-size:18px;color:#97A1AB">Misses: 7/100 held-out soft · 76/78 collision (out of scope by design)</span></div>
                 </div>
               </div>
               <div class="example">
                 <div><span class="badge ok">Chart (note-009)</span> &nbsp;"Home health <span class="hl">could not provide</span> twice daily transfer assistance..."</div>
-                <div style="margin-top:12px"><span class="badge bad">Dropped "not"</span> &nbsp;"Home health <span class="hl">could provide</span> twice daily transfer assistance..." &nbsp;→&nbsp; LITMUS v1.7: <span class="badge ok">✓ verified</span> &nbsp;·&nbsp; Second pass v1.1: <span class="badge bad">⚠ blocked (negation-dropped)</span></div>
+                <div style="margin-top:12px"><span class="badge bad">Dropped "not"</span> &nbsp;"Home health <span class="hl">could provide</span>..." &nbsp;→&nbsp; LITMUS v1.7: <span class="badge ok">✓ verified</span> &nbsp;·&nbsp; Second pass v1.1: <span class="badge bad">⚠ blocked → physician review</span></div>
               </div>
             </div>
-            <div class="foot"><span>Built on James H. Rosing's Your Procedure Is Denied / LITMUS v1.7 (Apache-2.0)</span><span>Synthetic Data Only · Draft &amp; Verify, Physician Signs</span></div>
+            <div class="foot"><span>Reused: James H. Rosing / LITMUS v1.7 (Apache-2.0) · New: Ember port + negation-gate.ts (877 lines) + 27 tests</span><span>Synthetic Data Only · Draft &amp; Verify</span></div>
           </div></body></html>`;
           return recordHtmlScene(br, dir, '01-hook', html, minSec);
         },
@@ -364,25 +377,31 @@ async function main(): Promise<void> {
       {
         id: '02-fix-live',
         narration:
-          'Here is the end-to-end Ember dry run on case-001, HIPPS code KDOB1. Every sentence passes LITMUS v1.7 and the deterministic second pass v1.1. Now let us test the gate live in the browser on sentence 2: "home health could not provide". One click drops the word "not". LITMUS v1.7 still stamps verified because the quote and numbers remain in the chart. Immediately, the second pass highlights the flipped sentence in red, blocks the packet with "negation-dropped", and waits until we restore the verified draft.',
+          'Here is a live Muse Ember dry run on synthetic case-001, HIPPS code KDOB1. Ember generates the draft; both gates verify every sentence. Now watch sentence 2: home health could not provide. One click drops "not". LITMUS v1.7 still stamps verified because the quote and numbers remain in the chart. Immediately, second pass v1.1 highlights the flip in red, blocks the packet with negation-dropped for physician review, and clears only when restored.',
         run: async (br, dir, minSec) => {
           const ctx = await br.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir, size: { width: 1920, height: 1080 } } });
           const page = await ctx.newPage();
           await page.goto(`${base}#file=${encodeURIComponent(dryRunFile)}&case=case-001&step=end`, { waitUntil: 'load' });
           await page.waitForSelector('#verdict[data-verdict="pass"]', { timeout: 10_000 });
           await page.evaluate(() => (window as unknown as { ypid: { spotlight: (n: string | null) => boolean } }).ypid.spotlight('context'));
-          await page.waitForTimeout(3800);
+          await page.waitForTimeout(3000);
           await page.evaluate(() => (window as unknown as { ypid: { spotlight: (n: string | null) => boolean } }).ypid.spotlight(null));
-          await page.waitForTimeout(2000);
+          await page.waitForTimeout(1500);
+
           const s2 = page.locator('li.sentence').nth(2);
-          await s2.scrollIntoViewIfNeeded();
+          await s2.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
           await s2.locator('button.edit').click();
-          await page.waitForTimeout(3500);
+          await page.waitForTimeout(2500);
+
           await s2.locator('button.flip-demo').click();
           await page.waitForSelector('li.sentence[data-second-pass="flagged"]');
-          await page.waitForTimeout(10_500);
+          await s2.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+          // Hold completely steady so both LITMUS ✓ verified and Second pass ⚠ blocked are legible at normal playback speed.
+          const flipHoldMs = Math.max(12_000, Math.round((minSec - 12.0) * 1000));
+          await page.waitForTimeout(flipHoldMs);
+
           await s2.getByRole('button', { name: 'restore' }).click();
-          await page.waitForTimeout(Math.max(2500, Math.ceil((minSec - 19.8) * 1000)));
+          await page.waitForTimeout(7500);
           const video = page.video()!;
           await page.close();
           await ctx.close();
@@ -392,7 +411,7 @@ async function main(): Promise<void> {
       {
         id: '03-packet-phone',
         narration:
-          'When every sentence verifies under both gates, the viewer compiles a single-page appeal packet with numbered footnotes linking straight back to the chart, the LITMUS v1.7 and second pass v1.1 stamps, an input hash, and a blank signature line for the physician. It also formats cleanly on a 390-pixel phone viewport with zero horizontal overflow and pixel-for-pixel desktop invariance.',
+          'When every sentence verifies under both gates, the viewer compiles a single-page unsigned appeal packet with numbered chart footnotes, LITMUS v1.7 and second pass v1.1 stamps, an input hash, and a blank signature line for the physician. It also formats cleanly on a 390-pixel phone viewport with zero horizontal overflow and zero desktop layout drift.',
         run: async (br, dir, minSec) => {
           const phoneCtx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
           const phonePage = await phoneCtx.newPage();
@@ -433,7 +452,7 @@ async function main(): Promise<void> {
           const splitPath = join(dir, '03b-phone.html');
           writeFileSync(splitPath, splitHtml);
           await page.goto(`file:///${splitPath.replace(/\\/g, '/')}`, { waitUntil: 'load' });
-          await page.waitForTimeout(Math.max(5000, Math.ceil((minSec - 8.5) * 1000)));
+          await page.waitForTimeout(Math.max(5500, Math.ceil((minSec - 6.0) * 1000)));
           const video = page.video()!;
           await page.close();
           await deskCtx.close();
@@ -443,14 +462,14 @@ async function main(): Promise<void> {
       {
         id: '04-agentic-payer',
         narration:
-          'Muse Ember also handles agentic chart reading, selective tool calls reaching 5 of 5 agreement and 100 percent support coverage. And the gate works symmetrically from the payer side: on a five-case bidirectional check, Ember passes verified denials where criteria fail and declines to deny supported care — 5 of 5 agreement with zero second-pass false blocks.',
+          'Muse Ember also reads charts agentically across two turns per case with 5 of 5 agreement and 100 percent support coverage, and runs symmetrically from the payer side with 5 of 5 agreement and zero false blocks. The submitted runtime calls Muse Ember only; upstream Spark and Wonder files remain offline references.',
         run: async (br, dir, minSec) => {
           const ctx = await br.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir, size: { width: 1920, height: 1080 } } });
           const page = await ctx.newPage();
           await page.goto(`${base}#file=${encodeURIComponent(agenticFile)}&case=case-001&step=1`, { waitUntil: 'load' });
           await page.waitForSelector('#entries .entry', { timeout: 10_000 });
           for (let s = 0; s < 5; s++) {
-            await page.waitForTimeout(700);
+            await page.waitForTimeout(650);
             await page.keyboard.press('ArrowRight');
           }
           await page.keyboard.press('End');
@@ -460,7 +479,7 @@ async function main(): Promise<void> {
           await page.goto(`${base}#file=${encodeURIComponent(payerFile)}&case=case-004&step=end`, { waitUntil: 'load' });
           await page.waitForSelector('#verdict[data-verdict="pass"]', { timeout: 10_000 });
           await page.evaluate(() => (window as unknown as { ypid: { spotlight: (n: string | null) => boolean } }).ypid.spotlight('draft'));
-          await page.waitForTimeout(Math.max(4000, Math.ceil((minSec - 7.5) * 1000)));
+          await page.waitForTimeout(Math.max(4500, Math.ceil((minSec - 5.5) * 1000)));
           const video = page.video()!;
           await page.close();
           await ctx.close();
@@ -470,7 +489,7 @@ async function main(): Promise<void> {
       {
         id: '05-numbers-attribution',
         narration:
-          'Across the sealed benchmark: 93.0 percent held-out soft detection, 2.8 percent held-out or 1.2 percent 50-case false rejections, and 100 percent hard classes. Total API spend across all Ember runs is 7.1 cents under costUsd — or 7.3 cents for the 50-case baseline and 10.4 cents total if thinking tokens were billed separately — well under the 10 dollar cap. Reused LITMUS v1.7, benchmark, and base viewer are Apache-2.0 and CC BY 4.0 by James H. Rosing; new work adds the Ember port, negation-gate second pass v1.1, and sealed measurement.',
+          'Final numbers: 93 of 100 held-out soft corruptions caught, 7 missed, and 76 of 78 collision corruptions missed; 464 of 464 hard classes caught. Draft-level false rejections are 2 of 10 held-out, 2 of 27 all-50 including 25 tuning cases at zero, and 26 of 112 large-N; offline baseline combined agreement is 45 of 50. Total spend across 73 requests is 7.1 cents, or 10.4 cents with separate thinking billing. Reused LITMUS is Apache-2.0 and CC BY 4.0 by James Rosing.',
         run: async (br, dir, minSec) => {
           const ctx = await br.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir, size: { width: 1920, height: 1080 } } });
           const page = await ctx.newPage();
@@ -483,37 +502,37 @@ async function main(): Promise<void> {
             <div>
               <div class="eyebrow">Measured Summary &amp; Attribution · Oplo-Works/ember-negation-gate</div>
               <h1>Ember Negation Gate: Measured Numbers &amp; Open Attribution</h1>
-              <div class="grid2" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px">
-                <div class="card pass" style="padding:26px 28px">
-                  <div class="big green" style="font-size:52px">93.0%</div>
-                  <div class="lbl" style="font-size:20px">Held-out soft detection (93/100)<br>vs 0/2,382 LITMUS v1.7<br><span class="mono" style="font-size:16px;color:#97A1AB">9-run cross-check: 88.4% (882/998)</span></div>
+              <div class="grid2" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px">
+                <div class="card pass" style="padding:24px 26px">
+                  <div class="big green" style="font-size:48px">93.0% <span style="font-size:24px;color:#CDD3D9">(93/100)</span></div>
+                  <div class="lbl" style="font-size:19px">Held-out soft detection (88.4% large-N)<br>Misses: <b>7/100</b> soft · <b>76/78</b> collision<br><span class="mono" style="font-size:16px;color:#97A1AB">Hard classes: 464/464 (100.0%)</span></div>
                 </div>
-                <div class="card pass" style="padding:26px 28px">
-                  <div class="big" style="font-size:52px;color:#FAFBFC">2.8% / 1.2%</div>
-                  <div class="lbl" style="font-size:20px">False rejections on valid text<br>3/107 held-out · 3/254 all 50<br><span class="mono" style="font-size:16px;color:#97A1AB">Hard classes: 464/464 (100.0%)</span></div>
+                <div class="card pass" style="padding:24px 26px">
+                  <div class="big" style="font-size:48px;color:#FAFBFC">2/10 · 2/27 · 26/112</div>
+                  <div class="lbl" style="font-size:19px">Draft false rej. (2.8% / 1.2% / 3.5% sent.)<br>All-50 incl. 25 tuning (0/147); <b>45/50</b> combined<br><span class="mono" style="font-size:16px;color:#97A1AB">Blocked packets → physician review</span></div>
                 </div>
-                <div class="card" style="padding:26px 28px">
-                  <div class="big" style="font-size:52px;color:#7FD1A8">$0.0708</div>
-                  <div class="lbl" style="font-size:20px">Total spend vs $10.00 cap<br>Baseline: $0.0490 (≈ $0.073 w/ think)<br><span class="mono" style="font-size:16px;color:#97A1AB">Cumulative +think upper bound: $0.1042</span></div>
+                <div class="card" style="padding:24px 26px">
+                  <div class="big" style="font-size:48px;color:#7FD1A8">$0.0708</div>
+                  <div class="lbl" style="font-size:19px">73 API requests (68 records) vs $10 cap<br>Baseline $0.0490 (≈ $0.073 w/ think)<br><span class="mono" style="font-size:16px;color:#97A1AB">Cumulative +think upper bound: $0.1042</span></div>
                 </div>
               </div>
-              <div class="grid2" style="margin-top:22px;gap:24px">
-                <div class="card" style="padding:24px 30px">
+              <div class="grid2" style="margin-top:20px;gap:24px">
+                <div class="card" style="padding:22px 28px">
                   <div class="eyebrow" style="color:#B6C6E0">Reused (Upstream)</div>
-                  <div class="lbl" style="font-size:20px;margin-top:8px">James H. Rosing — <b>Your procedure is denied</b> &amp; LITMUS v1.7 (unmodified), 50-case synthetic set, mutate harness, base viewer.<br><span class="mono" style="font-size:17px;color:#97A1AB">Apache-2.0 (code) · CC BY 4.0 (content &amp; LITMUS papers)</span></div>
+                  <div class="lbl" style="font-size:19px;margin-top:8px">James H. Rosing — <b>Your procedure is denied</b> &amp; LITMUS v1.7 (unmodified), 50 synthetic cases, mutate harness, base viewer.<br><span class="mono" style="font-size:16px;color:#97A1AB">Apache-2.0 §4(b) notices on modified files · CC BY 4.0 content</span></div>
                 </div>
-                <div class="card" style="padding:24px 30px;border-color:#7FD1A8">
-                  <div class="eyebrow" style="color:#7FD1A8">New Contribution</div>
-                  <div class="lbl" style="font-size:20px;margin-top:8px"><b>muse-ember-1.0</b> port, deterministic <b>negation-gate.ts v1.1</b>, sealed 25/25 split &amp; measurement, viewer <b>flip negation</b> UI, payer Ember check, prompt/token trace.</div>
+                <div class="card" style="padding:22px 28px;border-color:#7FD1A8">
+                  <div class="eyebrow" style="color:#7FD1A8">New Contribution (muse-ember-1.0 only)</div>
+                  <div class="lbl" style="font-size:19px;margin-top:8px">Ember port, <b>negation-gate.ts</b> (877 lines), <b>27</b> new tests (309 total), <code>case-split.ts</code>, <code>measure.ts</code>, <code>build-trace.ts</code>, viewer <code>gatecheck</code>, 5 Ember run sets.</div>
                 </div>
               </div>
             </div>
-            <div class="foot"><span>github.com/Oplo-Works/ember-negation-gate</span><span>Synthetic Data Only · Administrative Drafting Only · Physician Signs</span></div>
+            <div class="foot"><span>github.com/Oplo-Works/ember-negation-gate</span><span>Synthetic Data Only · Draft &amp; Verify · Physician Reviews Blocked Packets</span></div>
           </div></body></html>`;
           const closePath = join(dir, '05-close.html');
           writeFileSync(closePath, html);
           await page.goto(`file:///${closePath.replace(/\\/g, '/')}`, { waitUntil: 'load' });
-          await page.waitForTimeout(Math.max(8000, Math.ceil((minSec - 5.5) * 1000)));
+          await page.waitForTimeout(Math.max(8500, Math.ceil((minSec - 3.5) * 1000)));
           const video = page.video()!;
           await page.close();
           await ctx.close();
@@ -539,11 +558,12 @@ async function main(): Promise<void> {
     if (totalAudio > 179.0) {
       throw new Error(`Synthesized narration alone exceeds 179s (${totalAudio.toFixed(2)}s): [${audioDurs.map(d => d.toFixed(2)).join(', ')}]`);
     }
-    const padSec = Math.min(0.65, Math.max(0.15, (178.5 - totalAudio) / scenes.length));
+    const padSec = Math.min(0.6, Math.max(0.15, (178.5 - totalAudio) / scenes.length));
     console.error(`[tts] total audio=${totalAudio.toFixed(2)}s, padSec=${padSec.toFixed(2)}s, voices=${JSON.stringify(tts.usedVoices)}`);
 
     const segmentFiles: string[] = [];
     const srtLines: string[] = [];
+    const sceneSlots: { id: string; start: string; end: string; audioSec: number; actualSegSec: number }[] = [];
     let cursorSec = 0;
 
     for (let i = 0; i < scenes.length; i++) {
@@ -556,6 +576,9 @@ async function main(): Promise<void> {
       const rawWebm = await sc.run(browser, workDir, segSec);
       const rawVidSec = mediaDurationSec(ffprobe, rawWebm);
       const skipStart = rawVidSec > segSec + 0.5 ? 0.35 : 0;
+      if (rawVidSec - skipStart < segSec) {
+        console.error(`[${sc.id}] warn: rawVidSec=${rawVidSec.toFixed(2)}s < skipStart+segSec (${(skipStart + segSec).toFixed(2)}s)`);
+      }
 
       const mp4Seg = join(workDir, `${sc.id}.mp4`);
       execFileSync(
@@ -572,6 +595,8 @@ async function main(): Promise<void> {
           segSec.toFixed(3),
           '-vf',
           'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p',
+          '-af',
+          `apad=pad_dur=${padSec.toFixed(3)}`,
           '-c:v',
           'libx264',
           '-preset',
@@ -586,15 +611,20 @@ async function main(): Promise<void> {
           '48000',
           '-ac',
           '2',
-          '-shortest',
           mp4Seg,
         ],
         { stdio: 'pipe' },
       );
 
+      const actualSegSec = mediaDurationSec(ffprobe, mp4Seg);
+      const cueStart = cursorSec;
+      const cueEnd = Math.min(cursorSec + audioSec, cursorSec + actualSegSec - 0.05);
+      const startStr = fmtSrtTime(cueStart);
+      const endStr = fmtSrtTime(cueEnd);
       segmentFiles.push(mp4Seg);
-      srtLines.push(String(i + 1), `${fmtSrtTime(cursorSec)} --> ${fmtSrtTime(cursorSec + audioSec)}`, sc.narration, '');
-      cursorSec += segSec;
+      srtLines.push(String(i + 1), `${startStr} --> ${endStr}`, sc.narration, '');
+      sceneSlots.push({ id: sc.id, start: startStr, end: endStr, audioSec, actualSegSec });
+      cursorSec += actualSegSec;
     }
 
     const concatTxt = join(workDir, 'concat.txt');
@@ -610,9 +640,23 @@ async function main(): Promise<void> {
     writeFileSync(srtFile, srtLines.join('\n'));
 
     const finalDur = mediaDurationSec(ffprobe, finalMp4);
-    const sizeMb = statSync(finalMp4).size / (1024 * 1024);
+    const sizeBytes = statSync(finalMp4).size;
+    const sizeMb = sizeBytes / (1024 * 1024);
     if (finalDur > 180) throw new Error(`Demo video exceeds 180s limit: ${finalDur.toFixed(2)}s`);
-    console.log(`demo written: ${finalMp4} (${finalDur.toFixed(2)}s, ${sizeMb.toFixed(2)} MB); srt: ${srtFile}; voices: ${JSON.stringify(tts.usedVoices)}`);
+    if (cursorSec > finalDur + 0.25) {
+      throw new Error(`SRT timeline (${cursorSec.toFixed(3)}s) exceeds final MP4 duration (${finalDur.toFixed(3)}s)`);
+    }
+    const meta = {
+      mp4DurSec: Number(finalDur.toFixed(2)),
+      sizeBytes,
+      sizeMb: Number(sizeMb.toFixed(2)),
+      mp4Sha256: sha256Upper(finalMp4),
+      srtSha256: sha256Upper(srtFile),
+      voices: tts.usedVoices,
+      sceneSlots,
+    };
+    console.log(`demo written: ${finalMp4} (${finalDur.toFixed(2)}s, ${sizeMb.toFixed(2)} MB); srt: ${srtFile}`);
+    console.log(`DEMO_META=${JSON.stringify(meta)}`);
   } finally {
     await browser.close();
     await new Promise<void>(r => server.close(() => r()));

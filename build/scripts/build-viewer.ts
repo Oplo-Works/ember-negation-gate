@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // Builds the static viewer: copies every results file and the synthetic
 // cases into viewer/data/, writes the manifest the page reads, and bundles
 // viewer/src/main.ts into one app.js. No server, no framework. viewer/data

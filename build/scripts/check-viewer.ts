@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // Verifies the built viewer in headless Chromium, the way a judge's browser
 // would see it, instead of by reading the source: serves viewer/ on a local
 // port, opens the page with playwright-core on the Chromium that Playwright

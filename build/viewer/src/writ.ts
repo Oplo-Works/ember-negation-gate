@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // The instrument. A passing draft rendered as the document the physician would
 // sign: the payer's own reason quoted at the head, each sentence with a
 // footnote carrying the cited entry, its date, its kind, and the verified

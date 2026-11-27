@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // The evaluation harness: runs synthetic denial cases through a proposer and
 // the LITMUS gate, scores each against the case's grading key, and writes one
 // results file per run. Concurrency is capped so a 429 or a schema bug cannot

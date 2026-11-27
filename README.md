@@ -1,47 +1,51 @@
 # Ember Negation Gate
 
-**A Muse Ember (`muse-ember-1.0`) port of James H. Rosing's _"Your procedure is denied"_ with a deterministic second pass that catches `93.0%` (`93/100`) of held-out injected negation and pronoun corruptions with `2.8%` (`3/107`) false rejections on held-out valid sentences (`1.2%` [`3/254`] across all 50 Ember baseline cases) and `0` regressions across hard classes (`464/464`).**
+**A Muse Ember (`muse-ember-1.0`) port of James H. Rosing's _"Your procedure is denied"_ with a deterministic second pass that catches `93.0%` (`93/100`) of held-out injected negation and pronoun corruptions — reducing the soft-class blind spot from `0%` to `88–93%` (with `7/100` held-out soft misses and `76/78` collision misses by design) — at `2.8%` (`3/107` sentences; `2/10` = `20.0%` drafts) held-out false rejections, `1.2%` (`3/254` sentences; `2/27` = `7.4%` drafts) across all 50 Ember cases *(includes 25 tuning cases; `0/147` sentences / `0/17` drafts on tuning)*, `3.5%` (`33/936` sentences; `26/112` = `23.2%` drafts) on the 9-run large-N cross-check, and `0` regressions on hard classes (`464/464`). Blocked packets are routed to human (physician) review.**
 
 > [!IMPORTANT]
 > **Administrative drafting tool only — synthetic data only.**
-> This software drafts administrative responses to claim denials from synthetic charts against synthetic payer criteria for a physician to review and sign. It gives no medical advice, makes no clinical recommendation, and never sends anything automatically. All 50 benchmark charts (`SYN-001`..`SYN-050`) are synthetic; no real patient data appears anywhere in this repository.
+> This software drafts administrative responses to claim denials from synthetic charts against synthetic payer criteria for a physician to review and sign. Blocked packets go to human (physician) review. It gives no medical advice, makes no clinical recommendation, and never sends anything automatically. All 50 benchmark charts (`SYN-001`..`SYN-050`) are synthetic; no real patient data appears anywhere in this repository.
 
 ---
 
-## The Hook: `the-missing-not` (`8,602/8,602` vs `0/2,382` → `93.0%` Caught)
+## The Hook: `the-missing-not` (`8,602/8,602` vs `0/2,382` → `0%` to `88–93%` Caught)
 
 In the published LITMUS `v1.7` benchmark (`Your procedure is denied`), the deterministic gate caught **`8,602 / 8,602` (100.0%)** of injected *hard* corruptions (invented numbers, shifted dates, swapped sides, moved citations, dropped quote words), **but caught `0 / 2,382` (0.0%) of *soft* corruptions** — flipped negations and swapped pronouns. Drop a single `"not"` (`"home health could not provide"` → `"home health could provide"`), flip `"without"` to `"with"`, or swap `"improved"` to `"worsened"`: every quote and number still matches the chart, so LITMUS `v1.7` alone stamps **`✓ verified`**.
 
-`Ember Negation Gate` ports the benchmark to **`muse-ember-1.0`** (`https://api.meta.ai`) and attaches a **fail-closed, zero-model-call deterministic second pass** ([`build/src/negation-gate.ts`](build/src/negation-gate.ts) `v1.1`) beside unmodified [`build/src/litmus.ts`](build/src/litmus.ts):
+`Ember Negation Gate` ports the benchmark to **`muse-ember-1.0`** (`https://api.meta.ai`) and attaches a **fail-closed, zero-model-call deterministic second pass** ([`build/src/negation-gate.ts`](build/src/negation-gate.ts) `v1.1`, 877 lines) beside unmodified [`build/src/litmus.ts`](build/src/litmus.ts): it **catches `93 of 100` (`93.0%`)** held-out injected negation/pronoun corruptions (`882 / 998`, `88.4%` on large-N), reducing the soft-class blind spot from `0%` to `88–93%`. In held-out testing, **`7 / 100` soft mutations** (all `negation-flip`; `0/13` pronoun) and **`76 / 78` collision mutations** (`2/78` caught; collisions pass by design under presence-based checks) are missed.
+
+**Role separation & submitted runtime:** **`muse-ember-1.0` generates every clinical/administrative draft** (chart-in-prompt appeals, agentic chart reading, `--side payer` determinations, and remittance intake — every call is traced in [`docs/TRACE.md`](docs/TRACE.md) and [`build/results/ember-trace/ember-trace.json`](build/results/ember-trace/ember-trace.json)); **the deterministic gate (`litmus.ts` + `negation-gate.ts`) only verifies** and routes any blocked packet to human (physician) review. **The submitted runtime calls `muse-ember-1.0` only; upstream Spark/Wonder result files remain in the repository strictly as offline reference artifacts.**
 
 | Metric | LITMUS `v1.7` Alone | LITMUS `v1.7` + Second Pass `v1.1` | Scope / Artifact |
 |---|---:|---:|---|
-| Hard-class corruption sensitivity | 464 / 464 (100.0%) | **464 / 464 (100.0%)** | Sealed 25 `HELD_OUT_CASES` (`npm run measure`) |
-| Soft-class corruption sensitivity (Ember held-out) | 0 / 100 (0.0%) | **93 / 100 (93.0%)** (`80/87` negation, `13/13` pronoun) | [`build/results/ember-measurement/report.json`](build/results/ember-measurement/report.json) |
+| Soft-class corruption sensitivity (Ember held-out) | 0 / 100 (0.0%) | **93 / 100 (93.0%)** (`80/87` negation, `13/13` pronoun) | Sealed 25 `HELD_OUT_CASES` ([`report.json`](build/results/ember-measurement/report.json)) |
 | Soft-class sensitivity cross-check (9 stored runs held-out) | 0 / 998 (0.0%) | **882 / 998 (88.4%)** (`669/785` negation, `213/213` pronoun) | 5,223 offline mutations on `HELD_OUT_CASES` |
-| Untouched valid-text false rejections (Ember held-out) | — | **3 / 107 (2.8%)** (`2/10` LITMUS-pass cases) | Sealed 25 `HELD_OUT_CASES` |
-| Untouched valid-text false rejections (all 50 Ember cases) | — | **3 / 254 (1.2%)** (`0/147` tuning, `3/107` held-out) | [`build/results/ember-measurement/README.md`](build/results/ember-measurement/README.md) |
-| 50-case `muse-ember-1.0` non-agentic baseline | 47 / 50 (94.0%) agreed, 3 blocked | Evaluated via `runSecondPass` + `combineVerdicts` | [`build/results/ember-baseline/`](build/results/ember-baseline/) |
-| Agentic tool-calling spot-check (5 cases) | 5 / 5 (100.0%) agreed | `1.0` support-entry coverage, `$0.0071` | [`build/results/ember-agentic-spot/`](build/results/ember-agentic-spot/) |
-| Bidirectional (`--side payer`) Ember check (5 cases) | 5 / 5 (100.0%) agreed | `0` false blocks on insurer determinations | [`build/results/ember-payer/`](build/results/ember-payer/) |
-| End-to-end Ember dry run (`case-001`) | `correct-pass` (9/9) | `9/9` LITMUS + second pass, packet & phone viewer verified | [`build/results/ember-dryrun/`](build/results/ember-dryrun/) |
+| Misses (held-out soft & collision) | 100/100 soft · 78/78 coll. | **7 / 100 soft** · **76 / 78 collision** (`2/78` caught) | Collisions out of scope under presence checks |
+| Hard-class corruption sensitivity | 464 / 464 (100.0%) | **464 / 464 (100.0%)** | Sealed 25 `HELD_OUT_CASES` (`npm run measure`) |
+| Untouched valid-text false rejections (Ember held-out) | — | **3 / 107 sentences (2.8%) · 2 / 10 drafts (20.0%)** | Sealed `HELD_OUT_CASES`; blocked → physician review |
+| Untouched valid-text false rejections (all 50 Ember cases) | — | **3 / 254 sentences (1.2%) · 2 / 27 drafts (7.4%)** | Includes 25 tuning cases (`0/147` sent., `0/17` drafts) |
+| Untouched valid-text false rejections (9-run large-N held-out) | — | **33 / 936 sentences (3.5%) · 26 / 112 drafts (23.2%)** | 9 stored runs, offline re-gate; blocked → physician review |
+| 50-case `muse-ember-1.0` non-agentic baseline | 47 / 50 (94.0%) agreed, 3 blocked (Day-1 baseline) | **45 / 50 (90.0%) agreed, 5 blocked** | Offline re-gate of Day-1 Ember drafts (`case-011`, `case-047` → physician review) |
+| Agentic tool-calling spot-check (5 cases) | 5 / 5 (100.0%) agreed (pre-second-pass) | **5 / 5 (100.0%) offline combined re-gate** | `2` turns/case (`10` API reqs), `1.0` coverage, `$0.0071` |
+| Bidirectional (`--side payer`) Ember check (5 cases) | 5 / 5 (100.0%) agreed | **5 / 5 (100.0%)** (`0` false blocks) | [`build/results/ember-payer/`](build/results/ember-payer/) |
+| End-to-end Ember dry run (`case-001`) | `correct-pass` (9/9) | **9/9 LITMUS + second pass**; packet & phone viewer verified | [`build/results/ember-dryrun/`](build/results/ember-dryrun/) |
 | Cumulative Meta Model API spend (`$10.00` cap) | — | **`$0.0708`** (`costUsd()`) · **`$0.1042`** (+thinking upper bound) | [`SPEND-LOG.md`](SPEND-LOG.md) · [`docs/TRACE.md`](docs/TRACE.md) |
 
-> **Thinking-token cost note:** [`build/src/cost.ts`](build/src/cost.ts) (`costUsd()`) bills `outputTokens` at `$0.50/M` without adding a separate charge for `thinkingTokens` (assuming Meta's `output_tokens` already includes `thinking_tokens`). If billed separately at `$0.50/M`, the 50-case baseline cost is **`≈ $0.0734`** (`≈ $0.073` vs `$0.0490`) and total Days 1–5 spend is **`$0.1042`** (`~1.0%` of the `$10.00` cap). Full per-call token and prompt accounting is in [`docs/TRACE.md`](docs/TRACE.md).
+> **Thinking-token cost note:** [`build/src/cost.ts`](build/src/cost.ts) (`costUsd()`) bills `outputTokens` at `$0.50/M` without adding a separate charge for `thinkingTokens` (**under the assumption** that Meta's `output_tokens` already includes `thinking_tokens`, consistent with `outputTokens >= thinkingTokens` across all 68 Ember records though billing separation is not directly reported). Under a separate-billing sensitivity upper bound at `$0.50/M`, the 50-case baseline cost is **`≈ $0.0734`** (`≈ $0.073` vs `$0.0490`) and total Days 1–5 spend is **`$0.1042`** (`~1.04%` of the `$10.00` cap). Full per-call token, API-request (`73` requests across `68` records), and prompt accounting is in [`docs/TRACE.md`](docs/TRACE.md).
 
 ---
 
 ## Reused Work vs. New Contribution
 
-This repository is a public Apache-2.0 fork of [`jamesrosing/your-procedure-is-denied`](https://github.com/jamesrosing/your-procedure-is-denied) by **James H. Rosing, MD, FACS**. Attribution, [`LICENSE`](LICENSE) (Apache-2.0 code), [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md) (CC BY 4.0 prose & LITMUS papers), and [`CITATION.cff`](CITATION.cff) remain intact:
+This repository is a public Apache-2.0 fork of [`jamesrosing/your-procedure-is-denied`](https://github.com/jamesrosing/your-procedure-is-denied) by **James H. Rosing, MD, FACS**. Attribution, [`LICENSE`](LICENSE) (Apache-2.0 code), [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md) (CC BY 4.0 prose & LITMUS papers), and [`CITATION.cff`](CITATION.cff) remain intact, and every modified upstream code/viewer/test file carries an Apache-2.0 §4(b) modification header:
 
 | Layer | Reused Upstream Work (James H. Rosing / LITMUS, Apache-2.0 & CC BY 4.0) | New Contribution in **Ember Negation Gate** |
 |---|---|---|
-| **Model & Pricing** | Meta Messages provider seam ([`provider.ts`](build/src/provider.ts)), JSON schema ([`schema.ts`](build/src/schema.ts)), `--side payer` contract | `muse-ember-1.0` port & pricing (`$0.10/M` in, `$0.004/M` cached, `$0.50/M` out in [`cost.ts`](build/src/cost.ts)), Day 1–4 Ember runs |
-| **Deterministic Gate** | [`build/src/litmus.ts`](build/src/litmus.ts) `v1.7` (**unmodified**; only it mints LITMUS `verified`) | [`build/src/negation-gate.ts`](build/src/negation-gate.ts) `v1.1` (zero model calls, fail-closed: `negation-dropped`, `negation-added`, `polarity-antonym`, `polarity-relief`, `pronoun-mismatch`, `party-mismatch`, `combineVerdicts()`) |
-| **Benchmark & Measurement** | 50 synthetic cases ([`build/synthetic/`](build/synthetic/)), 20-class injector ([`mutate.ts`](build/scripts/mutate.ts)), regate script | Stratified 25/25 `TUNING_CASES` / `HELD_OUT_CASES` split ([`case-split.ts`](build/src/case-split.ts)), sealed measurement harness ([`measure.ts`](build/scripts/measure.ts)) |
-| **Packet UI & Viewer** | [`build/viewer/`](build/viewer/) 3-panel replay, writ, footnote sheet, 390px phone shell, Chromium check | Second-pass sentence highlights & reasons, combined verdict labels, interactive **`flip negation`** 3-stage browser demo ([`gatecheck.ts`](build/viewer/src/gatecheck.ts), [`main.ts`](build/viewer/src/main.ts)), Ember & payer viewer checks ([`check-viewer.ts`](build/scripts/check-viewer.ts)) |
-| **Trace, Tests, & Demo** | 282 baseline tests, PHI check script | `27` new tests (309 total), [`build-trace.ts`](build/scripts/build-trace.ts) + [`docs/TRACE.md`](docs/TRACE.md), [`SPEND-LOG.md`](SPEND-LOG.md), demo video ([`assets/video/ember-negation-gate-demo.mp4`](assets/video/ember-negation-gate-demo.mp4)), daily engineering reports ([`docs/`](docs/)) |
+| **Model & Pricing** | Meta Messages provider seam ([`provider.ts`](build/src/provider.ts)), JSON schema ([`schema.ts`](build/src/schema.ts)), `--side payer` contract | `muse-ember-1.0` port & pricing (`$0.10/M` in, `$0.004/M` cached, `$0.50/M` out in [`cost.ts`](build/src/cost.ts)), **5 Ember run sets** (`ember-day1-probe`/`ember-smoke`, `ember-baseline`, `ember-agentic-spot`, `ember-dryrun`, `ember-payer` — 8 traced artifacts) |
+| **Deterministic Gate** | [`build/src/litmus.ts`](build/src/litmus.ts) `v1.7` (**unmodified**; only it mints LITMUS `verified`) | [`build/src/negation-gate.ts`](build/src/negation-gate.ts) `v1.1` (**877 lines**, zero model calls, fail-closed: `negation-dropped`, `negation-added`, `polarity-antonym`, `polarity-relief`, `pronoun-mismatch`, `party-mismatch`, `combineVerdicts()`) |
+| **Benchmark & Measurement** | 50 synthetic cases ([`build/synthetic/`](build/synthetic/)), 20-class injector ([`mutate.ts`](build/scripts/mutate.ts)), regate script | Stratified 25/25 split ([`case-split.ts`](build/src/case-split.ts)), sealed measurement harness ([`measure.ts`](build/scripts/measure.ts)), offline re-gate summaries |
+| **Packet UI & Viewer** | [`build/viewer/`](build/viewer/) 3-panel replay, writ, footnote sheet, 390px phone shell, Chromium check | Viewer [`gatecheck.ts`](build/viewer/src/gatecheck.ts) + UI updates ([`main.ts`](build/viewer/src/main.ts), [`replay.ts`](build/viewer/src/replay.ts), [`writ.ts`](build/viewer/src/writ.ts), [`styles.css`](build/viewer/styles.css)): second-pass highlights, combined verdicts, interactive **`flip negation`** 3-stage browser demo, [`check-viewer.ts`](build/scripts/check-viewer.ts) Check #8 |
+| **Trace, Tests, & Demo** | 282 baseline tests, PHI check script | **`27` new tests** (309 total), [`build-trace.ts`](build/scripts/build-trace.ts) + [`docs/TRACE.md`](docs/TRACE.md) (`68` records / `73` API requests), [`SPEND-LOG.md`](SPEND-LOG.md), demo video ([`assets/video/ember-negation-gate-demo.mp4`](assets/video/ember-negation-gate-demo.mp4)), daily engineering reports ([`docs/`](docs/)) |
 
 ---
 
@@ -65,6 +69,8 @@ npm run viewer:serve   # serves http://127.0.0.1:8787 (with python/python3)
 # 4. Run one synthetic case live through muse-ember-1.0 (requires root .env with MODEL_API_KEY)
 node --env-file=../.env --import tsx src/harness.ts --provider meta --model muse-ember-1.0 --case case-001 --verbose --live
 ```
+
+> **Note on `npm test` skipped test (`308 pass, 0 fail, 1 skipped` out of 309):** On machines without Playwright `1.56.1`'s pinned `chromium-1194` executable, the single skipped test is **`regeneration is byte-identical: two letters re-rendered in Playwright's Chromium match the committed files`** in [`build/tests/letters.test.ts`](build/tests/letters.test.ts) (skip reason: `"Playwright's Chromium is not installed on this machine"`). All viewer checks (`npm run viewer:check`) automatically locate installed Chromium builds (`chromium-1228`, etc.) and run all 8 browser verification checks.
 
 > Full original paper, benchmark design, limitations, and upstream artifacts from James H. Rosing follow verbatim below.
 

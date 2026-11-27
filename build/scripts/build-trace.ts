@@ -24,6 +24,7 @@ interface TraceRecord {
   side: string;
   effort: string;
   agentic: boolean;
+  apiRequests: number;
   inputTokens: number;
   cachedInputTokens: number;
   cacheWriteTokens: number;
@@ -45,6 +46,7 @@ interface RunSummary {
   model: string;
   mode: string;
   records: number;
+  apiRequests: number;
   inputTokens: number;
   cachedInputTokens: number;
   cacheWriteTokens: number;
@@ -103,6 +105,7 @@ function summarizeRun(
     model,
     mode,
     records: slice.length,
+    apiRequests: sum(x => x.apiRequests),
     inputTokens: sum(x => x.inputTokens),
     cachedInputTokens: sum(x => x.cachedInputTokens),
     cacheWriteTokens: sum(x => x.cacheWriteTokens),
@@ -140,6 +143,7 @@ function summarizeRun(
     side: 'probe',
     effort: 'low',
     agentic: false,
+    apiRequests: 1,
     inputTokens: usage.inputTokens,
     cachedInputTokens: 0,
     cacheWriteTokens: 0,
@@ -180,6 +184,7 @@ function summarizeRun(
       side: 'probe',
       effort: r.effort,
       agentic: false,
+      apiRequests: 1,
       inputTokens: usage.inputTokens,
       cachedInputTokens: usage.cachedInputTokens,
       cacheWriteTokens: usage.cacheWriteTokens,
@@ -222,6 +227,7 @@ function ingestHarness(runId: string, day: string, kind: string, dir: string, su
       side: data.run.side ?? 'physician',
       effort: data.run.effort,
       agentic: Boolean(data.run.agentic),
+      apiRequests: r.turns ?? 1,
       inputTokens: r.usage.inputTokens,
       cachedInputTokens: r.usage.cachedInputTokens,
       cacheWriteTokens: r.usage.cacheWriteTokens,
@@ -263,6 +269,7 @@ ingestHarness('day1-agentic-spot', 'Day 1', 'agentic-spot', join(resultsDir, 'em
       side: 'intake',
       effort: data.run.effort,
       agentic: false,
+      apiRequests: 1,
       inputTokens: r.usage.inputTokens,
       cachedInputTokens: r.usage.cachedInputTokens,
       cacheWriteTokens: r.usage.cacheWriteTokens,
@@ -293,6 +300,7 @@ const promptTemplates = [
 const total = {
   runs: runs.length,
   records: records.length,
+  apiRequests: records.reduce((a, x) => a + x.apiRequests, 0),
   model: 'muse-ember-1.0',
   endpoint: 'https://api.meta.ai',
   inputTokens: records.reduce((a, x) => a + x.inputTokens, 0),
@@ -312,7 +320,7 @@ const jsonOut = {
   endpoint: 'https://api.meta.ai',
   pricingPerMillionUsd: price,
   thinkingTokenAssumption:
-    'build/src/cost.ts (costUsd) assumes Meta API output_tokens already includes thinking_tokens and does not add a separate thinking charge. Across all 68 Ember records, outputTokens >= thinkingTokens holds everywhere. If a billing backend charged thinkingTokens separately at $0.50/M, add thinkingTokens * $0.50 / 1,000,000 (~$0.0734 for the 50-case baseline; ~$0.1042 cumulative).',
+    'build/src/cost.ts (costUsd) assumes Meta API output_tokens already includes thinking_tokens and does not add a separate thinking charge (consistent with outputTokens >= thinkingTokens across all 68 Ember records, though billing separation is not directly reported in API responses). If a billing backend charged thinkingTokens separately at $0.50/M, add thinkingTokens * $0.50 / 1,000,000 (~$0.0734 for the 50-case baseline; ~$0.1042 cumulative).',
   budgetCapUsd: 10.0,
   promptTemplates,
   total,
@@ -324,6 +332,7 @@ mkdirSync(join(resultsDir, 'ember-trace'), { recursive: true });
 writeFileSync(join(resultsDir, 'ember-trace', 'ember-trace.json'), JSON.stringify(jsonOut, null, 2) + '\n');
 
 const baseline = runs.find(r => r.runId === 'day1-baseline')!;
+const agenticRun = runs.find(r => r.runId === 'day1-agentic-spot')!;
 const fmtInt = (n: number) => n.toLocaleString('en-US');
 
 const md: string[] = [
@@ -337,11 +346,11 @@ const md: string[] = [
   '## 1. Thinking-Token Billing Assumption (Important Disclosure)',
   '',
   '> [!NOTE]',
-  '> In [`build/src/cost.ts`](../build/src/cost.ts), `costUsd()` computes `(inputTokens * $0.10 + cachedInputTokens * $0.004 + cacheWriteTokens * $0.10 + outputTokens * $0.50) / 1,000,000` and does **not** add a separate line-item charge for `thinkingTokens` (because the Meta Messages API counts `thinking_tokens` inside `output_tokens`; `outputTokens >= thinkingTokens` holds for all 68 records).',
+  '> In [`build/src/cost.ts`](../build/src/cost.ts), `costUsd()` computes `(inputTokens * $0.10 + cachedInputTokens * $0.004 + cacheWriteTokens * $0.10 + outputTokens * $0.50) / 1,000,000` and does **not** add a separate line-item charge for `thinkingTokens` (**under the assumption** that the Meta Messages API counts `thinking_tokens` inside `output_tokens`; `outputTokens >= thinkingTokens` holds for all 68 records, though billing separation is not directly reported in API responses).',
   '>',
   '> **Sensitivity if thinking tokens were billed separately at `$0.50/M`:**',
   `> - **50-case baseline (\`ember-baseline\`):** reported \`costUsd()\` = **\`$${baseline.costUsd.toFixed(4)}\`** (\`$0.00098/case\`) · if \`${fmtInt(baseline.thinkingTokens)}\` thinking tokens billed separately = **\`$${baseline.costIfThinkingBilledSeparately.toFixed(4)}\`** (**\`≈ $0.073\`**, \`$0.00147/case\`)`,
-  `> - **Cumulative Days 1–5 (all ${runs.length} runs, ${records.length} records):** reported \`costUsd()\` = **\`$${total.costUsd.toFixed(4)}\`** (\`${((total.costUsd / 10) * 100).toFixed(2)}%\` of \`$10.00\` cap) · if \`${fmtInt(total.thinkingTokens)}\` thinking tokens billed separately = **\`$${total.costIfThinkingBilledSeparately.toFixed(4)}\`** (\`${((total.costIfThinkingBilledSeparately / 10) * 100).toFixed(2)}%\` of \`$10.00\` cap)`,
+  `> - **Cumulative Days 1–5 (all ${runs.length} runs, ${records.length} records / ${total.apiRequests} underlying API requests):** reported \`costUsd()\` = **\`$${total.costUsd.toFixed(4)}\`** (\`${((total.costUsd / 10) * 100).toFixed(2)}%\` of \`$10.00\` cap) · if \`${fmtInt(total.thinkingTokens)}\` thinking tokens billed separately = **\`$${total.costIfThinkingBilledSeparately.toFixed(4)}\`** (\`${((total.costIfThinkingBilledSeparately / 10) * 100).toFixed(2)}%\` of \`$10.00\` cap)`,
   '',
   '## 2. Prompt Templates (Pinned & Hashed)',
   '',
@@ -353,21 +362,23 @@ const md: string[] = [
   '',
   '## 3. Run-by-Run Summary (All Days 1–5)',
   '',
-  '| Day | Run | Mode | Model | Records | Input (Uncached / Cached) | Max Input / Record | Output (`thinking`) | Cost (`costUsd`) | Cost (+ Thinking @ `$0.50/M`) | Artifact |',
-  '|---|---|---|---|---:|---|---:|---|---:|---:|---|',
+  '| Day | Run | Mode | Model | Records | API Requests | Input (Uncached / Cached) | Max Input / Record | Output (`thinking`) | Cost (`costUsd`) | Cost (+ Thinking @ `$0.50/M`) | Artifact |',
+  '|---|---|---|---|---:|---:|---|---:|---|---:|---:|---|',
   ...runs.map(
     r =>
-      `| ${r.day} | \`${r.runId}\` | ${r.mode} | \`${r.model}\` | ${r.records} | ${fmtInt(r.inputTokens)} / ${fmtInt(r.cachedInputTokens)} | ${fmtInt(r.maxInputTokensPerRecord)} | ${fmtInt(r.outputTokens)} (${fmtInt(r.thinkingTokens)}) | \`$${r.costUsd.toFixed(4)}\` | \`$${r.costIfThinkingBilledSeparately.toFixed(4)}\` | \`${r.artifact}\` |`,
+      `| ${r.day} | \`${r.runId}\` | ${r.mode} | \`${r.model}\` | ${r.records} | ${r.apiRequests} | ${fmtInt(r.inputTokens)} / ${fmtInt(r.cachedInputTokens)} | ${fmtInt(r.maxInputTokensPerRecord)} | ${fmtInt(r.outputTokens)} (${fmtInt(r.thinkingTokens)}) | \`$${r.costUsd.toFixed(4)}\` | \`$${r.costIfThinkingBilledSeparately.toFixed(4)}\` | \`${r.artifact}\` |`,
   ),
-  `| **Total** | **${runs.length} runs** | **All Ember** | \`muse-ember-1.0\` | **${total.records}** | **${fmtInt(total.inputTokens)} / ${fmtInt(total.cachedInputTokens)}** | **${fmtInt(total.maxInputTokensPerRecord)}** | **${fmtInt(total.outputTokens)} (${fmtInt(total.thinkingTokens)})** | **\`$${total.costUsd.toFixed(4)}\`** | **\`$${total.costIfThinkingBilledSeparately.toFixed(4)}\`** | \`build/results/ember-trace/ember-trace.json\` |`,
+  `| **Total** | **${runs.length} runs** | **All Ember** | \`muse-ember-1.0\` | **${total.records}** | **${total.apiRequests}** | **${fmtInt(total.inputTokens)} / ${fmtInt(total.cachedInputTokens)}** | **${fmtInt(total.maxInputTokensPerRecord)}** | **${fmtInt(total.outputTokens)} (${fmtInt(total.thinkingTokens)})** | **\`$${total.costUsd.toFixed(4)}\`** | **\`$${total.costIfThinkingBilledSeparately.toFixed(4)}\`** | \`build/results/ember-trace/ember-trace.json\` |`,
   '',
-  '## 4. Complete Per-Call / Per-Case Record (`68` Records)',
+  `## 4. Complete Per-Call / Per-Case Record (\`${records.length}\` Records; \`${total.apiRequests}\` Underlying API Requests)`,
   '',
-  '| # | Run | Case | Side / Effort | Input (uncached+cached) | Output (`thinking`) | Latency | Cost (`costUsd`) | Cost (+Think) | Outcome / Verdict |',
-  '|---:|---|---|---|---:|---:|---:|---:|---:|---|',
+  `Each row below is a **per-case / per-call record**, not a 1:1 count of HTTP API requests. In \`day1-agentic-spot\`, all ${agenticRun.records} agentic cases took \`${(agenticRun.apiRequests / agenticRun.records).toFixed(0)}\` model turns each (\`mean ${(agenticRun.apiRequests / agenticRun.records).toFixed(1)} turns/case\` = **\`${agenticRun.apiRequests}\` API requests** for ${agenticRun.records} records), so **\`${records.length}\` records ≠ \`${records.length}\` API requests** — the exact total underlying Meta Model API requests counted across all stored run files is **\`${total.apiRequests}\` requests** (\`1\` test-call + \`4\` probe + \`1\` smoke + \`50\` baseline + \`${agenticRun.apiRequests}\` agentic turns + \`1\` intake + \`1\` dryrun appeal + \`5\` payer).`,
+  '',
+  '| # | Run | Case | Side / Effort | Reqs | Input (uncached+cached) | Output (`thinking`) | Latency | Cost (`costUsd`) | Cost (+Think) | Outcome / Verdict |',
+  '|---:|---|---|---|---:|---:|---:|---:|---:|---:|---|',
   ...records.map(
     (r, idx) =>
-      `| ${idx + 1} | \`${r.runId}\` | \`${r.caseId}\` | ${r.side}/${r.effort}${r.agentic ? ' (agentic)' : ''} | ${fmtInt(r.totalInputTokens)} (${fmtInt(r.inputTokens)}+${fmtInt(r.cachedInputTokens)}) | ${fmtInt(r.outputTokens)} (${fmtInt(r.thinkingTokens)}) | ${r.latencyMs}ms | \`$${r.costUsd.toFixed(6)}\` | \`$${r.costIfThinkingBilledSeparately.toFixed(6)}\` | \`${r.outcome}\` / \`${r.verdict}\` |`,
+      `| ${idx + 1} | \`${r.runId}\` | \`${r.caseId}\` | ${r.side}/${r.effort}${r.agentic ? ' (agentic)' : ''} | ${r.apiRequests} | ${fmtInt(r.totalInputTokens)} (${fmtInt(r.inputTokens)}+${fmtInt(r.cachedInputTokens)}) | ${fmtInt(r.outputTokens)} (${fmtInt(r.thinkingTokens)}) | ${r.latencyMs}ms | \`$${r.costUsd.toFixed(6)}\` | \`$${r.costIfThinkingBilledSeparately.toFixed(6)}\` | \`${r.outcome}\` / \`${r.verdict}\` |`,
   ),
   '',
   '_Generated deterministically from stored artifacts by `npm run trace` (`build/scripts/build-trace.ts`). Zero additional API calls._',
@@ -376,5 +387,5 @@ const md: string[] = [
 
 writeFileSync(join(repoRoot, 'docs', 'TRACE.md'), md.join('\n'));
 console.log(
-  `trace written: ${runs.length} runs, ${records.length} records, maxInput=${total.maxInputTokensPerRecord}, cost=$${total.costUsd.toFixed(4)}, costPlusThinking=$${total.costIfThinkingBilledSeparately.toFixed(4)}`,
+  `trace written: ${runs.length} runs, ${records.length} records, ${total.apiRequests} apiRequests, maxInput=${total.maxInputTokensPerRecord}, cost=$${total.costUsd.toFixed(4)}, costPlusThinking=$${total.costIfThinkingBilledSeparately.toFixed(4)}`,
 );

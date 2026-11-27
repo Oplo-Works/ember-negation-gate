@@ -1,3 +1,4 @@
+// Modified for Ember Negation Gate (Oplo-Works, Nov 2026) — Apache-2.0 §4(b) notice.
 // The gate, in the browser. Once a replay has reached its verdict, a reader can
 // change a sentence (its words, its quote, or its citation) and have the same
 // gate the harness ran re-check it against the same case: the same module

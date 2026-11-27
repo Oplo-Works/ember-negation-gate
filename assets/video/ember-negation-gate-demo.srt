@@ -1,19 +1,19 @@
 1
-00:00:00,000 --> 00:00:37,470
-When health insurers deny claims automatically, LITMUS v1.7 blocks fabricated numbers and quotes with zero misses: 8,602 of 8,602 hard corruptions caught. But it caught 0 of 2,382 negation and pronoun flips. Drop one word "not", and LITMUS still passes it. Ember Negation Gate closes that blind spot with a deterministic second pass on Muse Ember: 93.0 percent held-out soft detection, and 2.8 percent held-out, or 1.2 percent across all 50 cases, false rejections.
+00:00:00,000 --> 00:00:44,270
+Ember Negation Gate forks James Rosing's Apache-2.0 LITMUS benchmark, ports it to Muse Ember, and adds a new deterministic second pass. LITMUS v1.7 caught 8,602 of 8,602 hard fabrications, yet 0 of 2,382 negation and pronoun flips. Drop one word "not", and it passes. Our second pass catches 93 of 100 held-out injected corruptions — moving soft detection from 0 to 88 to 93 percent — at 2.8 percent sentence or 2 of 10 draft held-out false rejections, sending blocked drafts to physician review.
 
 2
-00:00:38,120 --> 00:01:17,510
-Here is the end-to-end Ember dry run on case-001, HIPPS code KDOB1. Every sentence passes LITMUS v1.7 and the deterministic second pass v1.1. Now let us test the gate live in the browser on sentence 2: "home health could not provide". One click drops the word "not". LITMUS v1.7 still stamps verified because the quote and numbers remain in the chart. Immediately, the second pass highlights the flipped sentence in red, blocks the packet with "negation-dropped", and waits until we restore the verified draft.
+00:00:44,870 --> 00:01:18,210
+Here is a live Muse Ember dry run on synthetic case-001, HIPPS code KDOB1. Ember generates the draft; both gates verify every sentence. Now watch sentence 2: home health could not provide. One click drops "not". LITMUS v1.7 still stamps verified because the quote and numbers remain in the chart. Immediately, second pass v1.1 highlights the flip in red, blocks the packet with negation-dropped for physician review, and clears only when restored.
 
 3
-00:01:18,160 --> 00:01:46,300
-When every sentence verifies under both gates, the viewer compiles a single-page appeal packet with numbered footnotes linking straight back to the chart, the LITMUS v1.7 and second pass v1.1 stamps, an input hash, and a blank signature line for the physician. It also formats cleanly on a 390-pixel phone viewport with zero horizontal overflow and pixel-for-pixel desktop invariance.
+00:01:18,810 --> 00:01:45,480
+When every sentence verifies under both gates, the viewer compiles a single-page unsigned appeal packet with numbered chart footnotes, LITMUS v1.7 and second pass v1.1 stamps, an input hash, and a blank signature line for the physician. It also formats cleanly on a 390-pixel phone viewport with zero horizontal overflow and zero desktop layout drift.
 
 4
-00:01:46,950 --> 00:02:12,370
-Muse Ember also handles agentic chart reading, selective tool calls reaching 5 of 5 agreement and 100 percent support coverage. And the gate works symmetrically from the payer side: on a five-case bidirectional check, Ember passes verified denials where criteria fail and declines to deny supported care — 5 of 5 agreement with zero second-pass false blocks.
+00:01:46,080 --> 00:02:09,270
+Muse Ember also reads charts agentically across two turns per case with 5 of 5 agreement and 100 percent support coverage, and runs symmetrically from the payer side with 5 of 5 agreement and zero false blocks. The submitted runtime calls Muse Ember only; upstream Spark and Wonder files remain offline references.
 
 5
-00:02:13,020 --> 00:02:57,820
-Across the sealed benchmark: 93.0 percent held-out soft detection, 2.8 percent held-out or 1.2 percent 50-case false rejections, and 100 percent hard classes. Total API spend across all Ember runs is 7.1 cents under costUsd — or 7.3 cents for the 50-case baseline and 10.4 cents total if thinking tokens were billed separately — well under the 10 dollar cap. Reused LITMUS v1.7, benchmark, and base viewer are Apache-2.0 and CC BY 4.0 by James H. Rosing; new work adds the Ember port, negation-gate second pass v1.1, and sealed measurement.
+00:02:09,880 --> 00:02:52,860
+Final numbers: 93 of 100 held-out soft corruptions caught, 7 missed, and 76 of 78 collision corruptions missed; 464 of 464 hard classes caught. Draft-level false rejections are 2 of 10 held-out, 2 of 27 all-50 including 25 tuning cases at zero, and 26 of 112 large-N; offline baseline combined agreement is 45 of 50. Total spend across 73 requests is 7.1 cents, or 10.4 cents with separate thinking billing. Reused LITMUS is Apache-2.0 and CC BY 4.0 by James Rosing.
