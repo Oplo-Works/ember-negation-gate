@@ -12,7 +12,7 @@
 | 항목 | 상태 | 결과 요약 |
 |---|---|---|
 | `KD0B1` OCR 오독 사전 점검 (영상 녹화 전) | 완료 | 패킷(`case-001-appeal-packet.txt` `Re: HIPPS KDOB1...`), 케이스 JSON(`KDOB1`), 드라이런 JSON 및 뷰어 헤더 모두 **`KDOB1`** 정상 확인 (수정 불필요; `KD0B1`은 raw `intake` OCR 기록에만 격리됨) |
-| 3분 데모 영상 & 자막 | 완료 | `assets/video/ember-negation-gate-demo.mp4` (**148.11초 = 2분 28초**, `1920×1080`, H.264 + AAC, `15.84 MB` / `16,613,396 bytes`) + `.srt` + `EMBER-SHOT-LIST.md` |
+| 3분 데모 영상 & 자막 | 완료 | `assets/video/ember-negation-gate-demo.mp4` (**175.24초 = 2분 55.2초**, `1920×1080`, H.264 + AAC, **`17.64 MB` / `18,493,226 bytes`**, **`gemini-3.8-flash-tts`** + Voice Design `voice_u8xntfvxhr9o`) + `.srt` + `EMBER-SHOT-LIST.md` |
 | 프롬프트 / 토큰 트레이스 정리 | 완료 | `docs/TRACE.md` + `build/results/ember-trace/ember-trace.json` (`8`런 `68`레코드, `muse-ember-1.0` 전용, **thinking 토큰 미청구 가정 및 청구 시 상한선 명시**) |
 | `README.md` 최종본 | 완료 | 상단에 재사용 vs 신규 작업 분리, 측정 수치, 실행법, 행정·합성 데이터 한정, **Apache-2.0 / CC BY 4.0** 출처 표기 추가 (하단 원저자 논문·`figures` 13개·`tables` 7개·`test-count` 309 보존) |
 | 공개 저장소 위생 점검 | 완료 | `PUBLIC` + `Apache-2.0`, `scripts/phi_check.py` 통과, `.env` 커밋/이력 없음, secret 스캔 클린, `typecheck`·`npm test` (`309`건)·`viewer:check` 통과 |
@@ -32,16 +32,24 @@
 
 ## 3. 3분 데모 영상 (`assets/video/ember-negation-gate-demo.mp4`)
 
-- **생성 스크립트:** `build/scripts/record-demo.ts` (Playwright Chromium `1920×1080` 실화면 녹화 + `edge-tts` `en-US-AndrewNeural` 음성 합성 + `ffmpeg` H.264/AAC muxing)
-- **영상 사양 (`ffprobe` 검증):** `148.106s` (2분 28.1초 ≤ 180초 제한), `1920×1080`, `h264` (`30fps`) + `aac`, `16,613,396 bytes` (`15.84 MB`)
-- **자막 / 샷 리스트:** `assets/video/ember-negation-gate-demo.srt`, `assets/video/EMBER-SHOT-LIST.md`
-- **키프레임 시각 점검 (`%TEMP%/ember-demo-frames/f1~f4.png`):** 4장 모두 해상도·가독성·색상·수치 일치(`HIPPS KDOB1`, 빨간 차단 하이라이트 포함) 직접 확인.
-- **씬별 구성 (훅 및 모든 수치 출처 일치):**
-  1. **Scene 1 — Hook (`the-missing-not`, ~34.8s):** `"8,602/8,602 vs 0/2,382 → 측정값: held-out soft detection 93.0% (93/100), 오거부 2.8% (3/107, held-out) / 1.2% (3/254, 전체 50케이스), hard 100.0% (464/464)"` + `"home health could not provide"` → `"could provide"` 예시 대비 카드.
-  2. **Scene 2 — Live Viewer Fix (`case-001`, ~32.9s):** `muse-ember-1.0` 드라이런(`PASS 9/9`, `litmus v1.7`, `second-pass v1.1`) → Sentence 2 `test the gate` → `flip negation`(`"not"` 제거) → **LITMUS `✓ verified`** vs **2차 패스 `⚠ blocked` (`negation-dropped`)**, 빨간 문장 하이라이트 및 3단계 흐름 표시 → `restore` 원복.
-  3. **Scene 3 — Unsigned Appeal Packet & 390px Phone Shell (~24.2s):** `case-001` `the writ` (`DRAFT, unsigned, not sent`, 각주 9건, `LITMUS gate v1.7 and negation/pronoun second pass v1.1`, 의사 서명란) + 실제 `390×844` 모바일 폰 화면(`0` 가로 오버플로우, 데스크톱 불변성 `0`px 차이) 병렬 소개.
-  4. **Scene 4 — Agentic Tool-Calling & Bidirectional Payer (`muse-ember-1.0`, ~21.1s):** `ember-agentic-spot` (`case-001` 차트 선택 조회, `5/5`, `100%` support coverage) + `ember-payer` (`case-004` `Draft determination`, `payer side, post hoc`, `PASS 7/7`, `5/5` 일치, 2차 패스 오차단 `0`).
-  5. **Scene 5 — Scoreboard, Spend Disclosure & Attribution (~38.6s):** `Scoreboard` (`11`행) + 마감 수치/출처 카드 (`$0.0708` / `$10` 상한, thinking 토큰 별도 과금 시 베이스라인 `≈ $0.073` / 누적 `$0.1042` 병기; Reused vs New 및 Apache-2.0 / CC BY 4.0 표기).
+### 음성 교체 업데이트 (`gemini-3.8-flash-tts` + Voice Design)
+- **신규 TTS 모델:** `gemini-3.8-flash-tts` (`https://generativelanguage.googleapis.com/v1beta`, 기존 `edge-tts` / 레거시 TTS 제거 및 API 키 로테이션 로더 반영)
+- **Voice Design (`POST /v1beta/voices`, `type="prompted"`, `store=true`):**
+  - **Voice ID:** `voice_u8xntfvxhr9o` (`GEMINI_API_KEY` 단일 화자로 5개 씬 전체 일관 합성)
+  - **Voice Design 프롬프트:** `"A warm, friendly woman in her early 30s with a clear American accent, speaking like a documentary narrator — conversational, natural, unhurried, with a smile in her voice."`
+  - **`speech_metadata.style` (본문 미포함, `v1beta/interactions` `annotations`에만 전달):** `"Read aloud in a warm, friendly tone, like a knowledgeable friend explaining something interesting. Natural pacing, clear articulation, conversational — not a news anchor, not a commercial."`
+- **생성 파일 검증 (`ffprobe` + `Get-FileHash` + 키프레임 4장 육안 점검):**
+  - **`assets/video/ember-negation-gate-demo.mp4`:** 길이 **`175.241s` (2분 55.24초 ≤ 180초)** · 해상도/코덱 `1920×1080` `h264` (`30fps`) + `aac` · 크기 **`18,493,226 bytes` (`17.64 MB`)** · SHA-256 **`3EE95E6A96279179B36E8A606988D4C37AA7FAAFFB5A2965A5E925D07CCCFED3`**
+  - **`assets/video/ember-negation-gate-demo.srt`:** SHA-256 **`5C8BE68097B09C97E19C11ACDFD177751AC8228C3461E83EDA16C3C2C9F5D793`**
+  - **키프레임 4장(`%TEMP%/ember-demo-frames-v2/f1~f4.png`) 육안 점검:** Scene 1 훅 카드, Scene 2 실시간 `flip negation` 빨간 차단(`negation-dropped`) + `HIPPS KDOB1`, Scene 3 `390×844` 폰 Writ 분할 슬라이드, Scene 5 마감 수치/출처 카드 모두 이상 없음 확인.
+- **Meta Model API 비용 영향:** `$0.0000` (누적 `$0.0708` / `$10.0000` 유지).
+
+### 씬별 구성 (훅 및 모든 수치 출처 일치)
+1. **Scene 1 — Hook (`the-missing-not`, `0:00:00–0:00:37.47`):** `"8,602/8,602 vs 0/2,382 → 측정값: held-out soft detection 93.0% (93/100), 오거부 2.8% (3/107, held-out) / 1.2% (3/254, 전체 50케이스), hard 100.0% (464/464)"` + `"home health could not provide"` → `"could provide"` 예시 대비 카드.
+2. **Scene 2 — Live Viewer Fix (`case-001`, `0:00:38.12–0:01:17.51`):** `muse-ember-1.0` 드라이런(`PASS 9/9`, `litmus v1.7`, `second-pass v1.1`) → Sentence 2 `test the gate` → `flip negation`(`"not"` 제거) → **LITMUS `✓ verified`** vs **2차 패스 `⚠ blocked` (`negation-dropped`)**, 빨간 문장 하이라이트 및 3단계 흐름 표시 → `restore` 원복.
+3. **Scene 3 — Unsigned Appeal Packet & 390px Phone Shell (`0:01:18.16–0:01:46.30`):** `case-001` `the writ` (`DRAFT, unsigned, not sent`, 각주 9건, `LITMUS gate v1.7 and negation/pronoun second pass v1.1`, 의사 서명란) + 실제 `390×844` 모바일 폰 화면(`0` 가로 오버플로우, 데스크톱 불변성 `0`px 차이) 병렬 소개.
+4. **Scene 4 — Agentic Tool-Calling & Bidirectional Payer (`0:01:46.95–0:02:12.37`):** `ember-agentic-spot` (`case-001` 차트 선택 조회, `5/5`, `100%` support coverage) + `ember-payer` (`case-004` `Draft determination`, `payer side, post hoc`, `PASS 7/7`, `5/5` 일치, 2차 패스 오차단 `0`).
+5. **Scene 5 — Scoreboard, Spend Disclosure & Attribution (`0:02:13.02–0:02:57.82`):** `Scoreboard` (`11`행) + 마감 수치/출처 카드 (`$0.0708` / `$10` 상한, thinking 토큰 별도 과금 시 베이스라인 `≈ $0.073` / 누적 `$0.1042` 병기; Reused vs New 및 Apache-2.0 / CC BY 4.0 표기).
 
 ---
 
@@ -87,6 +95,6 @@
 
 ## 7. Git 커밋/푸시 및 제출 대기 상태
 
-- **Day-5 아티팩트 커밋 & 푸시:** `3c9a434` (`README.md`, `SPEND-LOG.md`, `docs/TRACE.md`, `build/package.json`, `build/scripts/build-trace.ts`, `build/scripts/record-demo.ts`, `build/results/ember-trace/ember-trace.json`, `assets/video/EMBER-SHOT-LIST.md`, `assets/video/ember-negation-gate-demo.srt`, `assets/video/ember-negation-gate-demo.mp4` — 로컬 전용 `GEMINI.md`, `docs/ember-*.md`, `.env` 미포함).
-- **제출 대기:** 모든 코드, 측정, 트레이스, README, 3분 데모 영상, 공개 저장소 위생 점검이 완료되었습니다.
-  - **Cerebral Valley 제출 (`https://cerebralvalley.ai/e/muse-ember-hackathon/hackathon/submit`, 마감: 2026-12-02 21:00 ET, Gemma 최종 선정 18:59 ET 이후 진행)** 은 **사용자 및 검증자(`따까리`)의 명시적 GO 승인 전까지 수행하지 않고 대기**합니다.
+- **Day-5 아티팩트 커밋 & 푸시:** `3c9a434` (`README.md`, `SPEND-LOG.md`, `docs/TRACE.md`, `build/package.json`, `build/scripts/build-trace.ts`, `build/results/ember-trace/ember-trace.json`) 및 **`2832418`** (Gemini 3.8 Flash TTS Voice Design `voice_u8xntfvxhr9o` 내레이션 교체: `build/scripts/record-demo.ts`, `assets/video/EMBER-SHOT-LIST.md`, `assets/video/ember-negation-gate-demo.srt`, `assets/video/ember-negation-gate-demo.mp4` — 로컬 전용 `GEMINI.md`, `docs/ember-*.md`, `.env` 미포함).
+- **제출 및 유튜브 업로드 대기:** 모든 코드, 측정, 트레이스, README, Gemini 3.8 Flash TTS 3분 데모 영상, 공개 저장소 위생 점검이 완료되었습니다.
+  - **YouTube 업로드 및 Cerebral Valley 제출 (`https://cerebralvalley.ai/e/muse-ember-hackathon/hackathon/submit`, 마감: 2026-12-02 21:00 ET, Gemma 최종 선정 18:59 ET 이후 진행)** 은 **사용자 및 검증자(`따까리`)의 명시적 GO 승인 전까지 수행하지 않고 대기**합니다.
