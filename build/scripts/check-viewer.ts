@@ -9,14 +9,64 @@
 // and on a phone-sized viewport the dock drives the replay. Writes frames to
 // --out (default the system temp directory) so a reader can look at them.
 // `npm run viewer:check` after `npm run viewer`.
-import { spawn } from 'node:child_process';
-import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { createServer, type Server } from 'node:http';
+import { existsSync, readdirSync, readFileSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
+import { join, dirname, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright-core';
 import { buildTimeline, type ResultsFile, type ViewerCase } from '../viewer/src/replay.js';
+
+function findChromiumExecutable(): string | undefined {
+  const defaultPath = chromium.executablePath();
+  if (defaultPath && existsSync(defaultPath)) return defaultPath;
+  const localAppData = process.env['LOCALAPPDATA'];
+  if (!localAppData) return undefined;
+  const cacheDir = join(localAppData, 'ms-playwright');
+  if (!existsSync(cacheDir)) return undefined;
+  const dirs = readdirSync(cacheDir).sort().reverse();
+  for (const d of dirs) {
+    if (d.startsWith('chromium-')) {
+      const exe = join(cacheDir, d, 'chrome-win64', 'chrome.exe');
+      if (existsSync(exe)) return exe;
+      const exe32 = join(cacheDir, d, 'chrome-win', 'chrome.exe');
+      if (existsSync(exe32)) return exe32;
+    }
+  }
+  return undefined;
+}
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function startViewerServer(rootDir: string, port: number): Promise<Server> {
+  const root = resolve(rootDir);
+  const server = createServer((req, res) => {
+    const rawPath = (req.url ?? '/').split('?')[0] ?? '/';
+    const rel = decodeURIComponent(rawPath === '/' ? '/index.html' : rawPath).replace(/^\/+/, '');
+    const target = resolve(root, rel);
+    if (!target.startsWith(root) || !existsSync(target) || statSync(target).isDirectory()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    const ext = extname(target).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME[ext] ?? 'application/octet-stream' });
+    res.end(readFileSync(target));
+  });
+  return new Promise((ok, err) => {
+    server.once('error', err);
+    server.listen(port, '127.0.0.1', () => ok(server));
+  });
+}
 
 const here = dirname(fileURLToPath(import.meta.url));
 const viewer = join(here, '..', 'viewer');
@@ -51,14 +101,15 @@ export function stripNarrow(css: string): string {
 }
 
 async function main(): Promise<void> {
-  const server = spawn('python3', ['-m', 'http.server', String(port), '--directory', viewer], { stdio: 'ignore' });
+  const server = await startViewerServer(viewer, port);
   const base = `http://127.0.0.1:${port}/`;
   const problems: string[] = [];
   try {
     await waitForServer(`${base}data/index.json`);
-    const manifest = JSON.parse(readFileSync(join(viewer, 'data', 'index.json'), 'utf8')) as { results: { file: string; group?: string; model: string; repair?: number; live?: boolean }[] };
+    const manifest = JSON.parse(readFileSync(join(viewer, 'data', 'index.json'), 'utf8')) as { results: { file: string; group?: string; tag?: string; side?: 'payer'; model: string; repair?: number; live?: boolean; cases?: number }[] };
     const cases = JSON.parse(readFileSync(join(viewer, 'data', 'cases.json'), 'utf8')) as ViewerCase[];
-    const browser = await chromium.launch({ headless: true });
+    const executablePath = findChromiumExecutable();
+    const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
     const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'no-preference' });
     page.on('console', m => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
     page.on('pageerror', e => problems.push(`page error: ${e.message}`));
@@ -164,12 +215,6 @@ async function main(): Promise<void> {
     await still.waitForFunction(() => document.fonts.status === 'loaded', null, { timeout: 15_000 });
     await still.waitForTimeout(400);
     const withoutShell = await still.screenshot({ fullPage: true });
-    // Two paints of the same layout differ by a level or two at antialiased
-    // corners and hairlines, so the compare is per pixel with a tolerance: a
-    // pixel moved by more than 24 levels on a channel is a change, and so is
-    // more than one pixel in two thousand touched at all; the rest is reported. Decoded in the page on a canvas, so
-    // the check needs no image library.
-    // Passed as source text: tsx wraps named inner functions in a helper the page does not have.
     const compare = `async ([a, b]) => {
       const load = src => new Promise((ok, err) => { const im = new Image(); im.onload = () => ok(im); im.onerror = err; im.src = 'data:image/png;base64,' + src; });
       const [ia, ib] = await Promise.all([load(a), load(b)]);
@@ -184,7 +229,6 @@ async function main(): Promise<void> {
       return { size: '', major, minor, total: da.length / 4 };
     }`;
     const diff = await still.evaluate(`(${compare})(${JSON.stringify([withShell.toString('base64'), withoutShell.toString('base64')])})`) as { size: string; major: number; minor: number; total: number };
-    // A layout change moves hundreds of pixels by whole colours; antialiasing moves a few dozen by a level or two.
     if (diff.major !== 0 || diff.minor > diff.total / 2000) {
       writeFileSync(join(out, 'desktop-with-shell.png'), withShell);
       writeFileSync(join(out, 'desktop-without-shell.png'), withoutShell);
@@ -206,7 +250,6 @@ async function main(): Promise<void> {
     const phoneStatus0 = await phone.textContent('#dock-count');
     if (!/^0 of \d+ read$/.test(phoneStatus0 ?? '')) problems.push(`phone: the dock count at rest reads "${phoneStatus0}"`);
     await phone.screenshot({ path: join(out, 'phone-case-025-rest.png'), fullPage: false });
-    // The pager: the strip opens on the chart; a tap on the third dot pages to the draft and the dot follows.
     const pagerRest = await phone.evaluate(() => getComputedStyle(document.getElementById('pager')!).display !== 'none' && document.getElementById('panels')!.scrollLeft === 0 && document.querySelector('.pager-dot.on')?.textContent === 'Chart');
     if (!pagerRest) problems.push('phone: the pager is not shown on the chart at rest');
     await phone.tap('.pager-dot[data-panel="draft"]');
@@ -221,8 +264,6 @@ async function main(): Promise<void> {
     const overflow = await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (overflow) problems.push('phone: the page runs wider than the screen');
     await phone.screenshot({ path: join(out, 'phone-case-025-writ.png'), fullPage: false });
-    // The footnote sheet: a tap on the first footnote number opens the cited
-    // entry with the quote marked; next walks to the second; Escape closes.
     const keptData = JSON.parse(readFileSync(join(viewer, 'data', 'results', keptFile), 'utf8')) as ResultsFile;
     const r025 = keptData.results.find(r => r.caseId === 'case-025')!;
     await phone.tap('#writ-body sup');
@@ -236,8 +277,6 @@ async function main(): Promise<void> {
     if (sheetTitle !== `Footnote 2 of ${r025.gate!.sentences.length}`) problems.push(`phone: next did not walk to footnote 2 (title "${sheetTitle}")`);
     await phone.keyboard.press('Escape');
     await phone.waitForFunction(() => !(document.getElementById('sheet') as HTMLDialogElement).open, null, { timeout: 5_000 }).catch(() => problems.push('phone: Escape did not close the sheet'));
-    // Writ first: a case opened without a step lands on its verdict with the
-    // instrument open, above the replay.
     await phone.goto(`${base}#file=${encodeURIComponent(keptFile)}&case=case-025`, { waitUntil: 'load' });
     await phone.waitForSelector('#writ:not([hidden])', { timeout: 10_000 }).catch(() => problems.push('phone: a case without a step did not land on the writ'));
     const writFirst = await phone.evaluate(() => document.getElementById('writ')!.getBoundingClientRect().top < document.getElementById('stage')!.getBoundingClientRect().top && document.getElementById('dock-state')!.textContent === 'PASS');
@@ -245,10 +284,96 @@ async function main(): Promise<void> {
     await phone.screenshot({ path: join(out, 'phone-case-025-landing.png'), fullPage: false });
     await phone.close();
 
+    // 8. Ember Negation Gate: dry-run case + interactive "flip negation" demo + writ + payer determination + phone view.
+    const emberDryRun = manifest.results.find(m => m.group === 'ember' && m.model === 'muse-ember-1.0' && m.tag === 'dry run')
+      ?? manifest.results.find(m => m.group === 'ember' && m.model === 'muse-ember-1.0');
+    let emberChecked = 0;
+    if (!emberDryRun) {
+      problems.push('ember: no muse-ember-1.0 run in viewer manifest');
+    } else {
+      await go(`file=${encodeURIComponent(emberDryRun.file)}&case=case-001&step=end`);
+      await page.waitForSelector('#verdict:not([hidden])', { timeout: 10_000 }).catch(() => problems.push('ember: verdict did not render on case-001'));
+      const stampText = await page.textContent('#ctx-stamp');
+      if (!stampText?.includes('muse-ember-1.0') || !stampText.includes('second-pass')) {
+        problems.push(`ember: context stamp missing muse-ember-1.0 or second-pass ("${stampText}")`);
+      }
+      const flipTarget = await page.evaluate(() => {
+        const edits = [...document.querySelectorAll<HTMLButtonElement>('li.sentence button.edit')];
+        return edits.length > 0;
+      });
+      if (!flipTarget) {
+        problems.push('ember: no sentence edit button available at verdict');
+      } else {
+        // Click edit on first sentence whose flip-demo button is enabled.
+        const count = await page.locator('li.sentence button.edit').count();
+        let demoTriggered = false;
+        for (let idx = 0; idx < count; idx++) {
+          await page.locator('li.sentence').nth(idx).locator('button.edit').click();
+          const flipBtn = page.locator('li.sentence').nth(idx).locator('button.flip-demo');
+          if (await flipBtn.isEnabled()) {
+            await flipBtn.click();
+            await page.waitForSelector('li.sentence[data-second-pass="flagged"]', { timeout: 5_000 }).catch(() => problems.push('ember: flip-negation did not flag sentence in second pass'));
+            const compareTxt = await page.locator('li.sentence').nth(idx).locator('.sp-compare').textContent();
+            if (!compareTxt || !/negation-|polarity-|pronoun-|party-/.test(compareTxt)) {
+              problems.push(`ember: sp-compare missing finding kind ("${compareTxt}")`);
+            }
+            await page.screenshot({ path: join(out, 'ember-case-001-blocked-demo.png'), fullPage: false });
+            await page.locator('li.sentence').nth(idx).getByRole('button', { name: 'restore' }).click();
+            const restored = await page.locator('li.sentence').nth(idx).getAttribute('data-second-pass');
+            if (restored === 'flagged') problems.push('ember: restore did not clear second-pass flagged state');
+            demoTriggered = true;
+            break;
+          }
+          await page.locator('li.sentence').nth(idx).getByRole('button', { name: 'restore' }).click();
+        }
+        if (!demoTriggered) problems.push('ember: no sentence had an enabled flip-negation demo button');
+      }
+      const verdictKind = await page.getAttribute('#verdict', 'data-verdict');
+      if (verdictKind === 'pass') {
+        await page.locator('.writ-open').click();
+        await page.waitForSelector('#writ:not([hidden])', { timeout: 5_000 }).catch(() => problems.push('ember: writ did not open on case-001'));
+        const prov = await page.textContent('#writ-provenance');
+        if (!prov?.includes('muse-ember-1.0') || !prov.includes('second pass')) {
+          problems.push(`ember: writ provenance missing model/second pass ("${prov}")`);
+        }
+        await page.screenshot({ path: join(out, 'ember-case-001-writ.png'), fullPage: true });
+        await page.locator('#writ-close').click();
+      }
+      emberChecked++;
+
+      // Phone viewport check on Ember dry run
+      const emberPhone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+      emberPhone.on('console', m => { if (m.type() === 'error') problems.push(`console error (ember phone): ${m.text()}`); });
+      emberPhone.on('pageerror', e => problems.push(`page error (ember phone): ${e.message}`));
+      await emberPhone.goto(`${base}#file=${encodeURIComponent(emberDryRun.file)}&case=case-001`, { waitUntil: 'load' });
+      await emberPhone.waitForSelector('#verdict:not([hidden])', { timeout: 10_000 }).catch(() => problems.push('ember phone: verdict did not load'));
+      const emberOverflow = await emberPhone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      if (emberOverflow) problems.push('ember phone: horizontal overflow detected');
+      await emberPhone.screenshot({ path: join(out, 'phone-ember-case-001.png'), fullPage: false });
+      await emberPhone.close();
+    }
+
+    const emberPayer = manifest.results.find(m => m.model === 'muse-ember-1.0' && m.side === 'payer');
+    if (emberPayer) {
+      const payerFile = JSON.parse(readFileSync(join(viewer, 'data', 'results', emberPayer.file), 'utf8')) as ResultsFile;
+      const passPayer = payerFile.results.find(r => r.gate?.verdict === 'pass') ?? payerFile.results[0];
+      if (passPayer) {
+        await go(`file=${encodeURIComponent(emberPayer.file)}&case=${passPayer.caseId}&step=end`);
+        await page.waitForSelector('#verdict:not([hidden])', { timeout: 10_000 }).catch(() => problems.push('ember payer: verdict did not render'));
+        const draftHeading = await page.textContent('#draft-h');
+        const payerStamp = await page.textContent('#ctx-stamp');
+        if (draftHeading !== 'Draft determination') problems.push(`ember payer: heading reads "${draftHeading}"`);
+        if (!payerStamp?.includes('payer side')) problems.push(`ember payer: stamp missing payer side ("${payerStamp}")`);
+        if ((await page.locator('.writ-open').count()) !== 0) problems.push('ember payer: writ button should not render on payer side');
+        await page.screenshot({ path: join(out, 'ember-payer-determination.png'), fullPage: false });
+        emberChecked++;
+      }
+    }
+
     await browser.close();
-    console.log(`compare: ${compared} cases laid out; repaired cases shown: ${repairedShown}; scoreboard rows (with header): ${boardRows}; ${invariance}; phone dock drives the replay, the pager pages, the footnote sheet opens and walks, a case lands writ first; frames in ${out}`);
+    console.log(`compare: ${compared} cases laid out; repaired cases shown: ${repairedShown}; scoreboard rows (with header): ${boardRows}; ${invariance}; phone dock drives the replay, the pager pages, the footnote sheet opens and walks, a case lands writ first; ember checks passed: ${emberChecked}; frames in ${out}`);
   } finally {
-    server.kill();
+    await new Promise<void>(resolveClose => server.close(() => resolveClose()));
   }
   if (problems.length) {
     for (const p of problems) console.error(p);

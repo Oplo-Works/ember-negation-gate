@@ -105,6 +105,26 @@ describe('the writ: a passing draft rendered as the instrument the physician wou
     }
     assert.ok(rendered > 80, `rendered ${rendered}`);
   });
+
+  test('second-pass blocks the writ when flagged and appears in provenance when passing', () => {
+    const c = caseOf('case-001');
+    const r = pick(spark, 'case-001');
+    const blocked = {
+      ...r,
+      secondPass: { version: 'build/src/negation-gate.ts v1.1', verdict: 'blocked' as const, reasons: ['sentence 0 flagged'], errored: false, sentences: [], counts: { sentences: 8, pass: 7, flagged: 1, skipped: 0, error: 0 } },
+      combined: { verdict: 'blocked' as const, blockedBy: ['second-pass' as const], reasons: ['[second-pass] sentence 0 flagged'] },
+    };
+    assert.equal(writDocument(c, blocked, spark.run), null);
+
+    const passed = {
+      ...r,
+      secondPass: { version: 'build/src/negation-gate.ts v1.1', verdict: 'pass' as const, reasons: [], errored: false, sentences: [], counts: { sentences: 8, pass: 8, flagged: 0, skipped: 0, error: 0 } },
+      combined: { verdict: 'pass' as const, blockedBy: [], reasons: [] },
+    };
+    const doc = writDocument(c, passed, spark.run)!;
+    assert.ok(doc);
+    assert.match(doc.provenance, /negation\/pronoun second pass v1\.1/);
+  });
 });
 
 // The footnote sheet (Nov 1, the phone): a tap on a footnote number opens the

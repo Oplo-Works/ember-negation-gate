@@ -32,6 +32,8 @@ export function writDocument(c: ViewerCase, r: ViewerResult, run: ResultsFile['r
   const gate = r.gate;
   if (!gate || gate.verdict !== 'pass' || gate.sentences.length === 0) return null;
   if (!gate.sentences.every(s => s.status === 'verified')) return null;
+  if (r.combined && r.combined.verdict !== 'pass') return null;
+  if (r.secondPass && r.secondPass.verdict === 'blocked') return null;
   const entries = new Map(c.chart.map(e => [e.id, e]));
   const sentences = gate.sentences.map((s, i) => ({ n: i + 1, text: s.text }));
   const footnotes: WritFootnote[] = gate.sentences.map((s, i) => {
@@ -42,8 +44,10 @@ export function writDocument(c: ViewerCase, r: ViewerResult, run: ResultsFile['r
   const dates = c.denial.serviceEnd ? `${c.denial.dateOfService} to ${c.denial.serviceEnd}` : c.denial.dateOfService;
   const hash = (gate as { inputHash?: string }).inputHash;
   const version = /v\d+(?:\.\d+)?/.exec(gate.litmus ?? '')?.[0] ?? '';
+  const spVersion = r.secondPass ? (/v\d+(?:\.\d+)?/.exec(r.secondPass.version)?.[0] ?? '') : '';
+  const spClause = spVersion ? ` and negation/pronoun second pass ${spVersion}` : '';
   const repaired = run.repair && r.repairs && r.repairs.length > 0 ? ` after ${r.repairs.length} repair turn${r.repairs.length > 1 ? 's' : ''} (post hoc; the first verdict was blocked)` : '';
-  const provenance = `Drafted by ${run.model} (${run.provider}), run started ${run.startedAt.slice(0, 10)}, from the synthetic record of ${c.patient.alias}${repaired}. Every sentence verified against its cited entry by the LITMUS gate ${version}${hash ? `; input hash ${hash}` : ''}. Synthetic data only.`;
+  const provenance = `Drafted by ${run.model} (${run.provider}), run started ${run.startedAt.slice(0, 10)}, from the synthetic record of ${c.patient.alias}${repaired}. Every sentence verified against its cited entry by the LITMUS gate ${version}${spClause}${hash ? `; input hash ${hash}` : ''}. Synthetic data only.`;
   return {
     heading: 'Response to claim denial',
     to: `${c.payer.name}, ${c.payer.planType}`,

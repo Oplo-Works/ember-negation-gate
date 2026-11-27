@@ -610,3 +610,38 @@ describe('the compare tab: three models side by side on one case', () => {
     assert.equal(one[0]!.file, 'd');
   });
 });
+
+describe('second pass in the viewer timeline', () => {
+  test('a second-pass block flags its sentence and blocks the verdict even when LITMUS passed', () => {
+    const c = caseOf(passing);
+    const gate = passing.gate!;
+    const spSentences = gate.sentences.map((s, i) => (
+      i === 0
+        ? { index: s.index, text: s.text, citation: s.citation, quote: s.quote, status: 'flagged' as const, reason: 'negation-dropped: "without" flipped to "with"', findings: [{ kind: 'negation-dropped' as const, token: 'with', sourceToken: 'without', citation: s.citation, detail: '"without" flipped to "with"' }] }
+        : { index: s.index, text: s.text, citation: s.citation, quote: s.quote, status: 'pass' as const, reason: 'pass', findings: [] }
+    ));
+    const r: ViewerResult = {
+      ...passing,
+      secondPass: {
+        version: 'build/src/negation-gate.ts v1.1',
+        verdict: 'blocked',
+        reasons: ['sentence 0 flagged: negation-dropped: "without" flipped to "with"'],
+        errored: false,
+        sentences: spSentences,
+        counts: { sentences: gate.sentences.length, pass: gate.sentences.length - 1, flagged: 1, skipped: 0, error: 0 },
+      },
+      combined: {
+        verdict: 'blocked',
+        blockedBy: ['second-pass'],
+        reasons: ['[second-pass] sentence 0 flagged: negation-dropped: "without" flipped to "with"'],
+      },
+    };
+    const steps = buildTimeline(r, c);
+    const end = stateAt(steps, r, c, steps.length);
+    assert.equal(end.verdict?.verdict, 'blocked');
+    assert.deepEqual(end.verdict?.blockedBy, ['second-pass']);
+    assert.equal(end.verdict?.blockedSentence, 0);
+    assert.equal(end.sentences[0]?.secondPass?.status, 'flagged');
+    assert.equal(end.counters.sentencesVerified, gate.sentences.length - 1);
+  });
+});

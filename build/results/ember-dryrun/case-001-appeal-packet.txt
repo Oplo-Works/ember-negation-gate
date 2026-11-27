@@ -1,0 +1,27 @@
+DRAFT, unsigned, not sent. Prepared by a machine and verified against the record by the gate; it becomes an appeal only under the physician’s signature, and the physician decides whether the record satisfies the criteria.
+
+RESPONSE TO CLAIM DENIAL
+
+To: Silverline Medicare Advantage, Medicare Advantage
+Re: HIPPS KDOB1, skilled nursing facility continued stay, days 15 through 28, after hip fracture repair; date of service 2026-09-13 to 2026-09-26; denied under CARC 50, RARC N10; SYN-001, 79 year old male
+
+The payer’s reason: “Based on review of the clinical record, the member no longer required daily skilled services as of day 15 and could have been safely managed at home with home health services.”
+
+The payer’s stated reason is quoted above. The record, cited entry by entry below, documents the following.
+
+The patient came to the skilled unit after a 4 day inpatient stay for a left femoral neck fracture treated with cephalomedullary nail fixation. [1] He lives alone in a second-floor walk-up with 14 steps, no elevator and no caregiver available during the day. [2] The record states home health could not provide twice daily transfer assistance and daily injections for someone living alone, so the skilled services required an inpatient setting as a practical matter. [3] During the continued stay he received PT 5 days this week for 45 to 60 minutes per session plus OT 5 days. [4] Daily skilled nursing continued with enoxaparin 40 subcutaneous daily through day 28. [5] His ambulation improved from 40 feet to 110 feet with the rolling walker and contact guard during the preceding week. [6] The following week ambulation improved from 110 to 200 feet with the rolling walker and supervision. [7] He also progressed to 4 steps with one rail and minimal assist on his first stair attempt. [8] By the final summary he managed 14 steps with one rail and supervision. [9]
+
+Record cited
+[1] note-001, 2026-08-30, history and physical: “after a 4 day inpatient stay for a left femoral neck fracture treated with cephalomedullary nail fixation on hospital day 1”
+[2] note-001, 2026-08-30, history and physical: “Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day”
+[3] note-009, 2026-09-07, hospital progress note: “Home health could not provide twice daily transfer assistance and daily injections for someone living alone”
+[4] note-013, 2026-09-13, therapy note: “PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days”
+[5] note-016, 2026-09-15, nursing note: “Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28”
+[6] note-013, 2026-09-13, therapy note: “Ambulation 40 feet to 110 feet with the rolling walker and contact guard”
+[7] note-021, 2026-09-20, therapy note: “ambulation 110 to 200 feet with the rolling walker and supervision”
+[8] note-021, 2026-09-20, therapy note: “Stairs: 4 steps with one rail and minimal assist, first attempt”
+[9] note-025, 2026-09-26, therapy note: “Stairs 14 steps with one rail and supervision”
+
+Drafted by muse-ember-1.0 (meta), run started 2026-11-27, from the synthetic record of SYN-001. Every sentence verified against its cited entry by the LITMUS gate v1.7 and negation/pronoun second pass v1.1; input hash e1477b2166bf6f50e37134e9ec5f06fbc4746c8ac1ab8f3ff3140e92105fc3cb. Synthetic data only.
+
+Reviewed and signed: ____________________________, MD        Date: ______________

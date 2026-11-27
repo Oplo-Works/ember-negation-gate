@@ -23,32 +23,67 @@ mkdirSync(join(data, 'results'), { recursive: true });
 // effort sweep of Table 6 (results/effort/). Repeat runs (results/repeats/) and
 // the intake run (results/intake/) are not shown.
 const resultsDir = join(root, 'results');
-type Group = 'kept' | 'payer' | 'repair' | 'effort';
-const sub = (name: Group): { dir: string; f: string; group: Group }[] => {
-  const dir = name === 'kept' ? resultsDir : join(resultsDir, name);
-  return existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => ({ dir, f, group: name })) : [];
+type Group = 'kept' | 'ember' | 'payer' | 'repair' | 'effort';
+interface EntrySpec { dir: string; f: string; group: Group; tag?: string }
+interface ParsedResultsHeader {
+  run?: { provider?: string; model?: string; effort?: string; startedAt?: string; cases?: number; agentic?: boolean; side?: 'payer'; repair?: number };
+  summary?: { outcomes?: Record<string, number> };
+  results?: { trace?: { live?: boolean }[] }[];
+}
+
+const isHarnessResults = (dir: string, f: string): ParsedResultsHeader | null => {
+  try {
+    const parsed = JSON.parse(readFileSync(join(dir, f), 'utf8')) as ParsedResultsHeader;
+    if (!parsed.run?.model || !parsed.run?.startedAt || !parsed.summary?.outcomes || !Array.isArray(parsed.results)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
 };
-const listed = [...sub('kept'), ...sub('payer'), ...sub('repair'), ...sub('effort')];
-const results = listed.map(({ dir, f, group }) => {
+
+const sub = (dirName: string, group: Group, tag?: string): EntrySpec[] => {
+  const dir = dirName === 'kept' ? resultsDir : join(resultsDir, dirName);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter(f => f.endsWith('.json') && isHarnessResults(dir, f) !== null)
+    .sort()
+    .map(f => ({ dir, f, group, ...(tag ? { tag } : {}) }));
+};
+
+const listed: EntrySpec[] = [
+  ...sub('kept', 'kept'),
+  ...sub('ember-dryrun', 'ember', 'dry run'),
+  ...sub('ember-baseline', 'ember', 'baseline'),
+  ...sub('ember-agentic-spot', 'ember', 'agentic spot'),
+  ...sub('payer', 'payer'),
+  ...sub('ember-payer', 'payer', 'ember payer'),
+  ...sub('repair', 'repair'),
+  ...sub('effort', 'effort'),
+];
+
+const results = listed.map(({ dir, f, group, tag }) => {
   cpSync(join(dir, f), join(data, 'results', f));
-  const parsed = JSON.parse(readFileSync(join(dir, f), 'utf8')) as {
-    run: { provider: string; model: string; effort: string; startedAt: string; cases: number; agentic?: boolean; side?: 'payer'; repair?: number };
-    results: { trace?: { live?: boolean }[] }[];
-  };
+  const parsed = isHarnessResults(dir, f)!;
+  const run = parsed.run!;
+  const res = parsed.results!;
   return {
     file: f,
-    provider: parsed.run.provider,
-    model: parsed.run.model,
-    effort: parsed.run.effort,
-    startedAt: parsed.run.startedAt,
-    cases: parsed.run.cases,
-    agentic: parsed.run.agentic === true || parsed.results.some(r => (r.trace?.length ?? 0) > 0),
-    live: parsed.results.some(r => (r.trace ?? []).some(t => t.live === true)),
+    provider: run.provider ?? 'meta',
+    model: run.model!,
+    effort: run.effort ?? 'low',
+    startedAt: run.startedAt!,
+    cases: run.cases ?? res.length,
+    agentic: run.agentic === true || res.some(r => (r.trace?.length ?? 0) > 0),
+    live: res.some(r => (r.trace ?? []).some(t => t.live === true)),
     group,
-    ...(parsed.run.side === 'payer' ? { side: 'payer' as const } : {}),
-    ...(parsed.run.repair ? { repair: parsed.run.repair } : {}),
+    ...(tag ? { tag } : {}),
+    ...(run.side === 'payer' ? { side: 'payer' as const } : {}),
+    ...(run.repair ? { repair: run.repair } : {}),
   };
 });
+
+const measureReport = join(resultsDir, 'ember-measurement', 'report.json');
+if (existsSync(measureReport)) cpSync(measureReport, join(data, 'ember-measurement.json'));
 
 const casesDir = join(root, 'synthetic', 'cases');
 const cases = readdirSync(casesDir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(join(casesDir, f), 'utf8')) as unknown);

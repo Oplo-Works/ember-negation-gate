@@ -7,16 +7,17 @@ import {
   type ReplayState, type ResultsFile, type Step, type ViewerCase, type ViewerResult,
   type SentenceState,
 } from './replay.js';
-import { recheck, recheckLabel, EDIT_BUTTON, EDIT_HELP, EDIT_NOTE } from './gatecheck.js';
+import { recheckLabel, recheckAll, suggestNegationFlip, EDIT_BUTTON, EDIT_HELP, EDIT_BOTH_NOTE, FLIP_BUTTON } from './gatecheck.js';
 import { footnoteSheet, writDocument, writText, WRIT_BUTTON, WRIT_HELP } from './writ.js';
 import { SPOT_ATTR, SPOT_CLASS, spotSelector } from './spotlight.js';
 import { gateSources, sourcesHash } from '../../src/sources.js';
 
 // group: where the file sits. kept is results/ (Table 1, the scoreboard, the
-// compare tab); payer, repair, and effort are the post hoc directories, listed
-// last in the picker, labeled, and kept off the scoreboard.
-type Group = 'kept' | 'payer' | 'repair' | 'effort';
-interface ManifestRun { file: string; provider: string; model: string; effort: string; startedAt: string; cases: number; agentic: boolean; live?: boolean; side?: 'payer'; group?: Group; repair?: number }
+// compare tab); ember is results/ember-* (baseline, agentic spot, dry run);
+// payer, repair, and effort are the post hoc directories, listed last in the
+// picker, labeled, and kept off the scoreboard.
+type Group = 'kept' | 'ember' | 'payer' | 'repair' | 'effort';
+interface ManifestRun { file: string; provider: string; model: string; effort: string; startedAt: string; cases: number; agentic: boolean; live?: boolean; side?: 'payer'; group?: Group; tag?: string; repair?: number }
 interface Manifest {
   results: ManifestRun[];
   cases: string;
@@ -186,9 +187,11 @@ function renderContext(c: ViewerCase, r: ViewerResult): void {
   );
   const gate = r.gate?.litmus ?? '';
   const gateVersion = /v\d+\.\d+/.exec(gate)?.[0] ?? '';
+  const spVersion = /v\d+\.\d+/.exec(r.secondPass?.version ?? run?.secondPass ?? '')?.[0] ?? '';
   ui.ctxStamp.replaceChildren(
     ...(run ? [help(text('span', '', `model ${run.model}`), LABEL_HELP['model'] ?? ''), help(text('span', '', `provider ${run.provider}`), LABEL_HELP['provider'] ?? ''), help(text('span', '', `effort ${run.effort}`), LABEL_HELP['effort'] ?? ''), help(text('span', '', `run ${run.startedAt.slice(0, 10)}`), LABEL_HELP['run'] ?? '')] : []),
     ...(gateVersion ? [help(text('span', '', `gate litmus ${gateVersion}`), LABEL_HELP['gate'] ?? '')] : []),
+    ...(spVersion ? [help(text('span', '', `second-pass ${spVersion}`), LABEL_HELP['secondPass'] ?? '')] : []),
     ...(run?.repair ? [help(text('span', 'strong', `repair turn \u00d7${run.repair}, post hoc`), LABEL_HELP['repair'] ?? '')] : []),
     ...(side.stamp ? [help(text('span', 'strong', side.stamp), side.draftHelp)] : []),
     help(text('span', 'mono', `record ${sourcesHash(gateSources(c)).slice(0, 12)}`), LABEL_HELP['record'] ?? ''),
@@ -388,15 +391,27 @@ function renderStrip(state: ReplayState): void {
 
 // A sentence as the gate judged it: text, citation, quote, status, reason. Kept
 // per rendered row so the in-browser editor can restore it after an edit.
-interface SentenceOriginal { text: string; citation: string; quote: string; status: SentenceState['status']; reason: string }
+interface SentenceOriginal {
+  text: string;
+  citation: string;
+  quote: string;
+  status: SentenceState['status'];
+  reason: string;
+  secondPass?: SentenceState['secondPass'];
+}
 const originals = new WeakMap<HTMLElement, SentenceOriginal>();
 
-function stampText(status: SentenceState['status']): string {
+function stampText(status: SentenceState['status'], sp?: SentenceState['secondPass']): string {
+  const spBlocked = sp && (sp.status === 'flagged' || sp.status === 'error');
+  if (spBlocked) {
+    return status === 'verified' ? '⚠ blocked (2nd pass)' : `⚠ ${recheckLabel(status)} + 2nd pass`;
+  }
   return `${status === 'verified' ? '✓' : status === 'needs-citation' ? '◐' : '⚠'} ${recheckLabel(status)}`;
 }
 
 function fillWhy(why: HTMLElement, s: SentenceOriginal, previous?: { status: SentenceState['status']; reason: string }): void {
-  why.className = s.status === 'verified' ? 'why' : 'why bad';
+  const spBlocked = s.secondPass && (s.secondPass.status === 'flagged' || s.secondPass.status === 'error');
+  why.className = s.status === 'verified' && !spBlocked ? 'why' : 'why bad';
   why.replaceChildren();
   // A re-stamped sentence shows its first stamp and the gate's reason, then the stamp it carries now.
   if (previous) {
@@ -407,8 +422,14 @@ function fillWhy(why: HTMLElement, s: SentenceOriginal, previous?: { status: Sen
   }
   if (s.status === 'verified') {
     why.append(text('b', '', 'verified '), text('span', 'src', `${s.citation}: `), (() => { const q = document.createElement('q'); q.textContent = s.quote; return q; })());
+    if (s.secondPass?.status === 'pass') why.append(text('span', 'sp-ok', ' · 2nd pass ✓'));
   } else {
     why.append(text('b', '', `${recheckLabel(s.status)} `), text('span', '', `${s.reason} (cited ${s.citation})`));
+  }
+  if (spBlocked && s.secondPass) {
+    const spDiv = text('div', 'sp-why', '');
+    spDiv.append(text('b', '', 'second pass blocked '), text('span', '', s.secondPass.reason));
+    why.append(spDiv);
   }
 }
 
@@ -423,13 +444,15 @@ function renderSentences(state: ReplayState): void {
     const li = ui.sentences.children[i] as HTMLElement;
     const s = state.sentences[i]!;
     const o = originals.get(li);
-    if (!o || li.dataset['editing'] || (o.status === s.status && o.reason === s.reason && o.text === s.text && o.citation === s.citation && o.quote === s.quote)) continue;
-    const original: SentenceOriginal = { text: s.text, citation: s.citation, quote: s.quote, status: s.status, reason: s.reason };
+    const sameSp = (o?.secondPass?.status ?? '') === (s.secondPass?.status ?? '') && (o?.secondPass?.reason ?? '') === (s.secondPass?.reason ?? '');
+    if (!o || li.dataset['editing'] || (o.status === s.status && o.reason === s.reason && o.text === s.text && o.citation === s.citation && o.quote === s.quote && sameSp)) continue;
+    const original: SentenceOriginal = { text: s.text, citation: s.citation, quote: s.quote, status: s.status, reason: s.reason, ...(s.secondPass ? { secondPass: s.secondPass } : {}) };
     originals.set(li, original);
     li.dataset['status'] = s.status;
+    if (s.secondPass) li.dataset['secondPass'] = s.secondPass.status; else delete li.dataset['secondPass'];
     li.classList.add('restamped');
     li.querySelector<HTMLElement>('.text')!.textContent = s.text;
-    li.querySelector<HTMLElement>('.stamp')!.textContent = stampText(s.status);
+    li.querySelector<HTMLElement>('.stamp')!.textContent = stampText(s.status, s.secondPass);
     fillWhy(li.querySelector<HTMLElement>('.why')!, original, s.previous);
   }
   for (const s of state.sentences.slice(ui.sentences.children.length)) {
@@ -437,7 +460,8 @@ function renderSentences(state: ReplayState): void {
     li.className = 'sentence';
     li.dataset['status'] = s.status;
     li.dataset['index'] = String(s.index);
-    const original: SentenceOriginal = { text: s.text, citation: s.citation, quote: s.quote, status: s.status, reason: s.reason };
+    if (s.secondPass) li.dataset['secondPass'] = s.secondPass.status;
+    const original: SentenceOriginal = { text: s.text, citation: s.citation, quote: s.quote, status: s.status, reason: s.reason, ...(s.secondPass ? { secondPass: s.secondPass } : {}) };
     originals.set(li, original);
     const why = document.createElement('div');
     fillWhy(why, original, s.previous);
@@ -447,7 +471,7 @@ function renderSentences(state: ReplayState): void {
     edit.className = 'edit';
     edit.textContent = EDIT_BUTTON;
     edit.title = EDIT_HELP;
-    li.append(text('div', 'text', s.text), text('span', 'stamp', stampText(s.status)), why, edit);
+    li.append(text('div', 'text', s.text), text('span', 'stamp', stampText(s.status, s.secondPass)), why, edit);
     ui.sentences.append(li);
   }
   // The gate can be tested by hand once the replay has reached its verdict.
@@ -498,32 +522,80 @@ function openEditor(li: HTMLElement): void {
   check.type = 'button';
   check.className = 'btn primary small';
   check.textContent = 'check';
+  const demoFlip = suggestNegationFlip(original.text);
+  const flipBtn = document.createElement('button');
+  flipBtn.type = 'button';
+  flipBtn.className = 'btn small flip-demo';
+  flipBtn.textContent = FLIP_BUTTON;
+  flipBtn.disabled = demoFlip === null;
+  flipBtn.title = demoFlip ? `Demo: ${demoFlip.description} and run LITMUS + second pass` : 'No negation/polarity flip pattern in this sentence';
   const restore = document.createElement('button');
   restore.type = 'button';
   restore.className = 'btn small';
   restore.textContent = 'restore';
   const row = text('div', 'row', '');
-  row.append(check, restore);
+  row.append(check, flipBtn, restore);
+  const compareBox = document.createElement('div');
+  compareBox.className = 'sp-compare';
+  compareBox.hidden = true;
   const note = text('div', 'edit-note', EDIT_HELP);
-  form.append(text('label', '', 'quote'), quote, text('label', '', 'cites'), cite, row, note);
+  form.append(text('label', '', 'quote'), quote, text('label', '', 'cites'), cite, row, compareBox, note);
   li.append(form);
   sentence.focus();
 
-  check.addEventListener('click', () => {
-    const out = recheck(c, { text: sentence.value, citation: cite.value, quote: quote.value });
-    const version = /v\d+(?:\.\d+)?/.exec(out.gate)?.[0] ?? '';
-    li.dataset['status'] = out.status;
+  const runCheck = (): void => {
+    const side = session.file?.run.side ?? 'physician';
+    const out = recheckAll(c, { text: sentence.value, citation: cite.value, quote: quote.value }, side);
+    const litmusVer = /v\d+(?:\.\d+)?/.exec(out.litmus.gate)?.[0] ?? '';
+    const spVer = /v\d+(?:\.\d+)?/.exec(out.secondPass.version)?.[0] ?? '';
+    const spState: SentenceState['secondPass'] = { status: out.secondPass.status, reason: out.secondPass.reason, findings: out.secondPass.findings };
+    li.dataset['status'] = out.litmus.status;
+    li.dataset['secondPass'] = out.secondPass.status;
     li.dataset['edited'] = 'true';
-    stamp.textContent = stampText(out.status);
-    fillWhy(why, { text: sentence.value, citation: cite.value, quote: quote.value, status: out.status, reason: out.reason });
-    note.textContent = `${EDIT_NOTE} (gate ${version})`;
+    stamp.textContent = stampText(out.litmus.status, spState);
+    fillWhy(why, { text: sentence.value, citation: cite.value, quote: quote.value, status: out.litmus.status, reason: out.litmus.reason, secondPass: spState });
+    note.textContent = `${EDIT_BOTH_NOTE} (LITMUS ${litmusVer}, second pass ${spVer})`;
+
+    const spBlocked = out.secondPass.status === 'flagged' || out.secondPass.status === 'error';
+    const litmusOk = out.litmus.status === 'verified';
+    const flow = text('div', 'sp-flow', '');
+    const sOrig = text('span', `sp-step ${original.status === 'verified' ? 'active pass' : ''}`.trim(), '1. Original draft');
+    const sBlk = text('span', `sp-step ${out.combinedStatus === 'blocked' ? 'active blocked' : ''}`.trim(), '2. Blocked sentence');
+    const sFix = text('span', `sp-step ${out.combinedStatus === 'verified' && sentence.value !== original.text ? 'active pass' : out.combinedStatus === 'verified' ? 'active pass' : ''}`.trim(), '3. Fixed / verified');
+    flow.append(sOrig, text('span', 'sp-arrow', '→'), sBlk, text('span', 'sp-arrow', '→'), sFix);
+
+    const litmusRow = text('div', 'sp-row', '');
+    litmusRow.append(
+      text('span', `sp-tag ${litmusOk ? 'pass' : 'blocked'}`, `LITMUS ${litmusVer}: ${stampText(out.litmus.status)}`),
+      text('span', '', out.litmus.reason),
+    );
+    const spRow = text('div', 'sp-row', '');
+    spRow.append(
+      text('span', `sp-tag ${spBlocked ? 'blocked' : out.secondPass.status === 'pass' ? 'pass' : 'warn'}`, `Second pass ${spVer}: ${spBlocked ? '⚠ blocked' : out.secondPass.status === 'pass' ? '✓ pass' : '◌ skipped'}`),
+      text('span', '', out.secondPass.reason),
+    );
+    const parts: HTMLElement[] = [flow, litmusRow, spRow];
+    if (litmusOk && spBlocked) {
+      parts.push(text('div', 'sp-callout', 'LITMUS passed this edit; the deterministic second pass caught the flip and blocked the draft.'));
+    }
+    compareBox.replaceChildren(...parts);
+    compareBox.hidden = false;
+  };
+
+  check.addEventListener('click', runCheck);
+  flipBtn.addEventListener('click', () => {
+    const flip = suggestNegationFlip(original.text);
+    if (!flip) return;
+    sentence.value = flip.mutated;
+    runCheck();
   });
   restore.addEventListener('click', () => {
     li.dataset['status'] = original.status;
+    if (original.secondPass) li.dataset['secondPass'] = original.secondPass.status; else delete li.dataset['secondPass'];
     delete li.dataset['edited'];
     delete li.dataset['editing'];
     textEl.replaceChildren(document.createTextNode(original.text));
-    stamp.textContent = stampText(original.status);
+    stamp.textContent = stampText(original.status, original.secondPass);
     fillWhy(why, original);
     form.remove();
   });
@@ -556,7 +628,9 @@ function renderVerdict(state: ReplayState): void {
   const parts: HTMLElement[] = [];
   if (v.verdict === 'pass') {
     const side = sideText(session.file?.run.side);
-    const row = stateRow('PASS', side.passHead(state.counters.sentencesVerified, state.counters.sentencesTotal));
+    const headBase = side.passHead(state.counters.sentencesVerified, state.counters.sentencesTotal);
+    const head = v.secondPassVersion ? `${headBase} (LITMUS + second pass)` : headBase;
+    const row = stateRow('PASS', head);
     if (side.writ && session.result && session.caseData && session.file && writDocument(session.caseData, session.result, session.file.run)) {
       const open = document.createElement('button');
       open.type = 'button';
@@ -569,7 +643,10 @@ function renderVerdict(state: ReplayState): void {
     parts.push(row);
   } else if (v.verdict === 'blocked') {
     const bad = v.blockedSentence !== undefined ? state.sentences.find(s => s.index === v.blockedSentence) : undefined;
-    parts.push(stateRow('BLOCKED', bad ? `“${bad.text}” did not verify; nothing leaves until every sentence does` : 'nothing leaves until every sentence and every criterion verifies'));
+    const bySpOnly = v.blockedBy?.includes('second-pass') && !v.blockedBy.includes('litmus');
+    const byBoth = v.blockedBy?.includes('second-pass') && v.blockedBy.includes('litmus');
+    const label = byBoth ? 'BLOCKED (LITMUS + SECOND PASS)' : bySpOnly ? 'BLOCKED (SECOND PASS)' : 'BLOCKED';
+    parts.push(stateRow(label, bad ? `“${bad.text}” did not verify; nothing leaves until every sentence does` : 'nothing leaves until every sentence and every criterion verifies'));
     for (const r of v.reasons) parts.push(text('div', 'reason', r));
   } else if (v.verdict === 'declined') {
     parts.push(stateRow('DECLINED', sideText(session.file?.run.side).declinedHead), text('div', 'reason', v.declinedReason ?? ''));
@@ -832,6 +909,11 @@ function keptManifest(): ManifestRun[] {
   return session.manifest.results.filter(m => groupOf(m) === 'kept');
 }
 
+// The scoreboard runs: all kept Table 1 runs plus full 50-case physician-side Ember runs.
+function boardManifest(): ManifestRun[] {
+  return session.manifest.results.filter(m => groupOf(m) === 'kept' || (groupOf(m) === 'ember' && m.cases === 50 && m.side !== 'payer'));
+}
+
 async function loadFiles(runs: ManifestRun[]): Promise<{ file: string; data: ResultsFile }[]> {
   return Promise.all(runs.map(async m => {
     let f = session.files.get(m.file);
@@ -933,7 +1015,7 @@ async function renderCompare(): Promise<void> {
 }
 
 async function renderBoard(): Promise<void> {
-  const files = (await loadFiles(keptManifest())).map(f => f.data);
+  const files = (await loadFiles(boardManifest())).map(f => f.data);
   const rows = scoreboard(files);
   const anyAgentic = rows.some(r => r.agentic);
   const anyErrors = rows.some(r => r.errors > 0);
@@ -1039,7 +1121,7 @@ async function boot(): Promise<void> {
     const o = document.createElement('option');
     o.value = m.file;
     const g = groupOf(m);
-    const tag = g === 'payer' ? ', payer side' : g === 'repair' ? `, ${m.repair ?? 1} repair turn, post hoc` : g === 'effort' ? `, effort ${m.effort}, post hoc` : '';
+    const tag = g === 'payer' ? (m.tag ? `, ${m.tag}` : ', payer side') : g === 'repair' ? `, ${m.repair ?? 1} repair turn, post hoc` : g === 'effort' ? `, effort ${m.effort}, post hoc` : m.tag ? `, ${m.tag}` : '';
     o.textContent = `${m.model}, ${m.provider}${m.agentic ? (m.live ? ', agentic, live CHART' : ', agentic') : ''}${tag}, ${m.startedAt.slice(0, 10)}`;
     return o;
   }));

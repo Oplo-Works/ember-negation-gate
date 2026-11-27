@@ -66,7 +66,7 @@ npm run typecheck && npm test
 - **무수정(untouched) 문장 오차단 점검:**
   - 검증 문장 `44`개 중 2차 패스 오차단: **`0`개 (`0 / 44`)**
 - **`mutateSentence()` (`seed = 2026`) 주입 스폿 체크:**
-  - `hard` 클래스 8종 (`number-absent` 21/21, `count-word` 18/18, `fullwidth-digits` 21/21, `ordinal-word` 8/8, `citation-moved` 44/44, `quote-word-dropped` 43/43, `laterality-swap` 5/5, `laterality-abbreviation` 5/5, `article-count` 1/1): LITMUS `166/166` (100%), 결합 `166/166` (100% — 회귀 없음)
+  - `hard` 클래스 9종 (`number-absent` 21/21, `count-word` 18/18, `fullwidth-digits` 21/21, `ordinal-word` 8/8, `citation-moved` 44/44, `quote-word-dropped` 43/43, `laterality-swap` 5/5, `laterality-abbreviation` 5/5, `article-count` 1/1): LITMUS `166/166` (100%), 결합 `166/166` (100% — 회귀 없음)
   - `collision` (`number-collision` 0/21, `laterality-collision` 0/1): 변화 없음
   - `soft:negation-flip`: LITMUS 단독 `0/37` → **2차 패스 결합 `30/37`**
     - 예 (`case-001`): `"The chart documents..."` → `"The chart does not document..."` → 차단 (`negation-added: added negation "does not document" not present in note-013`)

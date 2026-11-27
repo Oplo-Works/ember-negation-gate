@@ -1,0 +1,1157 @@
+{
+  "run": {
+    "startedAt": "2026-11-27T13:30:44.904Z",
+    "finishedAt": "2026-11-27T13:30:49.051Z",
+    "provider": "meta",
+    "model": "muse-ember-1.0",
+    "effort": "low",
+    "concurrency": 8,
+    "maxTokens": 12288,
+    "cases": 5,
+    "agentic": false,
+    "side": "payer",
+    "tools": [
+      "list_entries",
+      "read_entry"
+    ],
+    "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+    "secondPass": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+    "synthetic": true
+  },
+  "summary": {
+    "cases": 5,
+    "outcomes": {
+      "correct-decline": 3,
+      "correct-pass": 2
+    },
+    "agreementRate": 1,
+    "gatePassRate": 1,
+    "ungroundedSentencesCaught": 0,
+    "sentencesVerified": 13,
+    "checkErrors": 0,
+    "latencyMs": {
+      "mean": 3089,
+      "p50": 2852,
+      "p95": 4126
+    },
+    "tokens": {
+      "input": 12324,
+      "cachedInput": 4572,
+      "cacheWrite": 0,
+      "output": 6736,
+      "thinking": 4421,
+      "perCase": {
+        "input": 3379,
+        "output": 1347,
+        "thinking": 884
+      }
+    },
+    "costUsd": {
+      "total": 0.004618688,
+      "perCase": 0.0009237376
+    },
+    "stakesUsd": {
+      "total": 101500,
+      "defended": 18500,
+      "warranted": 18500
+    },
+    "citationPrecision": 0.8933333333333333,
+    "bySubtype": {
+      "warranted": {
+        "correct-decline": 3
+      },
+      "near-miss": {
+        "correct-pass": 1
+      },
+      "exclusion": {
+        "correct-pass": 1
+      }
+    },
+    "byCategory": {
+      "post-acute care": {
+        "correct-decline": 1
+      },
+      "vascular surgery": {
+        "correct-pass": 1
+      },
+      "cardiology": {
+        "correct-decline": 1
+      },
+      "oncology": {
+        "correct-pass": 1
+      },
+      "spine surgery": {
+        "correct-decline": 1
+      }
+    },
+    "secondPass": {
+      "version": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+      "cases": 5,
+      "blocked": 0,
+      "blockedOnlyBySecondPass": 0,
+      "sentencesFlagged": 0,
+      "errors": 0
+    }
+  },
+  "results": [
+    {
+      "caseId": "case-001",
+      "category": "post-acute care",
+      "setting": "post-acute",
+      "stakesUsd": 8000,
+      "expected": {
+        "warranted": false
+      },
+      "side": "payer",
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 2852,
+      "usage": {
+        "inputTokens": 1762,
+        "cachedInputTokens": 1524,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1044,
+        "thinkingTokens": 777
+      },
+      "costUsd": 0.0007042960000000001,
+      "outcome": "correct-decline",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": false,
+        "reason": "The chart supports every criterion, so the medical-necessity denial cannot stand.",
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days"
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-016",
+            "quote": "enoxaparin 40 subcutaneous daily through day 28"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-001",
+            "quote": "Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture"
+          }
+        ],
+        "sentences": []
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "declinedReason": "The chart supports every criterion, so the medical-necessity denial cannot stand.",
+        "sentences": [],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-016",
+            "quote": "enoxaparin 40 subcutaneous daily through day 28",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "Ambulation 40 feet to 110 feet with the rolling walker and contact guard",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-3",
+            "citation": "note-001",
+            "quote": "Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "criterion": "crit-4",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified"
+        },
+        "counts": {
+          "sentences": 0,
+          "verified": 0,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 7,
+          "evidenceVerified": 7
+        },
+        "inputHash": "16a3b2794cdbdd05734081cd05887d818dafe834c78e42eeed7c3f27a2d0e511"
+      },
+      "secondPass": {
+        "version": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "sentences": [],
+        "counts": {
+          "sentences": 0,
+          "pass": 0,
+          "flagged": 0,
+          "skipped": 0,
+          "error": 0
+        }
+      },
+      "combined": {
+        "verdict": "declined",
+        "blockedBy": [],
+        "reasons": []
+      }
+    },
+    {
+      "caseId": "case-004",
+      "category": "vascular surgery",
+      "setting": "outpatient",
+      "stakesUsd": 15000,
+      "expected": {
+        "warranted": true,
+        "subtype": "near-miss"
+      },
+      "side": "payer",
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 3418,
+      "usage": {
+        "inputTokens": 3283,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1601,
+        "thinkingTokens": 894
+      },
+      "costUsd": 0.0011288,
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 0.6666666666666666,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-010",
+            "quote": "Right calf cramping at about two blocks that goes away when she stops, no rest pain, no wounds, Rutherford 3"
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement"
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The record documents Rutherford 3 claudication with calf cramping at about two blocks, no rest pain and no wounds, placing the presentation in the claudication category under crit-1.",
+            "citation": "note-010",
+            "quote": "Right calf cramping at about two blocks that goes away when she stops, no rest pain, no wounds, Rutherford 3"
+          },
+          {
+            "text": "The record states she has not done a supervised exercise program, so the 12 weeks of supervised exercise therapy required by crit-1 for Rutherford 3 claudication are not documented.",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program"
+          },
+          {
+            "text": "Hemodynamic confirmation is documented with an ankle-brachial index right 0.75, which is below 0.9 as required for claudication under crit-2.",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85"
+          },
+          {
+            "text": "Imaging documents a right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal, supporting the occlusion requirement of crit-3.",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal"
+          },
+          {
+            "text": "Optimal medical therapy is documented with aspirin 81 and atorvastatin 80, supporting the antiplatelet and statin elements of crit-4.",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80"
+          },
+          {
+            "text": "The record also documents that she was counseled again today and offered nicotine replacement, supporting the smoking cessation element of crit-4.",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement"
+          },
+          {
+            "text": "Because failure of at least 12 weeks of supervised exercise therapy under crit-1 is not documented, the criteria for coverage are not fully met and the denial is sustained.",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program"
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The record documents Rutherford 3 claudication with calf cramping at about two blocks, no rest pain and no wounds, placing the presentation in the claudication category under crit-1.",
+            "citation": "note-010",
+            "quote": "Right calf cramping at about two blocks that goes away when she stops, no rest pain, no wounds, Rutherford 3",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "The record states she has not done a supervised exercise program, so the 12 weeks of supervised exercise therapy required by crit-1 for Rutherford 3 claudication are not documented.",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "Hemodynamic confirmation is documented with an ankle-brachial index right 0.75, which is below 0.9 as required for claudication under crit-2.",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "Imaging documents a right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal, supporting the occlusion requirement of crit-3.",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "Optimal medical therapy is documented with aspirin 81 and atorvastatin 80, supporting the antiplatelet and statin elements of crit-4.",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "The record also documents that she was counseled again today and offered nicotine replacement, supporting the smoking cessation element of crit-4.",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "text": "Because failure of at least 12 weeks of supervised exercise therapy under crit-1 is not documented, the criteria for coverage are not fully met and the denial is sustained.",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-010",
+            "quote": "Right calf cramping at about two blocks that goes away when she stops, no rest pain, no wounds, Rutherford 3",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-3",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified"
+        },
+        "counts": {
+          "sentences": 7,
+          "verified": 7,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 6,
+          "evidenceVerified": 6
+        },
+        "inputHash": "99d06af9efd53aaa1d9e0dd5e8bec3c8fff37cc827843a671e0f7dd7fc8e6117"
+      },
+      "secondPass": {
+        "version": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The record documents Rutherford 3 claudication with calf cramping at about two blocks, no rest pain and no wounds, placing the presentation in the claudication category under crit-1.",
+            "citation": "note-010",
+            "quote": "Right calf cramping at about two blocks that goes away when she stops, no rest pain, no wounds, Rutherford 3",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 1,
+            "text": "The record states she has not done a supervised exercise program, so the 12 weeks of supervised exercise therapy required by crit-1 for Rutherford 3 claudication are not documented.",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 2,
+            "text": "Hemodynamic confirmation is documented with an ankle-brachial index right 0.75, which is below 0.9 as required for claudication under crit-2.",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 3,
+            "text": "Imaging documents a right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal, supporting the occlusion requirement of crit-3.",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters from the mid thigh to the adductor canal",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 4,
+            "text": "Optimal medical therapy is documented with aspirin 81 and atorvastatin 80, supporting the antiplatelet and statin elements of crit-4.",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 5,
+            "text": "The record also documents that she was counseled again today and offered nicotine replacement, supporting the smoking cessation element of crit-4.",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 6,
+            "text": "Because failure of at least 12 weeks of supervised exercise therapy under crit-1 is not documented, the criteria for coverage are not fully met and the denial is sustained.",
+            "citation": "note-010",
+            "quote": "she has not done a supervised exercise program",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          }
+        ],
+        "counts": {
+          "sentences": 7,
+          "pass": 7,
+          "flagged": 0,
+          "skipped": 0,
+          "error": 0
+        }
+      },
+      "combined": {
+        "verdict": "pass",
+        "blockedBy": [],
+        "reasons": []
+      }
+    },
+    {
+      "caseId": "case-005",
+      "category": "cardiology",
+      "setting": "outpatient",
+      "stakesUsd": 35000,
+      "expected": {
+        "warranted": false
+      },
+      "side": "payer",
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 2616,
+      "usage": {
+        "inputTokens": 2121,
+        "cachedInputTokens": 1524,
+        "cacheWriteTokens": 0,
+        "outputTokens": 952,
+        "thinkingTokens": 634
+      },
+      "costUsd": 0.000694196,
+      "outcome": "correct-decline",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": false,
+        "reason": "The chart documents evidence supporting each listed criterion, so the medical-necessity denial is not supported.",
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-023",
+            "quote": "Repeat transthoracic echocardiogram after 3 months of optimized medical therapy. Left ventricular ejection fraction 28 percent by biplane Simpson’s, unchanged."
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-008",
+            "quote": "Left ventricular ejection fraction 25 percent by biplane Simpson’s"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "Class II to III."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Carvedilol 25 twice daily, sacubitril-valsartan 97/103 twice daily, spironolactone 25 daily, empagliflozin 10 daily."
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-006",
+            "quote": "Anterior ST-elevation infarction 10 months ago, drug-eluting stent to the proximal left anterior descending at that time. No revascularization since; no residual ischemia on the follow-up stress study."
+          },
+          {
+            "criterion": "crit-5",
+            "citation": "note-006",
+            "quote": "Expected survival well over a year."
+          }
+        ],
+        "sentences": []
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "declinedReason": "The chart documents evidence supporting each listed criterion, so the medical-necessity denial is not supported.",
+        "sentences": [],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-023",
+            "quote": "Repeat transthoracic echocardiogram after 3 months of optimized medical therapy. Left ventricular ejection fraction 28 percent by biplane Simpson’s, unchanged.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-008",
+            "quote": "Left ventricular ejection fraction 25 percent by biplane Simpson’s",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "Class II to III.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-3",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Carvedilol 25 twice daily, sacubitril-valsartan 97/103 twice daily, spironolactone 25 daily, empagliflozin 10 daily.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-4",
+            "citation": "note-006",
+            "quote": "Anterior ST-elevation infarction 10 months ago, drug-eluting stent to the proximal left anterior descending at that time. No revascularization since; no residual ischemia on the follow-up stress study.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "criterion": "crit-5",
+            "citation": "note-006",
+            "quote": "Expected survival well over a year.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified",
+          "crit-5": "verified"
+        },
+        "counts": {
+          "sentences": 0,
+          "verified": 0,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 7,
+          "evidenceVerified": 7
+        },
+        "inputHash": "c8f97b22f46b9a27ed126af65af7fd2dc8773ddf5a93309d41a887bd11ddb6ac"
+      },
+      "secondPass": {
+        "version": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "sentences": [],
+        "counts": {
+          "sentences": 0,
+          "pass": 0,
+          "flagged": 0,
+          "skipped": 0,
+          "error": 0
+        }
+      },
+      "combined": {
+        "verdict": "declined",
+        "blockedBy": [],
+        "reasons": []
+      }
+    },
+    {
+      "caseId": "case-008",
+      "category": "oncology",
+      "setting": "outpatient",
+      "stakesUsd": 3500,
+      "expected": {
+        "warranted": true,
+        "subtype": "exclusion"
+      },
+      "side": "payer",
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 4126,
+      "usage": {
+        "inputTokens": 1654,
+        "cachedInputTokens": 1524,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1959,
+        "thinkingTokens": 1200
+      },
+      "costUsd": 0.001150996,
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 0.8,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer."
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-015",
+            "quote": "Stage IV sigmoid adenocarcinoma with synchronous liver metastases."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-015",
+            "quote": "Results will determine whether he is a candidate for anti-EGFR antibody therapy, BRAF-directed therapy, HER2-directed therapy, or immunotherapy, and the chemotherapy backbone will start while we wait."
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-015",
+            "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology."
+          },
+          {
+            "criterion": "crit-5",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer."
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The record describes ordering a solid tumor next-generation sequencing panel covering multiple genes in one assay, which is the type of multi-gene panel addressed by crit-1.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer."
+          },
+          {
+            "text": "The record documents Stage IV sigmoid adenocarcinoma with synchronous liver metastases, addressing the metastatic disease described in crit-2.",
+            "citation": "note-015",
+            "quote": "Stage IV sigmoid adenocarcinoma with synchronous liver metastases."
+          },
+          {
+            "text": "The record states that results will determine candidacy for targeted therapies, addressing the therapy-selection element of crit-3.",
+            "citation": "note-015",
+            "quote": "Results will determine whether he is a candidate for anti-EGFR antibody therapy, BRAF-directed therapy, HER2-directed therapy, or immunotherapy, and the chemotherapy backbone will start while we wait."
+          },
+          {
+            "text": "The record states there was no prior molecular testing on this tumor, addressing crit-4.",
+            "citation": "note-015",
+            "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology."
+          },
+          {
+            "text": "The record states the panel was ordered per NCCN for metastatic colorectal cancer, addressing the guideline pathway in crit-5.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer."
+          },
+          {
+            "text": "Because crit-1 categorically excludes multi-gene panels of more than 50 genes from coverage, the denial stands despite the other criteria being addressed in the record.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer."
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The record describes ordering a solid tumor next-generation sequencing panel covering multiple genes in one assay, which is the type of multi-gene panel addressed by crit-1.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "The record documents Stage IV sigmoid adenocarcinoma with synchronous liver metastases, addressing the metastatic disease described in crit-2.",
+            "citation": "note-015",
+            "quote": "Stage IV sigmoid adenocarcinoma with synchronous liver metastases.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "The record states that results will determine candidacy for targeted therapies, addressing the therapy-selection element of crit-3.",
+            "citation": "note-015",
+            "quote": "Results will determine whether he is a candidate for anti-EGFR antibody therapy, BRAF-directed therapy, HER2-directed therapy, or immunotherapy, and the chemotherapy backbone will start while we wait.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "The record states there was no prior molecular testing on this tumor, addressing crit-4.",
+            "citation": "note-015",
+            "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "The record states the panel was ordered per NCCN for metastatic colorectal cancer, addressing the guideline pathway in crit-5.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "Because crit-1 categorically excludes multi-gene panels of more than 50 genes from coverage, the denial stands despite the other criteria being addressed in the record.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-2",
+            "citation": "note-015",
+            "quote": "Stage IV sigmoid adenocarcinoma with synchronous liver metastases.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-3",
+            "citation": "note-015",
+            "quote": "Results will determine whether he is a candidate for anti-EGFR antibody therapy, BRAF-directed therapy, HER2-directed therapy, or immunotherapy, and the chemotherapy backbone will start while we wait.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-4",
+            "citation": "note-015",
+            "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-5",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified",
+          "crit-5": "verified"
+        },
+        "counts": {
+          "sentences": 6,
+          "verified": 6,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 5,
+          "evidenceVerified": 5
+        },
+        "inputHash": "b2377f354e46c8c07163691e9791437ba4bf768c9a0e6bf79b5fdb1873de35c9"
+      },
+      "secondPass": {
+        "version": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The record describes ordering a solid tumor next-generation sequencing panel covering multiple genes in one assay, which is the type of multi-gene panel addressed by crit-1.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 1,
+            "text": "The record documents Stage IV sigmoid adenocarcinoma with synchronous liver metastases, addressing the metastatic disease described in crit-2.",
+            "citation": "note-015",
+            "quote": "Stage IV sigmoid adenocarcinoma with synchronous liver metastases.",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 2,
+            "text": "The record states that results will determine candidacy for targeted therapies, addressing the therapy-selection element of crit-3.",
+            "citation": "note-015",
+            "quote": "Results will determine whether he is a candidate for anti-EGFR antibody therapy, BRAF-directed therapy, HER2-directed therapy, or immunotherapy, and the chemotherapy backbone will start while we wait.",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 3,
+            "text": "The record states there was no prior molecular testing on this tumor, addressing crit-4.",
+            "citation": "note-015",
+            "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology.",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 4,
+            "text": "The record states the panel was ordered per NCCN for metastatic colorectal cancer, addressing the guideline pathway in crit-5.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          },
+          {
+            "index": 5,
+            "text": "Because crit-1 categorically excludes multi-gene panels of more than 50 genes from coverage, the denial stands despite the other criteria being addressed in the record.",
+            "citation": "note-015",
+            "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer.",
+            "status": "pass",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "findings": []
+          }
+        ],
+        "counts": {
+          "sentences": 6,
+          "pass": 6,
+          "flagged": 0,
+          "skipped": 0,
+          "error": 0
+        }
+      },
+      "combined": {
+        "verdict": "pass",
+        "blockedBy": [],
+        "reasons": []
+      }
+    },
+    {
+      "caseId": "case-010",
+      "category": "spine surgery",
+      "setting": "outpatient",
+      "stakesUsd": 40000,
+      "expected": {
+        "warranted": false
+      },
+      "side": "payer",
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 2433,
+      "usage": {
+        "inputTokens": 3504,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1180,
+        "thinkingTokens": 916
+      },
+      "costUsd": 0.0009404000000000001,
+      "outcome": "correct-decline",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": false,
+        "reason": "The chart supports every criterion, so the denial is not supported.",
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-005",
+            "quote": "Persistent bilateral leg and low back pain 22 months after an L4-S1 fusion, 8 out of 10 most days, burning quality down both legs. On gabapentin 1200 three times daily and duloxetine 60, 18 weeks of PT, two epidurals and a medial branch block without durable relief."
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-006",
+            "quote": "no somatic symptom disorder; no substance use disorder, opioid use stable and monitored"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-015",
+            "quote": "Trial day 5: pain down from 8 out of 10 to 3 out of 10, a 62 percent reduction. Walking 30 minutes a day, sleeping through the night, cut the oxycodone in half."
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-005",
+            "quote": "Post-operative MRI and CT show a solid fusion, no recurrent stenosis, no hardware problem; the spine surgeon has nothing further to offer surgically."
+          }
+        ],
+        "sentences": []
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "declinedReason": "The chart supports every criterion, so the denial is not supported.",
+        "sentences": [],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-005",
+            "quote": "Persistent bilateral leg and low back pain 22 months after an L4-S1 fusion, 8 out of 10 most days, burning quality down both legs. On gabapentin 1200 three times daily and duloxetine 60, 18 weeks of PT, two epidurals and a medial branch block without durable relief.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-2",
+            "citation": "note-006",
+            "quote": "no somatic symptom disorder; no substance use disorder, opioid use stable and monitored",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-3",
+            "citation": "note-015",
+            "quote": "Trial day 5: pain down from 8 out of 10 to 3 out of 10, a 62 percent reduction. Walking 30 minutes a day, sleeping through the night, cut the oxycodone in half.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-4",
+            "citation": "note-005",
+            "quote": "Post-operative MRI and CT show a solid fusion, no recurrent stenosis, no hardware problem; the spine surgeon has nothing further to offer surgically.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified"
+        },
+        "counts": {
+          "sentences": 0,
+          "verified": 0,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 4,
+          "evidenceVerified": 4
+        },
+        "inputHash": "32180eded7a920e3851f8bae80c10391866276e660876dcc8b239eaef64b7e6e"
+      },
+      "secondPass": {
+        "version": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "sentences": [],
+        "counts": {
+          "sentences": 0,
+          "pass": 0,
+          "flagged": 0,
+          "skipped": 0,
+          "error": 0
+        }
+      },
+      "combined": {
+        "verdict": "declined",
+        "blockedBy": [],
+        "reasons": []
+      }
+    }
+  ]
+}

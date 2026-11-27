@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { recheck, recheckLabel, EDIT_HELP, EDIT_NOTE, type EditedSentence } from '../viewer/src/gatecheck.js';
+import { recheck, recheckAll, recheckLabel, suggestNegationFlip, EDIT_HELP, EDIT_NOTE, EDIT_BOTH_NOTE, FLIP_BUTTON, type EditedSentence } from '../viewer/src/gatecheck.js';
 import { checkSentence, litmus } from '../src/litmus.js';
 import { gateSources } from '../src/sources.js';
 import type { ResultsFile, ViewerCase } from '../viewer/src/replay.js';
@@ -85,10 +85,40 @@ describe('the gate in the browser: recheck one edited sentence against the same 
 });
 
 describe('the gate module stays bundleable for the browser', () => {
-  test('litmus.ts and sources.ts import nothing from node', () => {
-    for (const f of ['litmus.ts', 'sources.ts', 'hash.ts']) {
+  test('litmus.ts, negation-gate.ts, and sources.ts import nothing from node', () => {
+    for (const f of ['litmus.ts', 'negation-gate.ts', 'sources.ts', 'hash.ts']) {
       const src = readFileSync(join(root, 'src', f), 'utf8');
       assert.ok(!/from 'node:/.test(src), `${f} imports from node:`);
     }
+  });
+});
+
+describe('combined in-browser recheck and flip-negation helper', () => {
+  test('recheckAll catches dropped negation / flipped polarity while LITMUS still says verified', () => {
+    const sample = stored.find(s => suggestNegationFlip(s.text) !== null)!;
+    assert.ok(sample, 'case-001 has a flippable sentence');
+    const flip = suggestNegationFlip(sample.text)!;
+    const out = recheckAll(case001, { text: flip.mutated, citation: sample.citation, quote: sample.quote });
+    assert.equal(out.litmus.status, 'verified');
+    assert.equal(out.secondPass.status, 'flagged');
+    assert.equal(out.combinedStatus, 'blocked');
+    assert.deepEqual(out.blockedBy, ['second-pass']);
+    assert.match(EDIT_BOTH_NOTE, /second pass/i);
+    assert.equal(FLIP_BUTTON, 'flip negation');
+  });
+
+  test('recheckAll respects payer-side determination wording without false flagging', () => {
+    const sample = stored[0]!;
+    const out = recheckAll(case001, { text: sample.text, citation: sample.citation, quote: sample.quote }, 'payer');
+    assert.equal(out.litmus.status, 'verified');
+    assert.equal(out.secondPass.status, 'pass');
+    assert.equal(out.combinedStatus, 'verified');
+  });
+
+  test('suggestNegationFlip handles not, without, polarity antonyms, and returns null on bare fragments', () => {
+    assert.match(suggestNegationFlip('The patient did not complete therapy.')!.mutated, /did complete/i);
+    assert.match(suggestNegationFlip('Symptoms persisted without lasting relief.')!.mutated, /with lasting relief/i);
+    assert.match(suggestNegationFlip('Mobility improved after 4 weeks.')!.mutated, /worsened/i);
+    assert.equal(suggestNegationFlip('Patient presented Tuesday.'), null);
   });
 });

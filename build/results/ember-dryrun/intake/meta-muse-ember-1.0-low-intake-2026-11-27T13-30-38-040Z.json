@@ -1,0 +1,119 @@
+{
+  "run": {
+    "startedAt": "2026-11-27T13:30:38.040Z",
+    "finishedAt": "2026-11-27T13:30:39.902Z",
+    "provider": "meta",
+    "model": "muse-ember-1.0",
+    "effort": "low",
+    "cases": 1,
+    "letters": "build/synthetic/letters",
+    "fields": [
+      "carc",
+      "remark",
+      "dateOfService",
+      "serviceEnd",
+      "code",
+      "codeSystem",
+      "billedUsd",
+      "payerName"
+    ],
+    "synthetic": true,
+    "administrative": "document intake of a remittance letter; nothing clinical is read or judged"
+  },
+  "summary": {
+    "cases": 1,
+    "fieldsCorrect": {
+      "carc": 1,
+      "remark": 1,
+      "dateOfService": 1,
+      "serviceEnd": 1,
+      "code": 0,
+      "codeSystem": 1,
+      "billedUsd": 1,
+      "payerName": 1
+    },
+    "allCorrect": 0,
+    "failed": 0,
+    "costUsd": {
+      "total": 0.0004871,
+      "perCase": 0.0004871
+    },
+    "latencyMs": {
+      "mean": 1859,
+      "p50": 1859,
+      "p95": 1859
+    },
+    "tokens": {
+      "input": 3086,
+      "output": 357,
+      "thinking": 238
+    }
+  },
+  "results": [
+    {
+      "caseId": "case-001",
+      "latencyMs": 1859,
+      "usage": {
+        "inputTokens": 3086,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 357,
+        "thinkingTokens": 238
+      },
+      "costUsd": 0.0004871,
+      "stopReason": "end_turn",
+      "got": {
+        "billedUsd": 8000,
+        "carc": "50",
+        "code": "KD0B1",
+        "codeSystem": "HIPPS",
+        "dateOfService": "2026-09-13",
+        "payerName": "Silverline Medicare Advantage",
+        "remark": "Based on review of the clinical record, the member no longer required daily skilled services as of day 15 and could have been safely managed at home with home health services.",
+        "serviceEnd": "2026-09-26"
+      },
+      "fields": {
+        "carc": {
+          "expected": "50",
+          "got": "50",
+          "correct": true
+        },
+        "remark": {
+          "expected": "Based on review of the clinical record, the member no longer required daily skilled services as of day 15 and could have been safely managed at home with home health services.",
+          "got": "Based on review of the clinical record, the member no longer required daily skilled services as of day 15 and could have been safely managed at home with home health services.",
+          "correct": true
+        },
+        "dateOfService": {
+          "expected": "2026-09-13",
+          "got": "2026-09-13",
+          "correct": true
+        },
+        "serviceEnd": {
+          "expected": "2026-09-26",
+          "got": "2026-09-26",
+          "correct": true
+        },
+        "code": {
+          "expected": "KDOB1",
+          "got": "KD0B1",
+          "correct": false
+        },
+        "codeSystem": {
+          "expected": "HIPPS",
+          "got": "HIPPS",
+          "correct": true
+        },
+        "billedUsd": {
+          "expected": 8000,
+          "got": 8000,
+          "correct": true
+        },
+        "payerName": {
+          "expected": "Silverline Medicare Advantage",
+          "got": "Silverline Medicare Advantage",
+          "correct": true
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,13 @@
 // with the gate's stamp, then the verdict. The state at step k is the fold of
 // steps 0..k, so play, pause, and step are a cursor over the list.
 
+import type {
+  CombinedVerdict,
+  SecondPassFinding,
+  SecondPassResult,
+  SecondPassSentenceStatus,
+} from '../../src/negation-gate.js';
+
 export interface ViewerEntry {
   id: string;
   date: string;
@@ -58,6 +65,8 @@ export interface RepairRecord {
   latencyMs: number;
   costUsd: number;
   gate?: ViewerResult['gate'];
+  secondPass?: SecondPassResult;
+  combined?: CombinedVerdict;
   outcome?: string;
   error?: string;
 }
@@ -85,6 +94,8 @@ export interface ViewerResult {
     evidence: { index: number; criterion: string; citation: string; quote: string; status: RecordStatus; reason: string }[];
     criteria: Record<string, 'verified' | 'unverified'>;
   };
+  secondPass?: SecondPassResult;
+  combined?: CombinedVerdict;
   trace?: TraceEvent[];
   reading?: { entriesRead: number; chartSize: number; supportRead: number; supportTotal: number };
   // the advisor's opinion per criterion, with the model's name; never a gate input
@@ -92,13 +103,15 @@ export interface ViewerResult {
   // --repair runs: the outcome above is scored on the final gate; these keep the no-repair result
   firstOutcome?: string;
   firstGate?: ViewerResult['gate']; // present only when a repair turn happened
+  firstSecondPass?: SecondPassResult;
+  firstCombined?: CombinedVerdict;
   repairs?: RepairRecord[];
 }
 
 export type Side = 'payer' | undefined; // absent: the physician's side, the default
 
 export interface ResultsFile {
-  run: { startedAt: string; provider: string; model: string; effort: string; cases: number; agentic?: boolean; side?: 'payer'; repair?: number };
+  run: { startedAt: string; provider: string; model: string; effort: string; cases: number; agentic?: boolean; side?: 'payer'; repair?: number; secondPass?: string };
   summary: {
     cases: number;
     outcomes: Record<string, number>;
@@ -112,17 +125,23 @@ export interface ResultsFile {
   results: ViewerResult[];
 }
 
+export interface SentenceSecondPassState {
+  status: SecondPassSentenceStatus;
+  reason: string;
+  findings: SecondPassFinding[];
+}
+
 export type Step =
   | { kind: 'read'; entryId: string; tool: string; live: boolean; note?: string; why?: string; repair?: number; atMs: number }
   | { kind: 'lookup'; tool: string; note: string; live: boolean; input?: LookupQuestion; why?: string; repair?: number; atMs: number }
   | { kind: 'read-all'; entryIds: string[]; atMs: number }
   | { kind: 'evidence'; criterion: string; citation: string; quote: string; status: RecordStatus; reason: string; atMs: number }
   // previous: the stamp this sentence carried before a repair turn re-stamped it; the reason is shown between the two
-  | { kind: 'sentence'; index: number; text: string; citation: string; quote: string; status: RecordStatus; reason: string; previous?: { status: RecordStatus; reason: string }; repair?: number; atMs: number }
+  | { kind: 'sentence'; index: number; text: string; citation: string; quote: string; status: RecordStatus; reason: string; secondPass?: SentenceSecondPassState; previous?: { status: RecordStatus; reason: string }; repair?: number; atMs: number }
   // the repair turn: the gate's reasons go back to the model verbatim; `sentences` is the revised draft's count
   | { kind: 'repair'; turn: number; reasons: string[]; sentences: number; atMs: number }
   | { kind: 'advice'; model: string; items: { criterion: string; verdict: 'supports' | 'partial' | 'silent'; why: string }[]; atMs: number }
-  | { kind: 'verdict'; verdict: 'pass' | 'blocked' | 'declined' | 'error'; reasons: string[]; declinedReason?: string; blockedSentence?: number; error?: string; repair?: number; atMs: number };
+  | { kind: 'verdict'; verdict: 'pass' | 'blocked' | 'declined' | 'error'; reasons: string[]; declinedReason?: string; blockedSentence?: number; blockedBy?: ('litmus' | 'second-pass')[]; secondPassVersion?: string; error?: string; repair?: number; atMs: number };
 
 export interface CriterionState {
   id: string;
@@ -139,6 +158,7 @@ export interface SentenceState {
   quote: string;
   status: RecordStatus;
   reason: string;
+  secondPass?: SentenceSecondPassState;
   previous?: { status: RecordStatus; reason: string }; // the stamp before a repair turn re-stamped this sentence
 }
 
@@ -191,6 +211,7 @@ export const LABEL_HELP: Record<string, string> = {
   record: 'A hash of the record alone: the chart, the criteria, the denial, and the case facts, with no draft in it. A live run of this case in a terminal (npm run live) prints the same value, which is how a reader can tell the two are on the same record.',
   run: 'The date of this run.',
   gate: 'The version of the deterministic check that verifies every sentence against the chart.',
+  secondPass: 'Deterministic negation, polarity, pronoun, and party-attribution second pass run alongside LITMUS with zero model calls.',
   synthetic: 'A synthetic patient and chart; no real record appears anywhere in this repository.',
   stakes: 'An approximate dollar value of the service that was denied.',
   category: 'The area of care this denial falls in.',
@@ -380,7 +401,15 @@ export function buildTimeline(result: ViewerResult, c: ViewerCase): Step[] {
   // them across the remaining latency so the replay has a visible rhythm. A
   // sentence re-stamped by a repair turn carries its earlier stamp as previous.
   type Gate = NonNullable<ViewerResult['gate']>;
-  const pushGate = (g: Gate, from: number, to: number, previous: Gate | null, repair: number | undefined): void => {
+  const pushGate = (
+    g: Gate,
+    from: number,
+    to: number,
+    previous: Gate | null,
+    repair: number | undefined,
+    sp?: SecondPassResult,
+    comb?: CombinedVerdict,
+  ): void => {
     const tail = g.evidence.length + g.sentences.length + 1;
     const span = Math.max(0, to - from);
     const at = (i: number) => Math.round(from + (span * (i + 1)) / tail);
@@ -391,15 +420,38 @@ export function buildTimeline(result: ViewerResult, c: ViewerCase): Step[] {
     for (const s of g.sentences) {
       const prev = previous?.sentences.find(p => p.index === s.index);
       const changed = prev !== undefined && (prev.status !== s.status || prev.reason !== s.reason || prev.text !== s.text);
-      steps.push({ kind: 'sentence', index: s.index, text: s.text, citation: s.citation, quote: s.quote, status: s.status, reason: s.reason, ...(changed ? { previous: { status: prev.status, reason: prev.reason } } : {}), ...(repair ? { repair } : {}), atMs: at(i++) });
+      const spRec = sp?.sentences.find(x => x.index === s.index);
+      const secondPass = spRec ? { status: spRec.status, reason: spRec.reason, findings: spRec.findings } : undefined;
+      steps.push({
+        kind: 'sentence',
+        index: s.index,
+        text: s.text,
+        citation: s.citation,
+        quote: s.quote,
+        status: s.status,
+        reason: s.reason,
+        ...(secondPass ? { secondPass } : {}),
+        ...(changed ? { previous: { status: prev.status, reason: prev.reason } } : {}),
+        ...(repair ? { repair } : {}),
+        atMs: at(i++),
+      });
     }
-    const blocked = g.sentences.find(s => s.status !== 'verified');
+    const effectiveVerdict = comb?.verdict ?? g.verdict;
+    const effectiveReasons = comb && comb.verdict === 'blocked' && comb.reasons.length > 0 ? comb.reasons : g.reasons;
+    const spFlagged = (index: number): boolean => {
+      const rec = sp?.sentences.find(x => x.index === index);
+      return rec !== undefined && (rec.status === 'flagged' || rec.status === 'error');
+    };
+    const blocked = g.sentences.find(s => s.status !== 'verified' || spFlagged(s.index));
+    const blockedBy = comb?.blockedBy && comb.blockedBy.length > 0 ? comb.blockedBy : undefined;
     steps.push({
       kind: 'verdict',
-      verdict: g.verdict,
-      reasons: g.reasons,
+      verdict: effectiveVerdict,
+      reasons: effectiveReasons,
       ...(g.declinedReason ? { declinedReason: g.declinedReason } : {}),
-      ...(g.verdict === 'blocked' && blocked ? { blockedSentence: blocked.index } : {}),
+      ...(effectiveVerdict === 'blocked' && blocked ? { blockedSentence: blocked.index } : {}),
+      ...(blockedBy ? { blockedBy } : {}),
+      ...(sp?.version ? { secondPassVersion: sp.version } : {}),
       ...(repair ? { repair } : {}),
       atMs: to,
     });
@@ -411,7 +463,7 @@ export function buildTimeline(result: ViewerResult, c: ViewerCase): Step[] {
     // sent, the entries it read, the revised draft re-stamped, its verdict.
     const repairLatency = repairs.reduce((n, r) => n + r.latencyMs, 0);
     const firstEnd = Math.max(readingEnds, result.latencyMs - repairLatency);
-    pushGate(result.firstGate, readingEnds, firstEnd, null, undefined);
+    pushGate(result.firstGate, readingEnds, firstEnd, null, undefined, result.firstSecondPass, result.firstCombined);
     let t0 = firstEnd;
     let previous: Gate = result.firstGate;
     repairs.forEach((r, i) => {
@@ -419,12 +471,12 @@ export function buildTimeline(result: ViewerResult, c: ViewerCase): Step[] {
       steps.push({ kind: 'repair', turn: r.turn, reasons: r.reasons, sentences: g.sentences.length, atMs: t0 });
       const ends = Math.max(t0, pushReads(trace.filter(t => t.repair === r.turn)));
       const to = Math.max(ends, i === repairs.length - 1 ? result.latencyMs : t0 + r.latencyMs);
-      pushGate(g, ends, to, previous, r.turn);
+      pushGate(g, ends, to, previous, r.turn, r.secondPass, r.combined);
       previous = g;
       t0 = to;
     });
   } else {
-    pushGate(gate, readingEnds, result.latencyMs, null, undefined);
+    pushGate(gate, readingEnds, result.latencyMs, null, undefined, result.secondPass, result.combined);
   }
   if (result.advice && result.advice.items.length > 0) {
     steps.push({ kind: 'advice', model: result.advice.model, items: result.advice.items, atMs: result.latencyMs + 1 });
@@ -496,7 +548,16 @@ function apply(state: ReplayState, step: Step, result: ViewerResult, c: ViewerCa
       break;
     }
     case 'sentence': {
-      const record: SentenceState = { index: step.index, text: step.text, citation: step.citation, quote: step.quote, status: step.status, reason: step.reason, ...(step.previous ? { previous: step.previous } : {}) };
+      const record: SentenceState = {
+        index: step.index,
+        text: step.text,
+        citation: step.citation,
+        quote: step.quote,
+        status: step.status,
+        reason: step.reason,
+        ...(step.secondPass ? { secondPass: step.secondPass } : {}),
+        ...(step.previous ? { previous: step.previous } : {}),
+      };
       const at = next.sentences.findIndex(s => s.index === step.index);
       if (at === -1) next.sentences.push(record); else next.sentences[at] = record;
       next.open = step.citation;
@@ -517,7 +578,9 @@ function apply(state: ReplayState, step: Step, result: ViewerResult, c: ViewerCa
       break;
   }
   next.counters.entriesRead = next.read.length;
-  next.counters.sentencesVerified = next.sentences.filter(s => s.status === 'verified').length;
+  next.counters.sentencesVerified = next.sentences.filter(s =>
+    s.status === 'verified' && (!s.secondPass || s.secondPass.status === 'pass' || s.secondPass.status === 'skipped'),
+  ).length;
   return next;
 }
 
@@ -570,6 +633,7 @@ export interface ScoreboardRow {
 export const MODEL_LABELS: Record<string, string> = {
   'muse-spark-1.3': 'muse-spark-1.3 (Meta Model API)',
   'muse-wonder-1.0': 'muse-wonder-1.0 (Meta Model API)',
+  'muse-ember-1.0': 'muse-ember-1.0 (Meta Model API)',
   'meta-models/muse-spark-open': 'Muse Spark Open (open weights, hosted on Baseten)',
   'meta-models/muse-spark-open-1026': 'Muse Spark Open (open weights, hosted on Baseten)',
 };
