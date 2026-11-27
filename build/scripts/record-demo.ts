@@ -1,8 +1,9 @@
 // Records and assembles the <= 3-minute 1920x1080 H.264 MP4 demo video
 // (`assets/video/ember-negation-gate-demo.mp4`) and SRT captions
 // (`assets/video/ember-negation-gate-demo.srt`) from live Playwright Chromium
-// sessions over the built viewer plus title/metrics cards, synced with neural
-// TTS narration (`edge-tts`) and encoded with `ffmpeg`.
+// sessions over the built viewer plus title/metrics cards, synced with Gemini
+// 3.8 Flash TTS (`gemini-3.8-flash-tts`) Voice Design + `speech_metadata.style`
+// and encoded with `ffmpeg`.
 import { execFileSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -11,6 +12,12 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser } from 'playwright-core';
+
+const TTS_MODEL = 'gemini-3.8-flash-tts';
+const VOICE_DESIGN_PROMPT =
+  'A warm, friendly woman in her early 30s with a clear American accent, speaking like a documentary narrator — conversational, natural, unhurried, with a smile in her voice.';
+const SPEECH_STYLE =
+  'Read aloud in a warm, friendly tone, like a knowledgeable friend explaining something interesting. Natural pacing, clear articulation, conversational — not a news anchor, not a commercial.';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const buildDir = join(here, '..');
@@ -100,30 +107,151 @@ function mediaDurationSec(ffprobe: string, file: string): number {
   return v;
 }
 
-function synthesizeSpeech(text: string, outFile: string): void {
-  try {
-    execFileSync(
-      'edge-tts',
-      ['--voice', 'en-US-AndrewNeural', '--rate', '+7%', '--text', text, '--write-media', outFile],
-      { stdio: 'pipe', timeout: 60_000 },
-    );
-    if (existsSync(outFile) && statSync(outFile).size > 1000) return;
-  } catch {
-    // Fall through to offline Windows SAPI synthesis if edge-tts is unavailable.
+interface GeminiKeyEntry {
+  name: string;
+  key: string;
+}
+
+function loadGeminiKeyPool(): GeminiKeyEntry[] {
+  const names = ['GEMINI_API_KEY', ...Array.from({ length: 9 }, (_, i) => `GEMINI_API_KEY_${i + 2}`)];
+  const pool: GeminiKeyEntry[] = [];
+  for (const name of names) {
+    const val = process.env[name]?.trim();
+    if (val) pool.push({ name, key: val });
   }
-  const wav = outFile.replace(/\.mp3$/i, '.wav');
-  const escaped = text.replace(/'/g, "''");
-  execFileSync(
-    'powershell',
-    [
-      '-NoProfile',
-      '-Command',
-      `Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Rate = 1; $s.SetOutputToWaveFile('${wav}'); $s.Speak('${escaped}'); $s.Dispose()`,
-    ],
-    { stdio: 'pipe', timeout: 60_000 },
-  );
-  const ffmpeg = findTool('ffmpeg');
-  execFileSync(ffmpeg, ['-y', '-i', wav, '-c:a', 'libmp3lame', '-b:a', '128k', outFile], { stdio: 'pipe' });
+  if (pool.length === 0) {
+    throw new Error('No GEMINI_API_KEY* found in environment (load ../.env via --env-file=../.env)');
+  }
+  return pool;
+}
+
+const ROTATE_HTTP_STATUS = new Set([401, 402, 403, 429, 500, 502, 503, 504]);
+
+class GeminiTtsRotator {
+  private readonly pool: GeminiKeyEntry[];
+  private readonly ffmpeg: string;
+  private idx = 0;
+  private readonly voiceIds = new Map<number, string>();
+  readonly usedVoices: { keyName: string; voiceId: string }[] = [];
+
+  constructor(pool: GeminiKeyEntry[], ffmpeg: string) {
+    this.pool = pool;
+    this.ffmpeg = ffmpeg;
+  }
+
+  private async ensureVoice(i: number): Promise<string> {
+    const cached = this.voiceIds.get(i);
+    if (cached) return cached;
+    const entry = this.pool[i]!;
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/voices', {
+      method: 'POST',
+      headers: { 'x-goog-api-key': entry.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        store: true,
+        voice: {
+          model: TTS_MODEL,
+          type: 'prompted',
+          display_name: 'Ember Documentary Narrator',
+          gender: 'female',
+          language_code: 'en-US',
+          prompted: { input: VOICE_DESIGN_PROMPT },
+        },
+      }),
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      const err = new Error(`Voices HTTP ${res.status} (${entry.name}): ${text.slice(0, 240)}`) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
+    }
+    const json = JSON.parse(text) as { id?: string; voice?: { id?: string } };
+    const id = json.id ?? json.voice?.id;
+    if (!id) throw new Error(`Voices API returned no voice id (${entry.name})`);
+    this.voiceIds.set(i, id);
+    this.usedVoices.push({ keyName: entry.name, voiceId: id });
+    console.error(`[tts] Voice Design created on ${entry.name}: ${id}`);
+    return id;
+  }
+
+  async synthesize(text: string, outWav: string): Promise<void> {
+    const errors: string[] = [];
+    for (let attempt = 0; attempt < this.pool.length; attempt++) {
+      const i = this.idx % this.pool.length;
+      const entry = this.pool[i]!;
+      try {
+        const voiceId = await this.ensureVoice(i);
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+          method: 'POST',
+          headers: { 'x-goog-api-key': entry.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: TTS_MODEL,
+            input: [
+              {
+                type: 'user_input',
+                content: [
+                  {
+                    type: 'text',
+                    text,
+                    annotations: [{ type: 'speech_metadata', style: SPEECH_STYLE }],
+                  },
+                ],
+              },
+            ],
+            response_format: { type: 'audio' },
+            generation_config: { speech_config: [{ voice: voiceId }] },
+          }),
+        });
+        const bodyText = await res.text();
+        if (!res.ok) {
+          const err = new Error(`Interactions HTTP ${res.status} (${entry.name}): ${bodyText.slice(0, 240)}`) as Error & { status?: number };
+          err.status = res.status;
+          throw err;
+        }
+        const json = JSON.parse(bodyText) as {
+          output_audio?: { data?: string; mime_type?: string };
+          outputs?: { type?: string; data?: string; mime_type?: string }[];
+          steps?: { type?: string; content?: { type?: string; data?: string; mime_type?: string }[] }[];
+        };
+        const audioItem =
+          (json.steps ?? [])
+            .filter(s => s.type === 'model_output')
+            .flatMap(s => s.content ?? [])
+            .filter(c => c.type === 'audio' && c.data)
+            .pop() ??
+          (json.outputs ?? []).filter(o => o.type === 'audio' && o.data).pop() ??
+          (json.output_audio?.data ? json.output_audio : undefined);
+        if (!audioItem?.data) {
+          throw new Error(`No audio data returned by ${TTS_MODEL} (${entry.name})`);
+        }
+        const buf = Buffer.from(audioItem.data, 'base64');
+        if (buf.subarray(0, 4).toString('ascii') === 'RIFF') {
+          writeFileSync(outWav, buf);
+        } else {
+          const rawPcm = outWav.replace(/\.wav$/i, '.pcm');
+          writeFileSync(rawPcm, buf);
+          execFileSync(this.ffmpeg, ['-y', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', rawPcm, outWav], { stdio: 'pipe' });
+        }
+        if (statSync(outWav).size < 1000) throw new Error(`Audio output too small (${statSync(outWav).size} bytes)`);
+        return;
+      } catch (e: unknown) {
+        const msg = e instanceof Error ? e.message : String(e);
+        const status = (e as { status?: number }).status;
+        errors.push(msg);
+        if (status !== undefined && ROTATE_HTTP_STATUS.has(status) && attempt + 1 < this.pool.length) {
+          console.error(`[tts] ${entry.name} failed (${status}); rotating to next key...`);
+          this.idx = (i + 1) % this.pool.length;
+          continue;
+        }
+        if (attempt + 1 < this.pool.length && /fetch failed|timeout|ECONN/i.test(msg)) {
+          console.error(`[tts] ${entry.name} network error; rotating to next key...`);
+          this.idx = (i + 1) % this.pool.length;
+          continue;
+        }
+        throw new Error(`Gemini TTS failed on ${entry.name}: ${errors.join(' | ')}`);
+      }
+    }
+    throw new Error(`All ${this.pool.length} Gemini API keys exhausted: ${errors.join(' | ')}`);
+  }
 }
 
 function fmtSrtTime(sec: number): string {
@@ -394,17 +522,35 @@ async function main(): Promise<void> {
       },
     ];
 
+    const tts = new GeminiTtsRotator(loadGeminiKeyPool(), ffmpeg);
+    const wavs: string[] = [];
+    const audioDurs: number[] = [];
+    for (const sc of scenes) {
+      const wav = join(workDir, `${sc.id}.wav`);
+      console.error(`[${sc.id}] synthesizing ${TTS_MODEL} narration...`);
+      await tts.synthesize(sc.narration, wav);
+      const dur = mediaDurationSec(ffprobe, wav);
+      wavs.push(wav);
+      audioDurs.push(dur);
+      console.error(`[${sc.id}] audio=${dur.toFixed(2)}s`);
+    }
+
+    const totalAudio = audioDurs.reduce((a, b) => a + b, 0);
+    if (totalAudio > 179.0) {
+      throw new Error(`Synthesized narration alone exceeds 179s (${totalAudio.toFixed(2)}s): [${audioDurs.map(d => d.toFixed(2)).join(', ')}]`);
+    }
+    const padSec = Math.min(0.65, Math.max(0.15, (178.5 - totalAudio) / scenes.length));
+    console.error(`[tts] total audio=${totalAudio.toFixed(2)}s, padSec=${padSec.toFixed(2)}s, voices=${JSON.stringify(tts.usedVoices)}`);
+
     const segmentFiles: string[] = [];
     const srtLines: string[] = [];
     let cursorSec = 0;
 
     for (let i = 0; i < scenes.length; i++) {
       const sc = scenes[i]!;
-      const mp3 = join(workDir, `${sc.id}.mp3`);
-      console.error(`[${sc.id}] synthesizing speech...`);
-      synthesizeSpeech(sc.narration, mp3);
-      const audioSec = mediaDurationSec(ffprobe, mp3);
-      const segSec = audioSec + 0.7;
+      const wav = wavs[i]!;
+      const audioSec = audioDurs[i]!;
+      const segSec = audioSec + padSec;
 
       console.error(`[${sc.id}] recording Chromium scene (audio=${audioSec.toFixed(2)}s, seg=${segSec.toFixed(2)}s)...`);
       const rawWebm = await sc.run(browser, workDir, segSec);
@@ -421,7 +567,7 @@ async function main(): Promise<void> {
           '-i',
           rawWebm,
           '-i',
-          mp3,
+          wav,
           '-t',
           segSec.toFixed(3),
           '-vf',
@@ -466,7 +612,7 @@ async function main(): Promise<void> {
     const finalDur = mediaDurationSec(ffprobe, finalMp4);
     const sizeMb = statSync(finalMp4).size / (1024 * 1024);
     if (finalDur > 180) throw new Error(`Demo video exceeds 180s limit: ${finalDur.toFixed(2)}s`);
-    console.log(`demo written: ${finalMp4} (${finalDur.toFixed(2)}s, ${sizeMb.toFixed(2)} MB); srt: ${srtFile}`);
+    console.log(`demo written: ${finalMp4} (${finalDur.toFixed(2)}s, ${sizeMb.toFixed(2)} MB); srt: ${srtFile}; voices: ${JSON.stringify(tts.usedVoices)}`);
   } finally {
     await browser.close();
     await new Promise<void>(r => server.close(() => r()));
