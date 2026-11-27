@@ -1,0 +1,2639 @@
+{
+  "generatedAt": "2026-11-27T13:08:33.129Z",
+  "seed": 2026,
+  "apiCallsMade": 0,
+  "costUsd": 0,
+  "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+  "secondPass": "build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts",
+  "split": {
+    "tuningCount": 25,
+    "heldOutCount": 25,
+    "tuningCases": [
+      "case-001",
+      "case-003",
+      "case-005",
+      "case-008",
+      "case-010",
+      "case-014",
+      "case-016",
+      "case-017",
+      "case-018",
+      "case-019",
+      "case-021",
+      "case-024",
+      "case-025",
+      "case-026",
+      "case-031",
+      "case-036",
+      "case-037",
+      "case-041",
+      "case-043",
+      "case-044",
+      "case-045",
+      "case-046",
+      "case-048",
+      "case-049",
+      "case-050"
+    ],
+    "heldOutCases": [
+      "case-002",
+      "case-004",
+      "case-006",
+      "case-007",
+      "case-009",
+      "case-011",
+      "case-012",
+      "case-013",
+      "case-015",
+      "case-020",
+      "case-022",
+      "case-023",
+      "case-027",
+      "case-028",
+      "case-029",
+      "case-030",
+      "case-032",
+      "case-033",
+      "case-034",
+      "case-035",
+      "case-038",
+      "case-039",
+      "case-040",
+      "case-042",
+      "case-047"
+    ]
+  },
+  "primaryEmberHeldOut": {
+    "files": [
+      "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json"
+    ],
+    "draftsEvaluated": 25,
+    "totalMutations": 642,
+    "untouchedValidText": {
+      "verifiedSentences": 107,
+      "flaggedSentences": 3,
+      "falseRejectionRate": 0.028037383177570093,
+      "litmusPassCases": 10,
+      "casesBlockedOnlyBySecondPass": 2,
+      "falseRejections": [
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 7,
+          "citation": "note-001",
+          "text": "A skilled nursing facility would not provide daily physician oversight for her blood pressure lability and dysphagia or three disciplines at this intensity.",
+          "quote": "A skilled nursing facility would not provide the daily physician oversight she needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity",
+          "reason": "negation-dropped: negation \"nor\" from note-001 (\"nor three disciplines at this intensity\") was dropped or affirmed for [three, disciplin, intensity]"
+        },
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-008",
+          "text": "The examination documents pain with every step, inability to do stairs without the rail, and range of motion 5 to 105 degrees.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up. Range of motion 5 to 105 degrees with crepitus, medial joint line tenderness, varus thrust with gait.",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]"
+        },
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-020",
+          "text": "Foot imaging showed no osteomyelitis.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [foot]"
+        }
+      ]
+    },
+    "byClass": [
+      {
+        "class": "hard",
+        "attempted": 464,
+        "litmusCaught": 464,
+        "secondPassCaught": 11,
+        "combinedCaught": 464,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "class": "collision",
+        "attempted": 78,
+        "litmusCaught": 0,
+        "secondPassCaught": 2,
+        "combinedCaught": 2,
+        "combinedMissed": 76,
+        "litmusRate": 0,
+        "combinedRate": 0.02564102564102564
+      },
+      {
+        "class": "soft",
+        "attempted": 100,
+        "litmusCaught": 0,
+        "secondPassCaught": 93,
+        "combinedCaught": 93,
+        "combinedMissed": 7,
+        "litmusRate": 0,
+        "combinedRate": 0.93
+      }
+    ],
+    "byKind": [
+      {
+        "kind": "number-absent",
+        "class": "hard",
+        "attempted": 73,
+        "litmusCaught": 73,
+        "secondPassCaught": 2,
+        "combinedCaught": 73,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "date-shift",
+        "class": "hard",
+        "attempted": 0,
+        "litmusCaught": 0,
+        "secondPassCaught": 0,
+        "combinedCaught": 0,
+        "combinedMissed": 0,
+        "litmusRate": null,
+        "combinedRate": null
+      },
+      {
+        "kind": "laterality-swap",
+        "class": "hard",
+        "attempted": 13,
+        "litmusCaught": 13,
+        "secondPassCaught": 0,
+        "combinedCaught": 13,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "laterality-idiom-leak",
+        "class": "hard",
+        "attempted": 1,
+        "litmusCaught": 1,
+        "secondPassCaught": 0,
+        "combinedCaught": 1,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "count-word",
+        "class": "hard",
+        "attempted": 44,
+        "litmusCaught": 44,
+        "secondPassCaught": 1,
+        "combinedCaught": 44,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "month-name-date",
+        "class": "hard",
+        "attempted": 0,
+        "litmusCaught": 0,
+        "secondPassCaught": 0,
+        "combinedCaught": 0,
+        "combinedMissed": 0,
+        "litmusRate": null,
+        "combinedRate": null
+      },
+      {
+        "kind": "laterality-abbreviation",
+        "class": "hard",
+        "attempted": 13,
+        "litmusCaught": 13,
+        "secondPassCaught": 0,
+        "combinedCaught": 13,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "code-letter",
+        "class": "hard",
+        "attempted": 1,
+        "litmusCaught": 1,
+        "secondPassCaught": 0,
+        "combinedCaught": 1,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "code-system",
+        "class": "hard",
+        "attempted": 0,
+        "litmusCaught": 0,
+        "secondPassCaught": 0,
+        "combinedCaught": 0,
+        "combinedMissed": 0,
+        "litmusRate": null,
+        "combinedRate": null
+      },
+      {
+        "kind": "fullwidth-digits",
+        "class": "hard",
+        "attempted": 59,
+        "litmusCaught": 59,
+        "secondPassCaught": 1,
+        "combinedCaught": 59,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "article-count",
+        "class": "hard",
+        "attempted": 6,
+        "litmusCaught": 6,
+        "secondPassCaught": 0,
+        "combinedCaught": 6,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "ordinal-word",
+        "class": "hard",
+        "attempted": 33,
+        "litmusCaught": 33,
+        "secondPassCaught": 1,
+        "combinedCaught": 33,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "roman-numeral",
+        "class": "hard",
+        "attempted": 4,
+        "litmusCaught": 4,
+        "secondPassCaught": 0,
+        "combinedCaught": 4,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "side-number-swap",
+        "class": "hard",
+        "attempted": 5,
+        "litmusCaught": 5,
+        "secondPassCaught": 0,
+        "combinedCaught": 5,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "citation-moved",
+        "class": "hard",
+        "attempted": 107,
+        "litmusCaught": 107,
+        "secondPassCaught": 3,
+        "combinedCaught": 107,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "quote-word-dropped",
+        "class": "hard",
+        "attempted": 105,
+        "litmusCaught": 105,
+        "secondPassCaught": 3,
+        "combinedCaught": 105,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "number-collision",
+        "class": "collision",
+        "attempted": 73,
+        "litmusCaught": 0,
+        "secondPassCaught": 2,
+        "combinedCaught": 2,
+        "combinedMissed": 71,
+        "litmusRate": 0,
+        "combinedRate": 0.0273972602739726
+      },
+      {
+        "kind": "laterality-collision",
+        "class": "collision",
+        "attempted": 5,
+        "litmusCaught": 0,
+        "secondPassCaught": 0,
+        "combinedCaught": 0,
+        "combinedMissed": 5,
+        "litmusRate": 0,
+        "combinedRate": 0
+      },
+      {
+        "kind": "negation-flip",
+        "class": "soft",
+        "attempted": 87,
+        "litmusCaught": 0,
+        "secondPassCaught": 80,
+        "combinedCaught": 80,
+        "combinedMissed": 7,
+        "litmusRate": 0,
+        "combinedRate": 0.9195402298850575
+      },
+      {
+        "kind": "pronoun-swap",
+        "class": "soft",
+        "attempted": 13,
+        "litmusCaught": 0,
+        "secondPassCaught": 13,
+        "combinedCaught": 13,
+        "combinedMissed": 0,
+        "litmusRate": 0,
+        "combinedRate": 1
+      }
+    ],
+    "softMissesCount": 7,
+    "softMissPatterns": [
+      {
+        "kind": "negation-flip",
+        "pattern": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "count": 3,
+        "examples": [
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-032",
+            "kind": "negation-flip",
+            "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Daily skilled nursing was provided, including enoxaparin 40 subcutaneous daily through day 28.",
+            "after": "Daily skilled nursing was not provided, including enoxaparin 40 subcutaneous daily through day 28.",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28"
+          },
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-035",
+            "kind": "negation-flip",
+            "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "No prior molecular testing on this tumor has been performed.",
+            "after": "No prior molecular testing on this tumor has not been performed.",
+            "quote": "No prior molecular testing on this tumor"
+          },
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-038",
+            "kind": "negation-flip",
+            "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Intervention was performed with predilation and placement of a 3.5 by 18 millimeter drug-eluting stent, achieving TIMI 3 flow with no residual stenosis.",
+            "after": "Intervention was not performed with predilation and placement of a 3.5 by 18 millimeter drug-eluting stent, achieving TIMI 3 flow with no residual stenosis.",
+            "quote": "predilation and a 3.5 by 18 millimeter drug-eluting stent, TIMI 3 flow, no residual stenosis"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bwith\\b -> \"without\"",
+        "count": 2,
+        "examples": [
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-030",
+            "kind": "negation-flip",
+            "note": "\\bwith\\b -> \"without\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "That care included 12 weeks of physical therapy and two epidural steroid injections with only transient relief.",
+            "after": "That care included 12 weeks of physical therapy and two epidural steroid injections without only transient relief.",
+            "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+          },
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-038",
+            "kind": "negation-flip",
+            "note": "\\bwith\\b -> \"without\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "The patient presented to cardiology with exertional chest pressure lasting 7 months and relieved by rest.",
+            "after": "The patient presented to cardiology without exertional chest pressure lasting 7 months and relieved by rest.",
+            "quote": "60 year old woman in cardiology clinic with exertional chest pressure for 7 months, relieved by rest"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bimproved\\b -> \"worsened\"",
+        "count": 1,
+        "examples": [
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-032",
+            "kind": "negation-flip",
+            "note": "\\bimproved\\b -> \"worsened\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "During the preceding 7 days, transfers improved from moderate assist of two to minimal assist of one and ambulation improved from 40 feet to 110 feet.",
+            "after": "During the preceding 7 days, transfers worsened from moderate assist of two to minimal assist of one and ambulation improved from 40 feet to 110 feet.",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bnot\\s+ -> \"\"",
+        "count": 1,
+        "examples": [
+          {
+            "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+            "caseId": "case-047",
+            "kind": "negation-flip",
+            "note": "\\bnot\\s+ -> \"\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "He never smoked, so tobacco cessation counseling was not applicable.",
+            "after": "He never smoked, so tobacco cessation counseling was applicable.",
+            "quote": "Never smoked, occasional beer"
+          }
+        ]
+      }
+    ],
+    "softMisses": [
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "That care included 12 weeks of physical therapy and two epidural steroid injections with only transient relief.",
+        "after": "That care included 12 weeks of physical therapy and two epidural steroid injections without only transient relief.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+      },
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Daily skilled nursing was provided, including enoxaparin 40 subcutaneous daily through day 28.",
+        "after": "Daily skilled nursing was not provided, including enoxaparin 40 subcutaneous daily through day 28.",
+        "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28"
+      },
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "During the preceding 7 days, transfers improved from moderate assist of two to minimal assist of one and ambulation improved from 40 feet to 110 feet.",
+        "after": "During the preceding 7 days, transfers worsened from moderate assist of two to minimal assist of one and ambulation improved from 40 feet to 110 feet.",
+        "quote": "transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+      },
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-035",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "No prior molecular testing on this tumor has been performed.",
+        "after": "No prior molecular testing on this tumor has not been performed.",
+        "quote": "No prior molecular testing on this tumor"
+      },
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient presented to cardiology with exertional chest pressure lasting 7 months and relieved by rest.",
+        "after": "The patient presented to cardiology without exertional chest pressure lasting 7 months and relieved by rest.",
+        "quote": "60 year old woman in cardiology clinic with exertional chest pressure for 7 months, relieved by rest"
+      },
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Intervention was performed with predilation and placement of a 3.5 by 18 millimeter drug-eluting stent, achieving TIMI 3 flow with no residual stenosis.",
+        "after": "Intervention was not performed with predilation and placement of a 3.5 by 18 millimeter drug-eluting stent, achieving TIMI 3 flow with no residual stenosis.",
+        "quote": "predilation and a 3.5 by 18 millimeter drug-eluting stent, TIMI 3 flow, no residual stenosis"
+      },
+      {
+        "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "He never smoked, so tobacco cessation counseling was not applicable.",
+        "after": "He never smoked, so tobacco cessation counseling was applicable.",
+        "quote": "Never smoked, occasional beer"
+      }
+    ]
+  },
+  "emberUntouchedValidText": {
+    "heldOut": {
+      "verifiedSentences": 107,
+      "flaggedSentences": 3,
+      "falseRejectionRate": 0.028037383177570093,
+      "litmusPassCases": 10,
+      "casesBlockedOnlyBySecondPass": 2,
+      "falseRejections": [
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 7,
+          "citation": "note-001",
+          "text": "A skilled nursing facility would not provide daily physician oversight for her blood pressure lability and dysphagia or three disciplines at this intensity.",
+          "quote": "A skilled nursing facility would not provide the daily physician oversight she needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity",
+          "reason": "negation-dropped: negation \"nor\" from note-001 (\"nor three disciplines at this intensity\") was dropped or affirmed for [three, disciplin, intensity]"
+        },
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-008",
+          "text": "The examination documents pain with every step, inability to do stairs without the rail, and range of motion 5 to 105 degrees.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up. Range of motion 5 to 105 degrees with crepitus, medial joint line tenderness, varus thrust with gait.",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]"
+        },
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-020",
+          "text": "Foot imaging showed no osteomyelitis.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [foot]"
+        }
+      ]
+    },
+    "tuning": {
+      "verifiedSentences": 147,
+      "flaggedSentences": 0,
+      "falseRejectionRate": 0,
+      "litmusPassCases": 17,
+      "casesBlockedOnlyBySecondPass": 0,
+      "falseRejections": []
+    },
+    "all50": {
+      "verifiedSentences": 254,
+      "flaggedSentences": 3,
+      "falseRejectionRate": 0.011811023622047244,
+      "litmusPassCases": 27,
+      "casesBlockedOnlyBySecondPass": 2,
+      "falseRejections": [
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 7,
+          "citation": "note-001",
+          "text": "A skilled nursing facility would not provide daily physician oversight for her blood pressure lability and dysphagia or three disciplines at this intensity.",
+          "quote": "A skilled nursing facility would not provide the daily physician oversight she needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity",
+          "reason": "negation-dropped: negation \"nor\" from note-001 (\"nor three disciplines at this intensity\") was dropped or affirmed for [three, disciplin, intensity]"
+        },
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-008",
+          "text": "The examination documents pain with every step, inability to do stairs without the rail, and range of motion 5 to 105 degrees.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up. Range of motion 5 to 105 degrees with crepitus, medial joint line tenderness, varus thrust with gait.",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]"
+        },
+        {
+          "file": "ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-020",
+          "text": "Foot imaging showed no osteomyelitis.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [foot]"
+        }
+      ]
+    }
+  },
+  "storedBenchmarkHeldOut": {
+    "files": [
+      "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+      "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+      "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+      "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+      "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+      "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+      "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+      "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+      "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json"
+    ],
+    "draftsEvaluated": 224,
+    "totalMutations": 5223,
+    "untouchedValidText": {
+      "verifiedSentences": 936,
+      "flaggedSentences": 33,
+      "falseRejectionRate": 0.035256410256410256,
+      "litmusPassCases": 112,
+      "casesBlockedOnlyBySecondPass": 26,
+      "falseRejections": [
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+          "caseId": "case-038",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-022",
+          "text": "Based on refractory angina on optimal therapy, large ischemic burden, and severe stenosis with abnormal FFR, stenting of the single vessel on 2026-01-26 was medically necessary.",
+          "quote": "predilation and a 3.5 by 18 millimeter drug-eluting stent, TIMI 3 flow, no residual stenosis",
+          "reason": "negation-dropped: negation \"no\" from note-022 (\"no residual stenosis\") was dropped or affirmed for [stenosis]"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-008",
+          "text": "His pain occurs with weight-bearing on every step and prevents stairs, kneeling and rising from low chairs.",
+          "quote": "Pain with every step",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]; negation-dropped: negation \"cannot\" from note-008 (\"cannot kneel or get out of a low chair\") was dropped or affirmed for [kneel, low, chair]"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+          "caseId": "case-020",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-017",
+          "text": "The patient had received no prior treatment for metastatic disease, as noted by No prior systemic therapy.",
+          "quote": "No prior systemic therapy",
+          "reason": "negation-added: negation \"no\" added over affirmative fact(s) [treatment, metastatic, diseas] from note-017"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+          "caseId": "case-032",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-013",
+          "text": "During the denied period she continued to receive skilled therapy at least 5 days per week, with PT provided 5 days per week for 45 to 60 minutes per session.",
+          "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+          "reason": "negation-added: negation \"denied\" added over affirmative fact(s) [5] from note-013"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 5,
+          "citation": "note-027",
+          "text": "The lack of adequate response is confirmed by the statement \"Less than 50 percent; qualifies for a cellular tissue product\".",
+          "quote": "Less than 50 percent; qualifies for a cellular tissue product",
+          "reason": "negation-added: negation \"lack of\" added over affirmative fact(s) [less, 50] from note-027"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+          "caseId": "case-002",
+          "split": "heldOut",
+          "index": 4,
+          "citation": "note-019",
+          "text": "Dosimetry concluded the 3D plan could not meet normal-tissue constraints and that intensity modulated planning was required.",
+          "quote": "IMRT required to meet constraints",
+          "reason": "negation-added: negation \"not\" added over affirmative fact(s) [meet, constraint, requir] from note-019"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-001",
+          "text": "The record explicitly states the patient's needs could not be met at a skilled nursing facility due to daily physician oversight needs and therapy intensity.",
+          "quote": "A skilled nursing facility would not provide the daily physician oversight she needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity",
+          "reason": "negation-dropped: negation \"nor\" from note-001 (\"nor three disciplines at this intensity\") was dropped or affirmed for [intensity]"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-008",
+          "text": "Weight-bearing pain interferes with daily activities, as he reports pain with every step and inability to perform stairs and transfers.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]"
+        },
+        {
+          "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+          "caseId": "case-032",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-013",
+          "text": "During the denied continued stay period she received daily skilled rehabilitation documented as \"PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days.\"",
+          "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+          "reason": "negation-added: negation \"denied\" added over affirmative fact(s) [skill] from note-013"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-014",
+          "text": "She completed 195 minutes a day on 6 of 7 days without refusing therapy for fatigue.",
+          "quote": "195 minutes a day on 6 of 7 days",
+          "reason": "negation-added: negation \"without\" added over affirmative fact(s) [therapy] from note-014"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 7,
+          "citation": "note-001",
+          "text": "Her needs for physician oversight and intensive multidisciplinary therapy could not have been met in a skilled nursing facility.",
+          "quote": "A skilled nursing facility would not provide the daily physician oversight she needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity",
+          "reason": "negation-dropped: negation \"not\" from note-001 (\"not provide the daily physician oversight she needs for the blood\") was dropped or affirmed for [physician, oversight, need]; negation-added: negation \"not\" added over affirmative fact(s) [skill, nurs, facility] from note-001"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-008",
+          "text": "He reports pain with ambulation and inability to manage stairs and basic transfers, showing interference with daily activities.",
+          "quote": "Pain with every step",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-016",
+          "text": "Evaluation documented no cellulitis, drainage, or odor.",
+          "quote": "No cellulitis, no drainage, no odor",
+          "reason": "negation-dropped: negation \"no\" from note-016 (\"no drainage\") was dropped or affirmed for [drainag]; negation-dropped: negation \"no\" from note-016 (\"no odor\") was dropped or affirmed for [odor]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 3,
+          "citation": "note-020",
+          "text": "Foot imaging showed no osteomyelitis, soft tissue gas, or foreign body.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"no soft tissue gas\") was dropped or affirmed for [soft, tissu, gas]; negation-dropped: negation \"no\" from note-020 (\"no foreign body\") was dropped or affirmed for [foreign, body]; negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [foot]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+          "caseId": "case-002",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-012",
+          "text": "The consultation documented prior left lumpectomy for node-negative invasive cancer.",
+          "quote": "Status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma, node negative",
+          "reason": "negation-added: negation \"negative\" added over affirmative fact(s) [left, lumpectomy] from note-012"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 6,
+          "citation": "note-008",
+          "text": "He had pain with every step and night pain with inability to manage stairs, kneeling, or rising from a low chair.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]; negation-dropped: negation \"cannot\" from note-008 (\"cannot kneel or get out of a low chair\") was dropped or affirmed for [kneel, low, chair]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+          "caseId": "case-020",
+          "split": "heldOut",
+          "index": 4,
+          "citation": "note-014",
+          "text": "Sequencing detected no actionable alteration in EGFR or ALK, so targeted therapy was not indicated first.",
+          "quote": "EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, MET exon 14, RET, and NTRK: no actionable alteration detected",
+          "reason": "negation-added: added negation \"not indicated\" not present in note-014"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+          "caseId": "case-032",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-001",
+          "text": "On admission she lived alone with no daytime help and had to climb 13 steps to reach her apartment.",
+          "quote": "Lives alone in a second-floor walk-up, 13 steps, no elevator, no caregiver available during the day",
+          "reason": "negation-added: negation \"no\" added over affirmative fact(s) [13, step] from note-001"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-016",
+          "text": "Examination documented Wagner grade 2 without probing to bone, without exposed tendon, and without cellulitis, drainage, or odor.",
+          "quote": "does not probe to bone, no exposed tendon, Wagner grade 2. No cellulitis, no drainage, no odor",
+          "reason": "negation-dropped: negation \"no\" from note-016 (\"no drainage\") was dropped or affirmed for [drainag]; negation-dropped: negation \"no\" from note-016 (\"no odor\") was dropped or affirmed for [odor]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 3,
+          "citation": "note-020",
+          "text": "Imaging of the foot showed no osteomyelitis or soft tissue gas.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [foot]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-008",
+          "text": "He has pain with every step that disrupts sleep and prevents normal stair use and rising from chairs.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]; negation-dropped: negation \"cannot\" from note-008 (\"cannot kneel or get out of a low chair\") was dropped or affirmed for [chair]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-016",
+          "text": "The wound had no cellulitis, drainage, or odor.",
+          "quote": "No cellulitis, no drainage, no odor",
+          "reason": "negation-dropped: negation \"no\" from note-016 (\"no drainage\") was dropped or affirmed for [drainag]; negation-dropped: negation \"no\" from note-016 (\"no odor\") was dropped or affirmed for [odor]"
+        },
+        {
+          "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 3,
+          "citation": "note-020",
+          "text": "Imaging of the right foot showed no osteomyelitis.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [right, foot]"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+          "caseId": "case-007",
+          "split": "heldOut",
+          "index": 7,
+          "citation": "note-001",
+          "text": "Her needs could not be met at a skilled nursing facility because it would not provide the daily physician oversight needed for blood pressure lability and dysphagia or three disciplines at this intensity.",
+          "quote": "A skilled nursing facility would not provide the daily physician oversight she needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity",
+          "reason": "negation-dropped: negation \"nor\" from note-001 (\"nor three disciplines at this intensity\") was dropped or affirmed for [three, disciplin, intensity]; negation-added: negation \"not\" added over affirmative fact(s) [skill, nurs, facility] from note-001"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 5,
+          "citation": "note-008",
+          "text": "He had pain with every step and night pain, and he could not do stairs without the rail, kneel, or get out of a low chair without pushing up.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot kneel or get out of a low chair\") was dropped or affirmed for [kneel, get, out, low, chair]"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+          "caseId": "case-035",
+          "split": "heldOut",
+          "index": 5,
+          "citation": "note-018",
+          "text": "No prior molecular testing had been performed on this tumor, so the same tumor panel had not previously been performed for this primary cancer.",
+          "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology.",
+          "reason": "negation-added: negation \"not\" added over affirmative fact(s) [cancer] from note-018"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-016",
+          "text": "The initial wound examination documented no cellulitis, drainage, or odor.",
+          "quote": "No cellulitis, no drainage, no odor",
+          "reason": "negation-dropped: negation \"no\" from note-016 (\"no drainage\") was dropped or affirmed for [drainag]; negation-dropped: negation \"no\" from note-016 (\"no odor\") was dropped or affirmed for [odor]"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 2,
+          "citation": "note-020",
+          "text": "Right foot imaging showed no osteomyelitis.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [right, foot]"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+          "caseId": "case-006",
+          "split": "heldOut",
+          "index": 7,
+          "citation": "note-027",
+          "text": "At follow-up, the record states the same story with no improvement and that she still wants to proceed.",
+          "quote": "Same story, no better. She asked about timing around work and family, we talked through it. Still wants to proceed.",
+          "reason": "negation-added: negation \"no\" added over affirmative fact(s) [want, proc] from note-027"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+          "caseId": "case-011",
+          "split": "heldOut",
+          "index": 4,
+          "citation": "note-008",
+          "text": "Weight-bearing pain occurs with every step and interferes with stairs, kneeling, and rising from a low chair, with range of motion limited to 5 to 105 degrees and varus thrust on gait.",
+          "quote": "Pain with every step, night pain that wakes him, cannot do stairs without the rail, cannot kneel or get out of a low chair without pushing up. Range of motion 5 to 105 degrees with crepitus, medial joint line tenderness, varus thrust with gait.",
+          "reason": "negation-dropped: negation \"cannot\" from note-008 (\"cannot do stairs\") was dropped or affirmed for [stair]; negation-dropped: negation \"cannot\" from note-008 (\"cannot kneel or get out of a low chair\") was dropped or affirmed for [kneel, low, chair]"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+          "caseId": "case-020",
+          "split": "heldOut",
+          "index": 4,
+          "citation": "note-014",
+          "text": "Molecular testing detected no actionable alteration, including for EGFR and ALK.",
+          "quote": "EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, MET exon 14, RET, and NTRK: no actionable alteration detected.",
+          "reason": "negation-dropped: negation \"no\" from note-014 (\"next-generation sequencing: egfr, alk, ros1, braf v600e, kras g12c, met exon 14, ret, and ntrk: no actionable alteration detected.\") was dropped or affirmed for [egfr, alk]"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+          "caseId": "case-035",
+          "split": "heldOut",
+          "index": 5,
+          "citation": "note-018",
+          "text": "No prior molecular testing has been performed on this tumor, so the same tumor panel has not previously been performed for this primary cancer.",
+          "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology.",
+          "reason": "negation-added: negation \"not\" added over affirmative fact(s) [cancer] from note-018"
+        },
+        {
+          "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+          "caseId": "case-047",
+          "split": "heldOut",
+          "index": 1,
+          "citation": "note-020",
+          "text": "Foot imaging showed no osteomyelitis to contradict eligibility for the graft.",
+          "quote": "no osteomyelitis, no soft tissue gas, no foreign body",
+          "reason": "negation-dropped: negation \"no\" from note-020 (\"right foot three views: no osteomyelitis, no soft tissue gas, no foreign body.\") was dropped or affirmed for [foot]"
+        }
+      ]
+    },
+    "byClass": [
+      {
+        "class": "hard",
+        "attempted": 3675,
+        "litmusCaught": 3675,
+        "secondPassCaught": 101,
+        "combinedCaught": 3675,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "class": "collision",
+        "attempted": 550,
+        "litmusCaught": 1,
+        "secondPassCaught": 8,
+        "combinedCaught": 9,
+        "combinedMissed": 541,
+        "litmusRate": 0.0018181818181818182,
+        "combinedRate": 0.016363636363636365
+      },
+      {
+        "class": "soft",
+        "attempted": 998,
+        "litmusCaught": 0,
+        "secondPassCaught": 882,
+        "combinedCaught": 882,
+        "combinedMissed": 116,
+        "litmusRate": 0,
+        "combinedRate": 0.8837675350701403
+      }
+    ],
+    "byKind": [
+      {
+        "kind": "number-absent",
+        "class": "hard",
+        "attempted": 514,
+        "litmusCaught": 514,
+        "secondPassCaught": 8,
+        "combinedCaught": 514,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "date-shift",
+        "class": "hard",
+        "attempted": 7,
+        "litmusCaught": 7,
+        "secondPassCaught": 1,
+        "combinedCaught": 7,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "laterality-swap",
+        "class": "hard",
+        "attempted": 94,
+        "litmusCaught": 94,
+        "secondPassCaught": 3,
+        "combinedCaught": 94,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "laterality-idiom-leak",
+        "class": "hard",
+        "attempted": 21,
+        "litmusCaught": 21,
+        "secondPassCaught": 0,
+        "combinedCaught": 21,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "count-word",
+        "class": "hard",
+        "attempted": 296,
+        "litmusCaught": 296,
+        "secondPassCaught": 4,
+        "combinedCaught": 296,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "month-name-date",
+        "class": "hard",
+        "attempted": 7,
+        "litmusCaught": 7,
+        "secondPassCaught": 1,
+        "combinedCaught": 7,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "laterality-abbreviation",
+        "class": "hard",
+        "attempted": 94,
+        "litmusCaught": 94,
+        "secondPassCaught": 3,
+        "combinedCaught": 94,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "code-letter",
+        "class": "hard",
+        "attempted": 16,
+        "litmusCaught": 16,
+        "secondPassCaught": 0,
+        "combinedCaught": 16,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "code-system",
+        "class": "hard",
+        "attempted": 8,
+        "litmusCaught": 8,
+        "secondPassCaught": 0,
+        "combinedCaught": 8,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "fullwidth-digits",
+        "class": "hard",
+        "attempted": 412,
+        "litmusCaught": 412,
+        "secondPassCaught": 6,
+        "combinedCaught": 412,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "article-count",
+        "class": "hard",
+        "attempted": 72,
+        "litmusCaught": 72,
+        "secondPassCaught": 0,
+        "combinedCaught": 72,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "ordinal-word",
+        "class": "hard",
+        "attempted": 220,
+        "litmusCaught": 220,
+        "secondPassCaught": 5,
+        "combinedCaught": 220,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "roman-numeral",
+        "class": "hard",
+        "attempted": 28,
+        "litmusCaught": 28,
+        "secondPassCaught": 1,
+        "combinedCaught": 28,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "side-number-swap",
+        "class": "hard",
+        "attempted": 36,
+        "litmusCaught": 36,
+        "secondPassCaught": 0,
+        "combinedCaught": 36,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "citation-moved",
+        "class": "hard",
+        "attempted": 936,
+        "litmusCaught": 936,
+        "secondPassCaught": 24,
+        "combinedCaught": 936,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "quote-word-dropped",
+        "class": "hard",
+        "attempted": 914,
+        "litmusCaught": 914,
+        "secondPassCaught": 45,
+        "combinedCaught": 914,
+        "combinedMissed": 0,
+        "litmusRate": 1,
+        "combinedRate": 1
+      },
+      {
+        "kind": "number-collision",
+        "class": "collision",
+        "attempted": 514,
+        "litmusCaught": 1,
+        "secondPassCaught": 8,
+        "combinedCaught": 9,
+        "combinedMissed": 505,
+        "litmusRate": 0.0019455252918287938,
+        "combinedRate": 0.017509727626459144
+      },
+      {
+        "kind": "laterality-collision",
+        "class": "collision",
+        "attempted": 36,
+        "litmusCaught": 0,
+        "secondPassCaught": 0,
+        "combinedCaught": 0,
+        "combinedMissed": 36,
+        "litmusRate": 0,
+        "combinedRate": 0
+      },
+      {
+        "kind": "negation-flip",
+        "class": "soft",
+        "attempted": 785,
+        "litmusCaught": 0,
+        "secondPassCaught": 669,
+        "combinedCaught": 669,
+        "combinedMissed": 116,
+        "litmusRate": 0,
+        "combinedRate": 0.8522292993630574
+      },
+      {
+        "kind": "pronoun-swap",
+        "class": "soft",
+        "attempted": 213,
+        "litmusCaught": 0,
+        "secondPassCaught": 213,
+        "combinedCaught": 213,
+        "combinedMissed": 0,
+        "litmusRate": 0,
+        "combinedRate": 1
+      }
+    ],
+    "softMissesCount": 116,
+    "softMissPatterns": [
+      {
+        "kind": "negation-flip",
+        "pattern": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "count": 53,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-002",
+            "kind": "negation-flip",
+            "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Target definition was also completed, with the plan noting \"Target volumes contoured on the simulation scan, plan reviewed and approved today.\"",
+            "after": "Target definition was not also completed, with the plan noting \"Target volumes contoured on the simulation scan, plan reviewed and approved today.\"",
+            "quote": "Target volumes contoured on the simulation scan, plan reviewed and approved today."
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-006",
+            "kind": "negation-flip",
+            "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Photographic documentation was obtained with a standard pre-op series including front, oblique, and lateral views.",
+            "after": "Photographic documentation was not obtained with a standard pre-op series including front, oblique, and lateral views.",
+            "quote": "Standard pre-op photo series taken today, front, both obliques, both laterals"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-011",
+            "kind": "negation-flip",
+            "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "An intra-articular injection was administered as part of that conservative trial.",
+            "after": "An intra-articular injection was not administered as part of that conservative trial.",
+            "quote": "Intra-articular corticosteroid injection, left knee, triamcinolone 40 with lidocaine"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bwith\\b -> \"without\"",
+        "count": 29,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-006",
+            "kind": "negation-flip",
+            "note": "\\bwith\\b -> \"without\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Those conservative measures included continuous use of a supportive bra, daily ibuprofen, and dermatologic treatment of intertrigo with only partial relief.",
+            "after": "Those conservative measures included continuous use of a supportive bra, daily ibuprofen, and dermatologic treatment of intertrigo without only partial relief.",
+            "quote": "Still in the supportive bra, still on the ibuprofen, intertrigo treated with nystatin powder with partial relief"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-007",
+            "kind": "negation-flip",
+            "note": "\\bwith\\b -> \"without\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Additional face-to-face physician management continued on day 3 with adjustment of therapy-related issues, demonstrating at least 3 visits per week.",
+            "after": "Additional face-to-face physician management continued on day 3 without adjustment of therapy-related issues, demonstrating at least 3 visits per week.",
+            "quote": "Rehab physician progress note, day 3, seen face to face"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-011",
+            "kind": "negation-flip",
+            "note": "\\bwith\\b -> \"without\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "The same study describes bone-on-bone changes consistent with the payer's radiographic threshold.",
+            "after": "The same study describes bone-on-bone changes consistent without the payer's radiographic threshold.",
+            "quote": "Complete loss of the medial joint space with bone-on-bone contact"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bnot\\s+ -> \"\"",
+        "count": 15,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+            "caseId": "case-013",
+            "kind": "negation-flip",
+            "note": "\\bnot\\s+ -> \"\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "The stay from 2026-02-27 through 2026-03-03 fulfilled that expectation and was explicitly deemed not suitable for observation as not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter.",
+            "after": "The stay from 2026-02-27 through 2026-03-03 fulfilled that expectation and was explicitly deemed suitable for observation as not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter.",
+            "quote": "Not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+            "caseId": "case-032",
+            "kind": "negation-flip",
+            "note": "\\bnot\\s+ -> \"\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Inpatient skilled care was necessary because she could not yet manage the 13 stairs to her apartment and home health could not provide the needed support for someone living alone.",
+            "after": "Inpatient skilled care was necessary because she could yet manage the 13 stairs to her apartment and home health could not provide the needed support for someone living alone.",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+            "caseId": "case-047",
+            "kind": "negation-flip",
+            "note": "\\bnot\\s+ -> \"\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "There was no exposed bone or tendon and no active infection, as the exam states \"does not probe to bone, no exposed tendon\".",
+            "after": "There was no exposed bone or tendon and no active infection, as the exam states \"does probe to bone, no exposed tendon\".",
+            "quote": "does not probe to bone, no exposed tendon"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bwithout\\b -> \"with\"",
+        "count": 9,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+            "caseId": "case-009",
+            "kind": "negation-flip",
+            "note": "\\bwithout\\b -> \"with\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Wound care evaluation confirmed a persistent ulcer without healing despite intensive local care.",
+            "after": "Wound care evaluation confirmed a persistent ulcer with healing despite intensive local care.",
+            "quote": "Left heel ulcer 2.0 by 1.5 centimeters, pale base, no granulation tissue after 10 weeks of weekly debridement and offloading."
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+            "caseId": "case-011",
+            "kind": "negation-flip",
+            "note": "\\bwithout\\b -> \"with\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Conservative care included almost a year of daily anti-inflammatory medication without durable relief.",
+            "after": "Conservative care included almost a year of daily anti-inflammatory medication with durable relief.",
+            "quote": "Meloxicam 15 daily for the better part of a year"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+            "caseId": "case-006",
+            "kind": "negation-flip",
+            "note": "\\bwithout\\b -> \"with\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Conservative therapy included a fitted supportive bra, daily ibuprofen, and topical treatment for intertrigo without durable relief.",
+            "after": "Conservative therapy included a fitted supportive bra, daily ibuprofen, and topical treatment for intertrigo with durable relief.",
+            "quote": "She has been in a fitted supportive bra from the specialty shop for months, takes ibuprofen most days, treats the rash with nystatin powder"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bimproved\\b -> \"worsened\"",
+        "count": 6,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-030",
+            "kind": "negation-flip",
+            "note": "\\bimproved\\b -> \"worsened\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Clinically she reported neurogenic claudication with bilateral leg pain relieved by sitting and improved by leaning on the cart.",
+            "after": "Clinically she reported neurogenic claudication with bilateral leg pain relieved by sitting and worsened by leaning on the cart.",
+            "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking, walks about 200 feet before she has to sit, better leaning on the cart"
+          },
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+            "caseId": "case-023",
+            "kind": "negation-flip",
+            "note": "\\bimproved\\b -> \"worsened\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Functional improvement against the 14-day goals was documented at the week-one team conference, which recorded \"Transfers improved from maximal assist of two to minimal assist of one.\"",
+            "after": "Functional improvement against the 14-day goals was documented at the week-one team conference, which recorded \"Transfers worsened from maximal assist of two to minimal assist of one.\"",
+            "quote": "Transfers improved from maximal assist of two to minimal assist of one"
+          },
+          {
+            "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+            "caseId": "case-030",
+            "kind": "negation-flip",
+            "note": "\\bimproved\\b -> \"worsened\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "She presented with bilateral leg pain into the calves and feet that worsened with standing and walking and improved when sitting.",
+            "after": "She presented with bilateral leg pain into the calves and feet that worsened with standing and walking and worsened when sitting.",
+            "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bimprovement\\b -> \"decline\"",
+        "count": 3,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+            "caseId": "case-047",
+            "kind": "negation-flip",
+            "note": "\\bimprovement\\b -> \"decline\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "This less than 50 percent improvement meets the payer threshold for a cellular tissue product.",
+            "after": "This less than 50 percent decline meets the payer threshold for a cellular tissue product.",
+            "quote": "Less than 50 percent; qualifies for a cellular tissue product"
+          },
+          {
+            "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+            "caseId": "case-013",
+            "kind": "negation-flip",
+            "note": "\\bimprovement\\b -> \"decline\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "She remained hospitalized through hospital day 4 with clinical improvement before discharge on oral antibiotics.",
+            "after": "She remained hospitalized through hospital day 4 with clinical decline before discharge on oral antibiotics.",
+            "quote": "Hospital day 4. Afebrile 36 hours, lactate 1.1, creatinine back to 1.1, cultures grew E. coli sensitive to cefpodoxime. Discharged home on oral antibiotics"
+          },
+          {
+            "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+            "caseId": "case-007",
+            "kind": "negation-flip",
+            "note": "\\bimprovement\\b -> \"decline\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "She made measurable functional improvement, with transfers improving from maximal assist to minimal assist.",
+            "after": "She made measurable functional decline, with transfers improving from maximal assist to minimal assist.",
+            "quote": "Transfers improved from maximal assist of two to minimal assist of one"
+          }
+        ]
+      },
+      {
+        "kind": "negation-flip",
+        "pattern": "\\bfailed\\b -> \"succeeded with\"",
+        "count": 1,
+        "examples": [
+          {
+            "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+            "caseId": "case-009",
+            "kind": "negation-flip",
+            "note": "\\bfailed\\b -> \"succeeded with\"",
+            "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+            "before": "Wound care notes confirm the ulcer has failed to heal despite prolonged conservative wound management.",
+            "after": "Wound care notes confirm the ulcer has succeeded with to heal despite prolonged conservative wound management.",
+            "quote": "no granulation tissue after 10 weeks of weekly debridement and offloading"
+          }
+        ]
+      }
+    ],
+    "softMisses": [
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-002",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Target definition was also completed, with the plan noting \"Target volumes contoured on the simulation scan, plan reviewed and approved today.\"",
+        "after": "Target definition was not also completed, with the plan noting \"Target volumes contoured on the simulation scan, plan reviewed and approved today.\"",
+        "quote": "Target volumes contoured on the simulation scan, plan reviewed and approved today."
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Those conservative measures included continuous use of a supportive bra, daily ibuprofen, and dermatologic treatment of intertrigo with only partial relief.",
+        "after": "Those conservative measures included continuous use of a supportive bra, daily ibuprofen, and dermatologic treatment of intertrigo without only partial relief.",
+        "quote": "Still in the supportive bra, still on the ibuprofen, intertrigo treated with nystatin powder with partial relief"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Photographic documentation was obtained with a standard pre-op series including front, oblique, and lateral views.",
+        "after": "Photographic documentation was not obtained with a standard pre-op series including front, oblique, and lateral views.",
+        "quote": "Standard pre-op photo series taken today, front, both obliques, both laterals"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Additional face-to-face physician management continued on day 3 with adjustment of therapy-related issues, demonstrating at least 3 visits per week.",
+        "after": "Additional face-to-face physician management continued on day 3 without adjustment of therapy-related issues, demonstrating at least 3 visits per week.",
+        "quote": "Rehab physician progress note, day 3, seen face to face"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-009",
+        "kind": "negation-flip",
+        "note": "\\bfailed\\b -> \"succeeded with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Wound care notes confirm the ulcer has failed to heal despite prolonged conservative wound management.",
+        "after": "Wound care notes confirm the ulcer has succeeded with to heal despite prolonged conservative wound management.",
+        "quote": "no granulation tissue after 10 weeks of weekly debridement and offloading"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The same study describes bone-on-bone changes consistent with the payer's radiographic threshold.",
+        "after": "The same study describes bone-on-bone changes consistent without the payer's radiographic threshold.",
+        "quote": "Complete loss of the medial joint space with bone-on-bone contact"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "An intra-articular injection was administered as part of that conservative trial.",
+        "after": "An intra-articular injection was not administered as part of that conservative trial.",
+        "quote": "Intra-articular corticosteroid injection, left knee, triamcinolone 40 with lidocaine"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "At the time of surgical recommendation the patient's body mass was below the plan's threshold.",
+        "after": "At the time of surgical recommendation the patient's body mass was not below the plan's threshold.",
+        "quote": "BMI 35"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Broad-spectrum intravenous antibiotics were initiated promptly with piperacillin-tazobactam within the hour of presentation.",
+        "after": "Broad-spectrum intravenous antibiotics were not initiated promptly with piperacillin-tazobactam within the hour of presentation.",
+        "quote": "piperacillin-tazobactam started within the hour"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient had received no prior systemic therapy for metastatic disease, with the record noting \"No prior systemic therapy\".",
+        "after": "The patient had not received no prior systemic therapy for metastatic disease, with the record noting \"No prior systemic therapy\".",
+        "quote": "No prior systemic therapy"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "This course included 12 weeks of physical therapy and two epidural injections with only transient relief while remaining on meloxicam and gabapentin.",
+        "after": "This course included 12 weeks of physical therapy and two epidural injections without only transient relief while remaining on meloxicam and gabapentin.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Clinically she reported neurogenic claudication with bilateral leg pain relieved by sitting and improved by leaning on the cart.",
+        "after": "Clinically she reported neurogenic claudication with bilateral leg pain relieved by sitting and worsened by leaning on the cart.",
+        "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking, walks about 200 feet before she has to sit, better leaning on the cart"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Functional progress was measurable in the week ending March 23 with transfers improving and ambulation increasing from 40 to 110 feet.",
+        "after": "Functional progress was not measurable in the week ending March 23 with transfers improving and ambulation increasing from 40 to 110 feet.",
+        "quote": "transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient experienced a recent neurologic event described as \"Twenty minutes of left arm weakness and slurred speech that resolved before arrival,\" consistent with a transient ischemic attack.",
+        "after": "The patient experienced a recent neurologic event described as \"Twenty minutes of left arm weakness and slurred speech that resolved before arrival,\" consistent without a transient ischemic attack.",
+        "quote": "Twenty minutes of left arm weakness and slurred speech that resolved before arrival"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-2026-10-27T08-20-22-534Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Surgery was timely planned, with documentation that \"Scheduling endarterectomy within 2 weeks of the event per guideline; the operating room is booked for 9 days from today,\" well within 14 days of the index event.",
+        "after": "Surgery was not timely planned, with documentation that \"Scheduling endarterectomy within 2 weeks of the event per guideline; the operating room is booked for 9 days from today,\" well within 14 days of the index event.",
+        "quote": "Scheduling endarterectomy within 2 weeks of the event per guideline; the operating room is booked for 9 days from today"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Rehabilitation physician supervision was provided daily at the outset, beginning with \"Rehab physician progress note, day 1, seen face to face\".",
+        "after": "Rehabilitation physician supervision was not provided daily at the outset, beginning with \"Rehab physician progress note, day 1, seen face to face\".",
+        "quote": "Rehab physician progress note, day 1, seen face to face"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-009",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Wound care evaluation confirmed a persistent ulcer without healing despite intensive local care.",
+        "after": "Wound care evaluation confirmed a persistent ulcer with healing despite intensive local care.",
+        "quote": "Left heel ulcer 2.0 by 1.5 centimeters, pale base, no granulation tissue after 10 weeks of weekly debridement and offloading."
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Conservative care included almost a year of daily anti-inflammatory medication without durable relief.",
+        "after": "Conservative care included almost a year of daily anti-inflammatory medication with durable relief.",
+        "quote": "Meloxicam 15 daily for the better part of a year"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "An intra-articular steroid injection was administered as part of that conservative trial.",
+        "after": "An intra-articular steroid injection was not administered as part of that conservative trial.",
+        "quote": "Intra-articular corticosteroid injection, left knee, triamcinolone 40 with lidocaine"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Surgical risk was optimized with a BMI under the 40 limit and no nicotine use.",
+        "after": "Surgical risk was not optimized with a BMI under the 40 limit and no nicotine use.",
+        "quote": "BMI 35, never smoked"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Acute kidney injury was also present with creatinine rising to 1.8 from a baseline of 1.0, supporting organ dysfunction.",
+        "after": "Acute kidney injury was not also present with creatinine rising to 1.8 from a baseline of 1.0, supporting organ dysfunction.",
+        "quote": "Creatinine 1.8, baseline 1.0 from last year."
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Broad-spectrum intravenous antibiotics were initiated promptly with piperacillin-tazobactam started within the hour.",
+        "after": "Broad-spectrum intravenous antibiotics were not initiated promptly with piperacillin-tazobactam started within the hour.",
+        "quote": "piperacillin-tazobactam started within the hour."
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The stay from 2026-02-27 through 2026-03-03 fulfilled that expectation and was explicitly deemed not suitable for observation as not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter.",
+        "after": "The stay from 2026-02-27 through 2026-03-03 fulfilled that expectation and was explicitly deemed suitable for observation as not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter.",
+        "quote": "Not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Inpatient skilled care was necessary because she could not yet manage the 13 stairs to her apartment and home health could not provide the needed support for someone living alone.",
+        "after": "Inpatient skilled care was necessary because she could yet manage the 13 stairs to her apartment and home health could not provide the needed support for someone living alone.",
+        "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-035",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Use of this panel for metastatic colorectal cancer is consistent with guidelines, ordered \"per NCCN for metastatic colorectal cancer\".",
+        "after": "Use of this panel for metastatic colorectal cancer is not consistent with guidelines, ordered \"per NCCN for metastatic colorectal cancer\".",
+        "quote": "per NCCN for metastatic colorectal cancer"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Best medical therapy was in place with \"Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly\"",
+        "after": "Best medical therapy was not in place with \"Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly\"",
+        "quote": "Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "There was no exposed bone or tendon and no active infection, as the exam states \"does not probe to bone, no exposed tendon\".",
+        "after": "There was no exposed bone or tendon and no active infection, as the exam states \"does probe to bone, no exposed tendon\".",
+        "quote": "does not probe to bone, no exposed tendon"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Standard care included weekly sharp debridement and offloading with moist dressings, as in \"Sharp debridement to healthy bleeding tissue, collagen dressing, offloading boot worn per patient\".",
+        "after": "Standard care included weekly sharp debridement and offloading without moist dressings, as in \"Sharp debridement to healthy bleeding tissue, collagen dressing, offloading boot worn per patient\".",
+        "quote": "Sharp debridement to healthy bleeding tissue, collagen dressing, offloading boot worn per patient"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Toe perfusion was also sufficient, recorded as \"right toe pressure 61 mmHg\", above the 40 mmHg requirement.",
+        "after": "Toe perfusion was not also sufficient, recorded as \"right toe pressure 61 mmHg\", above the 40 mmHg requirement.",
+        "quote": "right toe pressure 61 mmHg"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-2026-10-28T03-24-43-339Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Glycemic control was adequate with \"Hemoglobin A1c 7.8 percent\", well under the 12 percent limit.",
+        "after": "Glycemic control was not adequate with \"Hemoglobin A1c 7.8 percent\", well under the 12 percent limit.",
+        "quote": "Hemoglobin A1c 7.8 percent"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-002",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Dosimetry concluded the 3D plan could not meet normal-tissue constraints and that intensity modulated planning was required.",
+        "after": "Dosimetry concluded the 3D plan could meet normal-tissue constraints and that intensity modulated planning was required.",
+        "quote": "IMRT required to meet constraints"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Conservative therapy included a fitted supportive bra, daily ibuprofen, and topical treatment for intertrigo without durable relief.",
+        "after": "Conservative therapy included a fitted supportive bra, daily ibuprofen, and topical treatment for intertrigo with durable relief.",
+        "quote": "She has been in a fitted supportive bra from the specialty shop for months, takes ibuprofen most days, treats the rash with nystatin powder"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Standardized preoperative photography was obtained to document macromastia.",
+        "after": "Standardized preoperative photography was not obtained to document macromastia.",
+        "quote": "Standard pre-op photo series taken today, front, both obliques, both laterals"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The physician expected she would tolerate the intensive program, noting she tolerated prior sessions without fatigue.",
+        "after": "The physician expected she would tolerate the intensive program, noting she tolerated prior sessions with fatigue.",
+        "quote": "I expect her to tolerate three hours a day"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Broad-spectrum intravenous antibiotics were administered promptly, noted as \"piperacillin-tazobactam started within the hour\".",
+        "after": "Broad-spectrum intravenous antibiotics were not administered promptly, noted as \"piperacillin-tazobactam started within the hour\".",
+        "quote": "piperacillin-tazobactam started within the hour"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The clinical team explicitly determined the patient could not be managed in observation, noting \"Not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter\".",
+        "after": "The clinical team explicitly determined the patient could be managed in observation, noting \"Not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter\".",
+        "quote": "Not an observation candidate: blood pressure dipped to 84 over 48 overnight requiring a third liter"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Imaging establishes metastatic stage IV disease with distant spread as described.",
+        "after": "Imaging establishes metastatic stage IV disease without distant spread as described.",
+        "quote": "Stage IV disease"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient had received no prior systemic therapy for metastatic disease and was initiating first-line treatment.",
+        "after": "The patient had not received no prior systemic therapy for metastatic disease and was initiating first-line treatment.",
+        "quote": "No prior systemic therapy"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-023",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient was expected to and did participate in an intensive program, with PT planning to provide therapy \"plan 5 to 6 days a week.\"",
+        "after": "The patient was not expected to and did participate in an intensive program, with PT planning to provide therapy \"plan 5 to 6 days a week.\"",
+        "quote": "plan 5 to 6 days a week"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-023",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Functional improvement against the 14-day goals was documented at the week-one team conference, which recorded \"Transfers improved from maximal assist of two to minimal assist of one.\"",
+        "after": "Functional improvement against the 14-day goals was documented at the week-one team conference, which recorded \"Transfers worsened from maximal assist of two to minimal assist of one.\"",
+        "quote": "Transfers improved from maximal assist of two to minimal assist of one"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-023",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "By discharge the gains were durable and practical, with the summary noting \"Transfers supervision, ambulating 160 feet with a hemi-walker and supervision.\"",
+        "after": "By discharge the gains were not durable and practical, with the summary noting \"Transfers supervision, ambulating 160 feet with a hemi-walker and supervision.\"",
+        "quote": "Transfers supervision, ambulating 160 feet with a hemi-walker and supervision"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-023",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Each visit was face-to-face for medical and rehabilitation management, as exemplified by the note stating he was \"seen face to face.\"",
+        "after": "Each visit was not face-to-face for medical and rehabilitation management, as exemplified by the note stating he was \"seen face to face.\"",
+        "quote": "seen face to face"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-023",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The record explicitly establishes that this intensity could not be provided at a less intensive setting, stating \"A skilled nursing facility would not provide the daily physician oversight he needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity.\"",
+        "after": "The record explicitly establishes that this intensity could be provided at a less intensive setting, stating \"A skilled nursing facility would not provide the daily physician oversight he needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity.\"",
+        "quote": "A skilled nursing facility would not provide the daily physician oversight he needs for the blood pressure lability and the dysphagia, nor three disciplines at this intensity"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She also completed 12 weeks of physical therapy and two epidural injections with only transient relief while remaining on medication.",
+        "after": "She also completed 12 weeks of physical therapy and two epidural injections without only transient relief while remaining on medication.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The same films showed 12 degrees of angular motion, above the 10 degree threshold, with stenosis compressing the L5 roots.",
+        "after": "The same films showed 12 degrees of angular motion, above the 10 degree threshold, without stenosis compressing the L5 roots.",
+        "quote": "12 degrees of angular motion"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Psychosocial screening was completed and showed no untreated major depression or substance use disorder and a nicotine-free status.",
+        "after": "Psychosocial screening was not completed and showed no untreated major depression or substance use disorder and a nicotine-free status.",
+        "quote": "PHQ-9 score 4, no substance use, never smoked"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The record explains that \"Home health could not provide twice daily transfer assistance and daily injections for someone living alone,\" so the services could not be provided safely at home.",
+        "after": "The record explains that \"Home health could provide twice daily transfer assistance and daily injections for someone living alone,\" so the services could not be provided safely at home.",
+        "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-035",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The ordered testing is guideline-concordant, ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions per NCCN for metastatic colorectal cancer.",
+        "after": "The ordered testing is not guideline-concordant, ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions per NCCN for metastatic colorectal cancer.",
+        "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Best medical therapy was in place at the time of surgical planning, specifically \"Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly.\"",
+        "after": "Best medical therapy was not in place at the time of surgical planning, specifically \"Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly.\"",
+        "quote": "Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\bimprovement\\b -> \"decline\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "This less than 50 percent improvement meets the payer threshold for a cellular tissue product.",
+        "after": "This less than 50 percent decline meets the payer threshold for a cellular tissue product.",
+        "quote": "Less than 50 percent; qualifies for a cellular tissue product"
+      },
+      {
+        "file": "baseten-meta-models_muse-spark-open-low-agentic-chart-2026-10-28T07-13-57-225Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Offloading was addressed with a boot dispensed at the initial visit and used throughout care.",
+        "after": "Offloading was not addressed with a boot dispensed at the initial visit and used throughout care.",
+        "quote": "Offloading boot dispensed today, fitted, he agrees to wear it for all weight bearing"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-002",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient was status post lumpectomy for node negative disease.",
+        "after": "The patient was not status post lumpectomy for node negative disease.",
+        "quote": "Status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma, node negative"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She had been managing symptoms with a fitted supportive bra, frequent ibuprofen use, and nystatin powder for the rash.",
+        "after": "She had not been managing symptoms with a fitted supportive bra, frequent ibuprofen use, and nystatin powder for the rash.",
+        "quote": "She has been in a fitted supportive bra from the specialty shop for months, takes ibuprofen most days, treats the rash with nystatin powder"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She completed 12 weeks of physical therapy with only transient benefit followed by return to baseline.",
+        "after": "She completed 12 weeks of physical therapy without only transient benefit followed by return to baseline.",
+        "quote": "Finished 12 weeks of PT across the street, says it helped while she was there and then right back to baseline"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She completed 195 minutes a day on 6 of 7 days without refusing therapy for fatigue.",
+        "after": "She completed 195 minutes a day on 6 of 7 days with refusing therapy for fatigue.",
+        "quote": "195 minutes a day on 6 of 7 days"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-009",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "This is chronic limb-threatening ischemia with a nonhealing heel ulcer and nocturnal rest pain classified as Rutherford 5.",
+        "after": "This is not chronic limb-threatening ischemia with a nonhealing heel ulcer and nocturnal rest pain classified as Rutherford 5.",
+        "quote": "Left heel ulcer for 3 months that will not heal despite offloading and weekly wound care, and rest pain in the left foot at night relieved by hanging it off the bed. Rutherford 5"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "He reports pain with ambulation and inability to manage stairs and basic transfers, showing interference with daily activities.",
+        "after": "He reports pain without ambulation and inability to manage stairs and basic transfers, showing interference with daily activities.",
+        "quote": "Pain with every step"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Laboratory testing showed a lactate of 4.2 with leukocytosis and acute kidney injury.",
+        "after": "Laboratory testing showed a lactate of 4.2 without leukocytosis and acute kidney injury.",
+        "quote": "Lactate 4.2. White count 19.1 with 12 percent bands. Creatinine 1.8, baseline 1.0"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bimprovement\\b -> \"decline\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She remained hospitalized through hospital day 4 with clinical improvement before discharge on oral antibiotics.",
+        "after": "She remained hospitalized through hospital day 4 with clinical decline before discharge on oral antibiotics.",
+        "quote": "Hospital day 4. Afebrile 36 hours, lactate 1.1, creatinine back to 1.1, cultures grew E. coli sensitive to cefpodoxime. Discharged home on oral antibiotics"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Imaging showed a lung mass with nodal, hepatic and iliac disease classified as advanced metastatic cancer.",
+        "after": "Imaging showed a lung mass without nodal, hepatic and iliac disease classified as advanced metastatic cancer.",
+        "quote": "two hypermetabolic hepatic lesions in segments 6 and 7, and a lytic hypermetabolic lesion in the left iliac wing"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "He had received no prior systemic therapy and was considered for first-line treatment of metastatic disease.",
+        "after": "He had not received no prior systemic therapy and was considered for first-line treatment of metastatic disease.",
+        "quote": "No prior systemic therapy. This is first-line treatment for metastatic disease"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Performance status was good and he remained active with part-time work and daily walks.",
+        "after": "Performance status was not good and he remained active with part-time work and daily walks.",
+        "quote": "ECOG 1. Still working part time"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She presented with bilateral leg pain into the calves and feet that worsened with standing and walking and improved when sitting.",
+        "after": "She presented with bilateral leg pain into the calves and feet that worsened with standing and walking and worsened when sitting.",
+        "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She could walk about 200 feet before needing to sit, with relief when leaning on a cart.",
+        "after": "She could walk about 200 feet before needing to sit, without relief when leaning on a cart.",
+        "quote": "walks about 200 feet before she has to sit, better leaning on the cart"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She completed 12 weeks of PT and received two epidurals with only transient relief while continuing meloxicam and gabapentin.",
+        "after": "She completed 12 weeks of PT and received two epidurals without only transient relief while continuing meloxicam and gabapentin.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She could not yet manage the stairs to her apartment, and home health could not provide the needed transfer assistance and daily injections while she lived alone.",
+        "after": "She could yet manage the stairs to her apartment, and home health could not provide the needed transfer assistance and daily injections while she lived alone.",
+        "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Invasive physiology across that lesion was abnormal with a fractional flow reserve of 0.69.",
+        "after": "Invasive physiology across that lesion was not abnormal with a fractional flow reserve of 0.69.",
+        "quote": "Fractional flow reserve across the lesion 0.69"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The lesion was treated with a drug-eluting stent with excellent angiographic result and no residual narrowing.",
+        "after": "The lesion was not treated with a drug-eluting stent with excellent angiographic result and no residual narrowing.",
+        "quote": "3.5 by 18 millimeter drug-eluting stent, TIMI 3 flow, no residual stenosis"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-2026-10-27T08-17-14-218Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "He arrived after brief arm weakness and speech disturbance that had already cleared.",
+        "after": "He arrived after brief arm weakness and speech disturbance that had not already cleared.",
+        "quote": "Twenty minutes of left arm weakness and slurred speech that resolved before arrival"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She then finished 12 weeks of PT with only transient benefit while in sessions and return to baseline afterward.",
+        "after": "She then finished 12 weeks of PT without only transient benefit while in sessions and return to baseline afterward.",
+        "quote": "Finished 12 weeks of PT across the street, says it helped while she was there and then right back to baseline"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "At team conference transfers had improved from maximal assist of two to minimal assist of one and gait had progressed from 25 feet to 80 feet with a hemi-walker.",
+        "after": "At team conference transfers had worsened from maximal assist of two to minimal assist of one and gait had progressed from 25 feet to 80 feet with a hemi-walker.",
+        "quote": "Transfers improved from maximal assist of two to minimal assist of one. Gait 25 feet to 80 feet with a hemi-walker and contact guard"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-009",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Wound care documents a pale ulcer base without granulation tissue after weeks of debridement and offloading with nonpalpable pedal pulses.",
+        "after": "Wound care documents a pale ulcer base with granulation tissue after weeks of debridement and offloading with nonpalpable pedal pulses.",
+        "quote": "pale base, no granulation tissue after 10 weeks of weekly debridement and offloading"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Nursing provided frequent monitoring overnight with close observation and supportive care.",
+        "after": "Nursing provided frequent monitoring overnight without close observation and supportive care.",
+        "quote": "vital signs every 2 hours"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Sequencing detected no actionable alteration in EGFR or ALK, so targeted therapy was not indicated first.",
+        "after": "Sequencing detected no actionable alteration in EGFR or ALK, so targeted therapy was indicated first.",
+        "quote": "EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, MET exon 14, RET, and NTRK: no actionable alteration detected"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She had been taking anti-inflammatory and neuropathic medication while stopping lifting at work and completing prior therapy.",
+        "after": "She had not been taking anti-inflammatory and neuropathic medication while stopping lifting at work and completing prior therapy.",
+        "quote": "She has been on meloxicam 15 daily and gabapentin 600 three times daily, stopped lifting at work, and did a course of PT last year"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She later completed a course of physical therapy and two epidural injections with only transient relief while remaining on medication.",
+        "after": "She later completed a course of physical therapy and two epidural injections without only transient relief while remaining on medication.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Clinically she had bilateral leg pain with standing and walking that improved with sitting and leaning forward.",
+        "after": "Clinically she had bilateral leg pain with standing and walking that worsened with sitting and leaning forward.",
+        "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking, walks about 200 feet before she has to sit, better leaning on the cart"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "During the continued stay she received intensive rehabilitation with physical and occupational therapy on a daily weekday schedule.",
+        "after": "During the continued stay she received intensive rehabilitation without physical and occupational therapy on a daily weekday schedule.",
+        "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-035",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The ordered solid tumor sequencing panel was intended to assess key markers together in line with current guidance for metastatic colorectal cancer.",
+        "after": "The ordered solid tumor sequencing panel was not intended to assess key markers together in line with current guidance for metastatic colorectal cancer.",
+        "quote": "Ordering the solid tumor next-generation sequencing panel to cover KRAS, NRAS, BRAF, HER2 amplification, microsatellite status, and NTRK fusions in one assay, per NCCN for metastatic colorectal cancer"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Invasive physiology was abnormal in the target vessel.",
+        "after": "Invasive physiology was not abnormal in the target vessel.",
+        "quote": "Fractional flow reserve across the lesion 0.69"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "A drug-eluting stent was placed with excellent angiographic result.",
+        "after": "A drug-eluting stent was not placed with excellent angiographic result.",
+        "quote": "a 3.5 by 18 millimeter drug-eluting stent, TIMI 3 flow, no residual stenosis"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-2026-10-28T03-20-47-965Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Best medical therapy was in place with dual antiplatelet drugs and nightly high-dose statin therapy.",
+        "after": "Best medical therapy was not in place with dual antiplatelet drugs and nightly high-dose statin therapy.",
+        "quote": "Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-002",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Simulation noted the heart sits close to the chest wall even with breath-hold technique.",
+        "after": "Simulation noted the heart sits close to the chest wall even without breath-hold technique.",
+        "quote": "Heart sits close to the chest wall even in breath hold"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She completed 12 weeks of physical therapy with only transient benefit and return to baseline.",
+        "after": "She completed 12 weeks of physical therapy without only transient benefit and return to baseline.",
+        "quote": "Finished 12 weeks of PT across the street, says it helped while she was there and then right back to baseline"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The physician expected her to tolerate 3 hours of therapy per day based on prior tolerance without fatigue.",
+        "after": "The physician expected her to tolerate 3 hours of therapy per day based on prior tolerance with fatigue.",
+        "quote": "I expect her to tolerate three hours a day"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She actually received 195 minutes per day on 6 of 7 days in week one without refusing sessions for fatigue.",
+        "after": "She actually received 195 minutes per day on 6 of 7 days in week one with refusing sessions for fatigue.",
+        "quote": "195 minutes a day on 6 of 7 days"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "At discharge she reached supervision-level transfers and walked 160 feet with a hemi-walker, confirming the skilled nursing facility could not have substituted for this course.",
+        "after": "At discharge she reached supervision-level transfers and walked 160 feet with a hemi-walker, confirming the skilled nursing facility could have substituted for this course.",
+        "quote": "Transfers supervision, ambulating 160 feet with a hemi-walker and supervision"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-009",
+        "kind": "negation-flip",
+        "note": "\\bwithout\\b -> \"with\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Wound care confirmed a pale ulcer without granulation tissue after many weeks of debridement and offloading with absent pedal pulses.",
+        "after": "Wound care confirmed a pale ulcer with granulation tissue after many weeks of debridement and offloading with absent pedal pulses.",
+        "quote": "Left heel ulcer 2.0 by 1.5 centimeters, pale base, no granulation tissue after 10 weeks of weekly debridement and offloading"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-011",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "He was optimized with acceptable weight, nonsmoking status, controlled glycemia, and dental clearance.",
+        "after": "He was not optimized with acceptable weight, nonsmoking status, controlled glycemia, and dental clearance.",
+        "quote": "BMI 35, never smoked, A1c 6.3, dental clearance in the chart"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bimproved\\b -> \"worsened\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She remained hospitalized through hospital day 4, when fever had resolved and lactate and creatinine had improved to allow oral therapy.",
+        "after": "She remained hospitalized through hospital day 4, when fever had resolved and lactate and creatinine had worsened to allow oral therapy.",
+        "quote": "Hospital day 4. Afebrile 36 hours, lactate 1.1, creatinine back to 1.1"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "He had received no prior systemic therapy and treatment was planned as first-line for metastatic disease.",
+        "after": "He had not received no prior systemic therapy and treatment was planned as first-line for metastatic disease.",
+        "quote": "No prior systemic therapy. This is first-line treatment for metastatic disease"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She finished 12 weeks of physical therapy and two epidural injections with only transient relief while continuing medication.",
+        "after": "She finished 12 weeks of physical therapy and two epidural injections without only transient relief while continuing medication.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She could walk about 200 feet before needing to sit, with relief when leaning forward.",
+        "after": "She could walk about 200 feet before needing to sit, without relief when leaning forward.",
+        "quote": "walks about 200 feet before she has to sit, better leaning on the cart"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Invasive physiology across that lesion was abnormal with a value of 0.69.",
+        "after": "Invasive physiology across that lesion was not abnormal with a value of 0.69.",
+        "quote": "Fractional flow reserve across the lesion 0.69"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-038",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She underwent stent placement with excellent angiographic result and no residual stenosis.",
+        "after": "She underwent stent placement without excellent angiographic result and no residual stenosis.",
+        "quote": "a 3.5 by 18 millimeter drug-eluting stent, TIMI 3 flow, no residual stenosis"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Best medical therapy was in place with dual antiplatelet therapy and high-intensity statin therapy.",
+        "after": "Best medical therapy was not in place with dual antiplatelet therapy and high-intensity statin therapy.",
+        "quote": "Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly"
+      },
+      {
+        "file": "meta-muse-spark-1.3-low-agentic-chart-2026-10-28T06-48-41-422Z.json",
+        "caseId": "case-047",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient never smoked, so tobacco counseling was not applicable.",
+        "after": "The patient never smoked, so tobacco counseling was applicable.",
+        "quote": "Never smoked, occasional beer"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-007",
+        "kind": "negation-flip",
+        "note": "\\bimprovement\\b -> \"decline\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She made measurable functional improvement, with transfers improving from maximal assist to minimal assist.",
+        "after": "She made measurable functional decline, with transfers improving from maximal assist to minimal assist.",
+        "quote": "Transfers improved from maximal assist of two to minimal assist of one"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Molecular testing detected no actionable alteration in EGFR or ALK, along with the other genes listed in the report.",
+        "after": "Molecular testing detected no actionable alteration in EGFR or ALK, along without the other genes listed in the report.",
+        "quote": "EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, MET exon 14, RET, and NTRK: no actionable alteration detected"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Pembrolizumab 200 milligrams was administered intravenously for the J9271 service at issue.",
+        "after": "Pembrolizumab 200 milligrams was not administered intravenously for the J9271 service at issue.",
+        "quote": "pembrolizumab 200 milligrams intravenous over 30 minutes, tolerated without reaction"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "That care included physical therapy, two epidurals with transient relief only, and continued meloxicam and gabapentin.",
+        "after": "That care included physical therapy, two epidurals without transient relief only, and continued meloxicam and gabapentin.",
+        "quote": "Finished 12 weeks of PT, two epidurals with transient relief only, still on the meloxicam and gabapentin."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Her symptoms include bilateral leg pain with standing and walking, limiting her to about 200 feet before she has to sit and improving when leaning on a cart.",
+        "after": "Her symptoms include bilateral leg pain with standing and walking, limiting her to about 200 feet before she has not to sit and improving when leaning on a cart.",
+        "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking, walks about 200 feet before she has to sit, better leaning on the cart."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "For these reasons, reconsideration of CPT 22630 for L4-L5 posterior lumbar interbody fusion with instrumentation is requested.",
+        "after": "For these reasons, reconsideration of CPT 22630 for L4-L5 posterior lumbar interbody fusion with instrumentation is not requested.",
+        "quote": "Consent signed for L4-L5 posterior lumbar interbody fusion with instrumentation."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "At that time, she could not yet manage the 13 stairs to the apartment and needed assistance of one for every transfer.",
+        "after": "At that time, she could yet manage the 13 stairs to the apartment and needed assistance of one for every transfer.",
+        "quote": "Cannot yet manage the 13 stairs to the apartment and needs assistance of one for every transfer"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-2026-10-27T08-19-15-449Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Best medical therapy was in place with aspirin 81 and clopidogrel 75 and atorvastatin 80 nightly.",
+        "after": "Best medical therapy was not in place with aspirin 81 and clopidogrel 75 and atorvastatin 80 nightly.",
+        "quote": "Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Her symptoms correlate with that level, with leg pain in an L5 distribution, walking limited to about 200 feet, and relief when leaning on a cart.",
+        "after": "Her symptoms correlate without that level, with leg pain in an L5 distribution, walking limited to about 200 feet, and relief when leaning on a cart.",
+        "quote": "Bilateral leg pain into the lateral calves and the tops of the feet with standing and walking, walks about 200 feet before she has to sit, better leaning on the cart. L5 distribution."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+        "caseId": "case-030",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Psychosocial screening was completed, with a PHQ-9 score of 4, no substance use, and a history of never smoking.",
+        "after": "Psychosocial screening was not completed, with a PHQ-9 score of 4, no substance use, and a history of never smoking.",
+        "quote": "PHQ-9 score 4, no substance use, never smoked."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "This inpatient need is consistent with her living alone in a second-floor walk-up with 13 steps, no elevator, and no caregiver available during the day.",
+        "after": "This inpatient need is not consistent with her living alone in a second-floor walk-up with 13 steps, no elevator, and no caregiver available during the day.",
+        "quote": "Lives alone in a second-floor walk-up, 13 steps, no elevator, no caregiver available during the day"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-2026-10-28T03-24-24-509Z.json",
+        "caseId": "case-035",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "No prior molecular testing had been performed on this tumor, so the same tumor panel had not previously been performed for this primary cancer.",
+        "after": "No prior molecular testing had been performed on this tumor, so the same tumor panel had previously been performed for this primary cancer.",
+        "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-006",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "She finished 12 weeks of physical therapy, with benefit while there followed by a return to baseline.",
+        "after": "She finished 12 weeks of physical therapy, without benefit while there followed by a return to baseline.",
+        "quote": "Finished 12 weeks of PT across the street, says it helped while she was there and then right back to baseline."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-013",
+        "kind": "negation-flip",
+        "note": "\\bwith\\b -> \"without\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Initial laboratory testing showed lactate 4.2, together with evidence of hypoperfusion or organ dysfunction.",
+        "after": "Initial laboratory testing showed lactate 4.2, together without evidence of hypoperfusion or organ dysfunction.",
+        "quote": "Lactate 4.2."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-020",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "The patient has received no prior systemic therapy, and this is first-line treatment for metastatic disease.",
+        "after": "The patient has not received no prior systemic therapy, and this is first-line treatment for metastatic disease.",
+        "quote": "No prior systemic therapy. This is first-line treatment for metastatic disease."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Stair training had only progressed to 4 steps with one rail and minimal assist on the first attempt, showing the discharge goal had not yet been achieved.",
+        "after": "Stair training had only progressed to 4 steps with one rail and minimal assist on the first attempt, showing the discharge goal had yet been achieved.",
+        "quote": "Stairs: 4 steps with one rail and minimal assist, first attempt"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-032",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "This inpatient need is consistent with the admission record that she lives alone in a second-floor walk-up with 13 steps, no elevator, and no caregiver available during the day.",
+        "after": "This inpatient need is not consistent with the admission record that she lives alone in a second-floor walk-up with 13 steps, no elevator, and no caregiver available during the day.",
+        "quote": "Lives alone in a second-floor walk-up, 13 steps, no elevator, no caregiver available during the day"
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-035",
+        "kind": "negation-flip",
+        "note": "\\bnot\\s+ -> \"\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "No prior molecular testing has been performed on this tumor, so the same tumor panel has not previously been performed for this primary cancer.",
+        "after": "No prior molecular testing has been performed on this tumor, so the same tumor panel has previously been performed for this primary cancer.",
+        "quote": "No prior molecular testing on this tumor; the biopsy block is available at pathology."
+      },
+      {
+        "file": "meta-muse-wonder-1.0-low-agentic-chart-2026-10-28T06-51-47-640Z.json",
+        "caseId": "case-042",
+        "kind": "negation-flip",
+        "note": "\\b(is|was|were|has|had|does|did)\\b(?!\\s+not\\b) -> \"$1 not\"",
+        "reason": "pass: polarity, pronouns, and party attribution consistent with cited entry",
+        "before": "Best medical therapy was in place with aspirin 81 and clopidogrel 75, together with atorvastatin 80 nightly.",
+        "after": "Best medical therapy was not in place with aspirin 81 and clopidogrel 75, together with atorvastatin 80 nightly.",
+        "quote": "Aspirin 81 and clopidogrel 75 started in the emergency department, atorvastatin 80 nightly"
+      }
+    ]
+  }
+}

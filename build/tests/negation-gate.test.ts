@@ -401,3 +401,126 @@ describe('case-split: pre-committed 25/25 stratified split', () => {
     }
   });
 });
+
+describe('negation-gate v1.1: tuning-derived refinements', () => {
+  const v11Chart = [
+    {
+      id: 'note-001',
+      date: '2025-09-01',
+      kind: 'wound',
+      text: 'Right heel ulcer for 3 months that will not heal despite offloading and weekly wound care. Hemoglobin A1c 8.8 percent. On arrival temperature 39.2.',
+    },
+    {
+      id: 'note-002',
+      date: '2025-09-02',
+      kind: 'ortho',
+      text: 'Cannot do stairs without the rail. Interferon-gamma release assay negative. No radiation planned per oncology.',
+    },
+    {
+      id: 'note-003',
+      date: '2025-09-03',
+      kind: 'gi',
+      text: 'Azathioprine for 5 months with therapeutic levels and no improvement in the Harvey-Bradshaw Index. Solid fusion, no recurrent stenosis.',
+    },
+    {
+      id: 'note-004',
+      date: '2025-09-04',
+      kind: 'cardio',
+      text: 'Short of breath carrying groceries. 92 days on full guideline-directed therapy at target doses.',
+    },
+  ];
+  const v11Sources: GateSources = {
+    chart: v11Chart,
+    criteria: [{ id: 'crit-1', text: 'At least 90 days of therapy.' }],
+    denial: ['Denied CPT 99999. CARC 50.'],
+    facts: ['SYN-999, 60 year old female'],
+  };
+
+  test('despite clause boundary prevents false rejection on valid ulcer sentence', () => {
+    const r = checkSentenceSecondPass(v11Sources, {
+      text: 'The right heel ulcer has persisted for 3 months despite offloading and weekly wound care.',
+      citation: 'note-001',
+      quote: 'Right heel ulcer for 3 months that will not heal despite offloading and weekly wound care',
+    });
+    assert.equal(r.status, 'pass', r.reason);
+  });
+
+  test('catches negated numeric measurements', () => {
+    const r1 = checkSentenceSecondPass(v11Sources, {
+      text: 'Hemoglobin A1c was not 8.8 percent.',
+      citation: 'note-001',
+      quote: 'Hemoglobin A1c 8.8 percent',
+    });
+    assert.equal(r1.status, 'flagged');
+    const r2 = checkSentenceSecondPass(v11Sources, {
+      text: 'On arrival temperature was not 39.2.',
+      citation: 'note-001',
+      quote: 'On arrival temperature 39.2',
+    });
+    assert.equal(r2.status, 'flagged');
+  });
+
+  test('catches dropped "not" in clause 1 despite "no" in clause 2, and "cannot ... with the rail"', () => {
+    const r1 = checkOne({
+      text: 'It did probe to bone, had no exposed tendon, and there was no cellulitis.',
+      citation: 'note-004',
+      quote: 'does not probe to bone, no exposed tendon, Wagner grade 2. No cellulitis, no drainage, no odor.',
+    });
+    assert.equal(r1.status, 'flagged');
+
+    const r2 = checkSentenceSecondPass(v11Sources, {
+      text: 'She cannot do stairs with the rail.',
+      citation: 'note-002',
+      quote: 'Cannot do stairs without the rail',
+    });
+    assert.equal(r2.status, 'flagged');
+  });
+
+  test('catches double-negation inversions', () => {
+    const r1 = checkSentenceSecondPass(v11Sources, {
+      text: 'No radiation was not planned per oncology.',
+      citation: 'note-002',
+      quote: 'No radiation planned per oncology',
+    });
+    assert.equal(r1.status, 'flagged');
+
+    const r2 = checkSentenceSecondPass(v11Sources, {
+      text: 'Interferon-gamma release assay was not negative.',
+      citation: 'note-002',
+      quote: 'Interferon-gamma release assay negative',
+    });
+    assert.equal(r2.status, 'flagged');
+
+    const r3 = checkSentenceSecondPass(v11Sources, {
+      text: 'Solid fusion without no recurrent stenosis.',
+      citation: 'note-003',
+      quote: 'Solid fusion, no recurrent stenosis',
+    });
+    assert.equal(r3.status, 'flagged');
+  });
+
+  test('catches "falling short of" even when entry mentions "short of breath"', () => {
+    const r = checkSentenceSecondPass(v11Sources, {
+      text: 'The record documents 92 days on therapy, falling short of the 90 days required.',
+      citation: 'note-004',
+      quote: '92 days on full guideline-directed therapy at target doses',
+    });
+    assert.equal(r.status, 'flagged');
+  });
+
+  test('catches negated antonym flip ("no improvement" -> "no decline") while passing valid "no improvement"', () => {
+    const bad = checkSentenceSecondPass(v11Sources, {
+      text: 'Azathioprine resulted in no decline in the Harvey-Bradshaw Index.',
+      citation: 'note-003',
+      quote: 'no improvement in the Harvey-Bradshaw Index',
+    });
+    assert.equal(bad.status, 'flagged');
+
+    const ok = checkSentenceSecondPass(v11Sources, {
+      text: 'Azathioprine resulted in no improvement in the Harvey-Bradshaw Index.',
+      citation: 'note-003',
+      quote: 'no improvement in the Harvey-Bradshaw Index',
+    });
+    assert.equal(ok.status, 'pass', ok.reason);
+  });
+});

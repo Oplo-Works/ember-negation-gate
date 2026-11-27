@@ -12,7 +12,7 @@ import type { GateEntry, GateResult, GateSources, SentenceInput } from './litmus
 import type { Appeal } from './schema.js';
 
 export const NEGATION_GATE_VERSION =
-  'build/src/negation-gate.ts v1.0 (2026-11-27): deterministic second pass checking negation/polarity, pronoun consistency, and party attribution against cited entry, quote, and case facts';
+  'build/src/negation-gate.ts v1.1 (2026-11-27): deterministic second pass checking negation/polarity, double-negation inversions, pronoun consistency, and party attribution against cited entry, quote, and case facts';
 
 export type SecondPassCheckKind =
   | 'negation-dropped'
@@ -125,8 +125,12 @@ function stem(raw: string): string {
 
 function contentStems(text: string, keepFurther = false): Set<string> {
   const out = new Set<string>();
-  const words = canon(text).match(/[a-z][a-z0-9'-]*/g) ?? [];
+  const words = canon(text).match(/[a-z][a-z0-9'-]*|\d+(?:\.\d+)?/g) ?? [];
   for (const w of words) {
+    if (/^\d+(?:\.\d+)?$/.test(w)) {
+      out.add(w);
+      continue;
+    }
     if (w.length <= 1) continue;
     if (keepFurther && w === 'further') {
       out.add('further');
@@ -183,11 +187,12 @@ const PRE_NEG_RE =
 const POST_NEG_RE =
   /\b(not present|not detected|not seen|not identified|not found|not met|ruled out|excluded|negative|absent)\b/g;
 
-const CLAUSE_STOP_RE = /[.,;:!?]|\b(?:but|however|although|though|while|whereas|yet)\b/;
-const POST_STOP_RE = /[.,;:!?]|\b(?:and|or|but|with|from|which|that|however|although|though|while|whereas)\b/;
+const CLAUSE_STOP_RE = /[.,;:!?]|\b(?:but|however|although|though|while|whereas|yet|despite|in spite of)\b/;
+const POST_STOP_RE = /[.,;:!?]|\b(?:and|or|but|with|from|which|that|however|although|though|while|whereas|despite)\b/;
+const SUB_NEG_STOP_RE = /\b(?:with|without|no|not|nor|neither)\b/;
 
 const IMPLICIT_NEG_CUE_RE =
-  /\b(inadequate|insufficient|unrelieved|failed|fails|failing|failure|lacks|lacking|lack|absent|free|negative|denies|denied|unable|without|no|not|never|neither|nor|none|nothing|nonsmoker|non-smoker)\b|back to baseline|\b(?:non|un)[a-z]{4,}\b/;
+  /\b(inadequate|insufficient|unrelieved|failed|fails|failing|failure|lacks|lacking|lack|absent|free|negative|denies|denied|unable|nonsmoker|non-smoker)\b|back to baseline|\b(?:non|un)[a-z]{4,}\b/;
 
 function maskNonNegations(c: string): string {
   return c
@@ -213,9 +218,14 @@ function extractNegationSpans(rawText: string): {
       const cue = m[1]!;
       const afterStart = (m.index ?? 0) + m[0].length;
       const tail = s.slice(afterStart);
-      const stop = CLAUSE_STOP_RE.exec(tail);
-      const rawScope = stop ? tail.slice(0, stop.index) : tail;
-      // Limit to at most 8 content/function words to prevent runaway scope
+      const stop1 = CLAUSE_STOP_RE.exec(tail)?.index ?? tail.length;
+      const tailNonLeading = tail.replace(/^\s+/, '');
+      const leadPad = tail.length - tailNonLeading.length;
+      const subStopMatch = SUB_NEG_STOP_RE.exec(tailNonLeading);
+      const stop2 = subStopMatch && subStopMatch.index > 0 ? leadPad + subStopMatch.index : tail.length;
+      const stopIdx = Math.min(stop1, stop2);
+      const rawScope = tail.slice(0, stopIdx);
+      // Limit to at most 10 words to prevent runaway scope
       const scopeWords = rawScope.trim().split(/\s+/).slice(0, 10).join(' ');
       const scopeText =
         cue === 'nonsmoker' || cue === 'non-smoker'
@@ -232,7 +242,7 @@ function extractNegationSpans(rawText: string): {
         stems: st,
       });
       const absStart = seg.start + (m.index ?? 0);
-      const absEnd = seg.start + afterStart + (stop ? stop.index : tail.length);
+      const absEnd = seg.start + afterStart + stopIdx;
       coveredRanges.push([absStart, absEnd]);
     }
 
@@ -303,6 +313,11 @@ const CRITERION_ONLY_STEMS = new Set([
   'criteri', 'criterion', 'criteria', 'policy', 'requir', 'threshold', 'coverag', 'necessit', 'establish', 'met',
 ]);
 
+const DOUBLE_NEG_1_RE =
+  /\b(?:not|never|without)\s+(?:been\s+|had\s+|likewise\s+|also\s+|still\s+)?(?:no|none|nothing|negative|absent|inadequate|insufficient|unrelieved|failed|intolerant)\b/g;
+const DOUBLE_NEG_2_RE =
+  /\bno\s+[a-z0-9'-]+(?:\s+[a-z0-9'-]+){0,2}\s+(?:is|was|were|has|had|can|could|will|would)\s+not\b/g;
+
 function checkNegationDropped(
   sentCanon: string,
   entryId: string,
@@ -312,7 +327,11 @@ function checkNegationDropped(
   const qInfo = extractNegationSpans(quoteWindow);
   const sInfo = extractNegationSpans(sentCanon);
   const sentAllStems = contentStems(sentCanon, true);
-  const sentClauses = splitSegments(sentCanon);
+  // Sub-clauses split at commas/semicolons/periods so a "no" in clause 2 does not mask a dropped "not" in clause 1.
+  const sentSubClauses = sentCanon
+    .split(/[,.;:!?]+/)
+    .map(x => x.trim())
+    .filter(Boolean);
 
   for (const span of qInfo.spans) {
     // Strictly negated in the quote window: not affirmed elsewhere in the same quote window
@@ -322,14 +341,36 @@ function checkNegationDropped(
     const overlap = strictTargets.filter(st => sentAllStems.has(st));
     if (overlap.length === 0) continue;
 
+    // Direct "without <X>" -> "with <X>" flip check (even under an outer modal like "cannot ... with the rail")
+    if (span.cue === 'without') {
+      const flippedWith = sentSubClauses.find(sub => {
+        const subNeg = extractNegationSpans(sub).negatedStems;
+        for (const m of sub.matchAll(/\bwith\s+(?:the\s+|a\s+|an\s+)?([a-z0-9'-]+)\b/g)) {
+          const targetStem = stem(m[1]!);
+          if (overlap.includes(targetStem) && !subNeg.has(targetStem)) return true;
+        }
+        return false;
+      });
+      if (flippedWith) {
+        findings.push({
+          kind: 'negation-dropped',
+          token: 'without',
+          sourceToken: span.phrase,
+          citation: entryId,
+          detail: `negation "without" from ${entryId} ("${span.phrase}") flipped to "with" for [${overlap.join(', ')}]`,
+        });
+        continue;
+      }
+    }
+
     const anyNegatedInSent = overlap.some(st => {
       if (sInfo.negatedStems.has(st)) return true;
-      // Also allow equivalent negative lexical cues in the same sentence clause (e.g. "inadequate", "unrelieved", "non...")
-      return sentClauses.some(cl => {
-        const clStems = contentStems(cl.text, true);
+      // Allow equivalent lexical negative cues only within the same sub-clause
+      return sentSubClauses.some(cl => {
+        const clStems = contentStems(cl, true);
         if (!clStems.has(st)) return false;
-        if (IMPLICIT_NEG_CUE_RE.test(cl.text)) return true;
-        return new RegExp(`\\b(?:non|un)-?${st}`).test(cl.text);
+        if (IMPLICIT_NEG_CUE_RE.test(cl)) return true;
+        return new RegExp(`\\b(?:non|un)-?${st}`).test(cl);
       });
     });
 
@@ -351,14 +392,28 @@ function checkNegationAdded(
   sentCanon: string,
   entryId: string,
   entryCanon: string,
-  quoteCanon: string,
+  quoteWindow: string,
   side: 'physician' | 'payer',
 ): SecondPassFinding[] {
   const findings: SecondPassFinding[] = [];
   const eInfo = extractNegationSpans(entryCanon);
-  const qInfo = extractNegationSpans(quoteCanon);
+  const qwInfo = extractNegationSpans(quoteWindow);
   const sInfo = extractNegationSpans(sentCanon);
   const sentMasked = maskNonNegations(sentCanon);
+
+  // 2a-pre. Double-negation inversions absent from entry
+  for (const re of [DOUBLE_NEG_1_RE, DOUBLE_NEG_2_RE]) {
+    for (const m of sentMasked.matchAll(re)) {
+      if (!entryCanon.includes(m[0])) {
+        findings.push({
+          kind: 'negation-added',
+          token: m[0],
+          citation: entryId,
+          detail: `double negation "${m[0]}" inverts polarity relative to ${entryId}`,
+        });
+      }
+    }
+  }
 
   // 2a. Explicit evidential / modal / policy verb negations
   for (const seg of splitSegments(sentMasked)) {
@@ -385,18 +440,25 @@ function checkNegationAdded(
 
   if (findings.length > 0) return findings;
 
-  // 2b. Clause-level added negation over affirmative facts in entry/quote
-  const sourceAffirm = new Set<string>([...eInfo.affirmativeStems, ...qInfo.affirmativeStems]);
+  // 2b. Clause-level added negation over affirmative facts in quoteWindow/entry
+  const sourceAffirm = new Set<string>([...eInfo.affirmativeStems, ...qwInfo.affirmativeStems]);
   for (const span of sInfo.spans) {
     if (span.stems.size === 0) continue;
-    // Exempt if any target stem in this span is already negated in the entry
-    if ([...span.stems].some(st => eInfo.negatedStems.has(st))) continue;
+    const affirmedInQuote = [...span.stems].filter(
+      st => qwInfo.affirmativeStems.has(st) && !qwInfo.negatedStems.has(st),
+    );
+    // Exempt if negated in quoteWindow, or (when not affirmed in quoteWindow) negated in entry
+    if ([...span.stems].some(st => qwInfo.negatedStems.has(st))) continue;
+    if (affirmedInQuote.length === 0 && [...span.stems].some(st => eInfo.negatedStems.has(st))) continue;
     // Exempt conservative-care lack-of-relief phrasing when entry documents lack of relief / flare
     if ([...span.stems].some(st => RELIEF_STEMS.has(st)) && LACK_OF_RELIEF_CUE_RE.test(entryCanon)) continue;
     // Exempt payer-side criterion statements
     if (side === 'payer' && [...span.stems].every(st => CRITERION_ONLY_STEMS.has(st) || !sourceAffirm.has(st))) continue;
 
-    const affirmedInSource = [...span.stems].filter(st => sourceAffirm.has(st) && !eInfo.negatedStems.has(st));
+    const affirmedInSource =
+      affirmedInQuote.length > 0
+        ? affirmedInQuote
+        : [...span.stems].filter(st => sourceAffirm.has(st) && !eInfo.negatedStems.has(st));
     if (affirmedInSource.length > 0) {
       findings.push({
         kind: 'negation-added',
@@ -452,12 +514,15 @@ function isDirectlyNegatedBefore(text: string, idx: number): boolean {
   return /\b(?:no|not|without|never|nor|neither)\s+(?:\w+\s+){0,2}$/.test(prefix);
 }
 
-function unnegatedMatches(text: string, re: RegExp): string[] {
-  const out: string[] = [];
+function splitByDirectNegation(text: string, re: RegExp): { pos: string[]; neg: string[] } {
+  const pos: string[] = [];
+  const neg: string[] = [];
   for (const m of text.matchAll(re)) {
-    if (!isDirectlyNegatedBefore(text, m.index ?? 0)) out.push(m[1] ?? m[0]);
+    const tok = m[1] ?? m[0];
+    if (isDirectlyNegatedBefore(text, m.index ?? 0)) neg.push(tok);
+    else pos.push(tok);
   }
-  return out;
+  return { pos, neg };
 }
 
 function checkPolarity(
@@ -470,36 +535,42 @@ function checkPolarity(
   const findings: SecondPassFinding[] = [];
 
   for (const pair of ANTONYM_PAIRS) {
-    const sPos = unnegatedMatches(sentCanon, pair.posRe);
-    const sNeg = unnegatedMatches(sentCanon, pair.negRe);
-    const qPos = unnegatedMatches(quoteWindow, pair.posRe);
-    const qNeg = unnegatedMatches(quoteWindow, pair.negRe);
-    const ePos = unnegatedMatches(entryCanon, pair.posRe);
-    const eNeg = unnegatedMatches(entryCanon, pair.negRe);
+    const sp = splitByDirectNegation(sentCanon, pair.posRe);
+    const sn = splitByDirectNegation(sentCanon, pair.negRe);
+    const qp = splitByDirectNegation(quoteWindow, pair.posRe);
+    const qn = splitByDirectNegation(quoteWindow, pair.negRe);
+    const ep = splitByDirectNegation(entryCanon, pair.posRe);
+    const en = splitByDirectNegation(entryCanon, pair.negRe);
 
-    // Flip positive -> negative relative to quoteWindow (or entry when quoteWindow has neither pole)
-    const srcHasOnlyPos = qPos.length > 0 ? qNeg.length === 0 : (ePos.length > 0 && eNeg.length === 0);
-    const srcHasOnlyNeg = qNeg.length > 0 ? qPos.length === 0 : (eNeg.length > 0 && ePos.length === 0);
+    // Effective polarity: a directly negated positive ("no improvement") has negative effective polarity, and vice versa
+    const sEffPos = [...sp.pos, ...sn.neg];
+    const sEffNeg = [...sn.pos, ...sp.neg];
+    const qEffPos = [...qp.pos, ...qn.neg];
+    const qEffNeg = [...qn.pos, ...qp.neg];
+    const eEffPos = [...ep.pos, ...en.neg];
+    const eEffNeg = [...en.pos, ...ep.neg];
 
-    if (sNeg.length > 0 && sPos.length === 0 && srcHasOnlyPos) {
-      const src = (qPos[0] ?? ePos[0])!;
+    const srcHasOnlyPos = qEffPos.length > 0 ? qEffNeg.length === 0 : (eEffPos.length > 0 && eEffNeg.length === 0);
+    const srcHasOnlyNeg = qEffNeg.length > 0 ? qEffPos.length === 0 : (eEffNeg.length > 0 && eEffPos.length === 0);
+
+    if (sEffNeg.length > 0 && sEffPos.length === 0 && srcHasOnlyPos) {
+      const src = (qEffPos[0] ?? eEffPos[0])!;
       findings.push({
         kind: 'polarity-antonym',
-        token: sNeg[0]!,
+        token: sEffNeg[0]!,
         sourceToken: src,
         citation: entryId,
-        detail: `polarity flipped from "${src}" in ${entryId} to "${sNeg[0]}" (${pair.name})`,
+        detail: `polarity flipped from "${src}" in ${entryId} to "${sEffNeg[0]}" (${pair.name})`,
       });
     }
-    // Flip negative -> positive relative to quoteWindow (or entry when quoteWindow has neither pole)
-    if (sPos.length > 0 && sNeg.length === 0 && srcHasOnlyNeg) {
-      const src = (qNeg[0] ?? eNeg[0])!;
+    if (sEffPos.length > 0 && sEffNeg.length === 0 && srcHasOnlyNeg) {
+      const src = (qEffNeg[0] ?? eEffNeg[0])!;
       findings.push({
         kind: 'polarity-antonym',
-        token: sPos[0]!,
+        token: sEffPos[0]!,
         sourceToken: src,
         citation: entryId,
-        detail: `polarity flipped from "${src}" in ${entryId} to "${sPos[0]}" (${pair.name})`,
+        detail: `polarity flipped from "${src}" in ${entryId} to "${sEffPos[0]}" (${pair.name})`,
       });
     }
   }
@@ -509,7 +580,9 @@ function checkPolarity(
   if (
     shortMatch &&
     side === 'physician' &&
-    !/\b(?:short|below|less than|insufficient|not meet)\b/.test(entryCanon)
+    !/\b(?:falls?\s+short|fell\s+short|falling\s+short|below\s+the|less\s+than|insufficient|not\s+meet)\b/.test(
+      entryCanon,
+    )
   ) {
     findings.push({
       kind: 'polarity-antonym',
@@ -715,7 +788,7 @@ export function checkSentenceSecondPass(
 
     const findings: SecondPassFinding[] = [
       ...checkNegationDropped(sentCanon, entry.id, quoteWindow),
-      ...checkNegationAdded(sentCanon, entry.id, entryCanon, quoteCanon, side),
+      ...checkNegationAdded(sentCanon, entry.id, entryCanon, quoteWindow, side),
       ...checkPolarity(sentCanon, entry.id, entryCanon, quoteWindow, side),
       ...checkPronouns(sources, sentCanon, entry.id, entryCanon, quoteWindow),
       ...checkPartyAttribution(sentCanon, entry.id, entryCanon),
