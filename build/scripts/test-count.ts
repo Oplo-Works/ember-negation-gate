@@ -6,6 +6,7 @@
 // calls. The inner run is marked with an environment variable so the count
 // test does not count the suite again from inside it.
 import { spawnSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const COUNTING_ENV = 'LITMUS_COUNTING_TESTS';
@@ -21,7 +22,8 @@ export function countTests(testsDir: string): number {
   // to run a suite from inside one; this run is a separate suite by design.
   const env: NodeJS.ProcessEnv = { ...process.env, [COUNTING_ENV]: '1' };
   delete env['NODE_TEST_CONTEXT'];
-  const r = spawnSync(process.execPath, ['--import', 'tsx', '--test', '--test-reporter=tap', 'tests/*.test.ts'], { cwd: buildDir, encoding: 'utf8', env, shell: process.platform === 'win32', maxBuffer: 64 * 1024 * 1024 });
+  const testFiles = readdirSync(testsDir).filter(f => f.endsWith('.test.ts')).sort().map(f => join('tests', f));
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '--test', '--test-reporter=tap', ...testFiles], { cwd: buildDir, encoding: 'utf8', env, maxBuffer: 64 * 1024 * 1024 });
   const m = /^# tests (\d+)$/m.exec(r.stdout ?? '');
   if (!m) throw new Error(`npm test printed no "# tests" line${r.stderr ? `: ${r.stderr.slice(0, 400)}` : ''}`);
   return Number(m[1]);

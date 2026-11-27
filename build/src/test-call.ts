@@ -1,4 +1,4 @@
-// One test call to muse-spark-1.3 on the Meta Model API through the Anthropic
+// One test call to muse-ember-1.0 on the Meta Model API through the Anthropic
 // SDK with only the base URL, token, and model name changed.
 //
 // Field names checked against https://dev.meta.ai/docs/protocols/messages on
@@ -11,7 +11,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 const META_BASE_URL = 'https://api.meta.ai';
-const MODEL = 'muse-spark-1.3';
+const MODEL = 'muse-ember-1.0';
 
 interface MetaUsage {
   input_tokens: number;

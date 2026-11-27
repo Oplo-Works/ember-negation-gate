@@ -1,4 +1,4 @@
-// Probe for three roadmap assumptions on muse-spark-1.3, Oct 26, 2026:
+// Probe for three roadmap assumptions on muse-ember-1.0, Nov 27, 2026:
 //   1. how many reasoning tokens a realistic appeal prompt spends at each effort
 //   2. whether output_config.format with a flat JSON schema is honored
 //   3. whether a repeated prefix is served from cache (usage.cache_read_input_tokens)
@@ -6,7 +6,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 const META_BASE_URL = 'https://api.meta.ai';
-const MODEL = 'muse-spark-1.3';
+const MODEL = 'muse-ember-1.0';
 type Effort = 'low' | 'medium' | 'high';
 
 interface MetaUsage {
@@ -92,6 +92,7 @@ async function call(client: Anthropic, effort: Effort): Promise<void> {
   }
   console.log(
     JSON.stringify({
+      model: response.model,
       effort,
       stopReason: response.stop_reason,
       latencyMs,

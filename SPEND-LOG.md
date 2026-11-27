@@ -1,0 +1,13 @@
+# Spend Log — Ember Negation Gate
+
+- **Budget cap:** `$10.0000` total across all runs (Meta Model API, `muse-ember-1.0` only; keep every request under 200K input tokens to avoid 3x billing).
+- **Pricing (`muse-ember-1.0`):** input `$0.10/M`, cachedInput `$0.004/M`, cacheWrite `$0.10/M`, output `$0.50/M`.
+
+| Date | Day | Run | Model | Cases | Max Input Tokens | Cost (USD) | Cumulative (USD) | Remaining (USD) | Artifact / Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-27 | Day 1 | Offline setup & tests | none (offline) | 0 | 0 | $0.0000 | $0.0000 | $10.0000 | Fork + `npm test` (282 tests: 281 pass, 0 fail, 1 skipped) + `typecheck` |
+| 2026-11-27 | Day 1 | `npm run test-call` (G1) | `muse-ember-1.0` | 1 call | 24 | $0.0001 | $0.0001 | $9.9999 | `build/results/ember-day1-probe/test-call.json` (`$0.0000754`) |
+| 2026-11-27 | Day 1 | `npm run probe` (G1: low/low/medium/high + schema) | `muse-ember-1.0` | 4 calls | 6,943 | $0.0069 | $0.0070 | $9.9930 | `build/results/ember-day1-probe/probe.jsonl` (`$0.0069217`, 4/4 `schemaOk: true`) |
+| 2026-11-27 | Day 1 | `--live --case case-001` smoke (G1) | `muse-ember-1.0` | 1 | 3,169 | $0.0014 | $0.0084 | $9.9916 | `build/results/ember-smoke/meta-muse-ember-1.0-low-2026-11-27T12-29-09-230Z.json` (`$0.0013984`, `correct-pass`, 9/9 verified) |
+| 2026-11-27 | Day 1 | 50-case non-agentic baseline (G2/G3) | `muse-ember-1.0` | 50 | 3,871 | $0.0490 | $0.0574 | $9.9426 | `build/results/ember-baseline/meta-muse-ember-1.0-low-2026-11-27T12-29-36-516Z.json` (`$0.0490441`, 47/50 agreement) |
+| 2026-11-27 | Day 1 | 5-case agentic spot-check | `muse-ember-1.0` | 5 | 8,165 | $0.0071 | $0.0646 | $9.9354 | `build/results/ember-agentic-spot/meta-muse-ember-1.0-low-agentic-2026-11-27T12-30-09-092Z.json` (`$0.0071476`, 5/5 agreement) |

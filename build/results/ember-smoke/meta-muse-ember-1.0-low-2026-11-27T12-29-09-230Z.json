@@ -1,0 +1,349 @@
+{
+  "run": {
+    "startedAt": "2026-11-27T12:29:09.230Z",
+    "finishedAt": "2026-11-27T12:29:14.055Z",
+    "provider": "meta",
+    "model": "muse-ember-1.0",
+    "effort": "low",
+    "concurrency": 8,
+    "maxTokens": 12288,
+    "cases": 1,
+    "agentic": false,
+    "side": "physician",
+    "tools": [
+      "list_entries",
+      "read_entry"
+    ],
+    "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+    "synthetic": true
+  },
+  "summary": {
+    "cases": 1,
+    "outcomes": {
+      "correct-pass": 1
+    },
+    "agreementRate": 1,
+    "gatePassRate": 1,
+    "ungroundedSentencesCaught": 0,
+    "sentencesVerified": 9,
+    "checkErrors": 0,
+    "latencyMs": {
+      "mean": 4810,
+      "p50": 4810,
+      "p95": 4810
+    },
+    "tokens": {
+      "input": 3169,
+      "cachedInput": 0,
+      "cacheWrite": 0,
+      "output": 2163,
+      "thinking": 1334,
+      "perCase": {
+        "input": 3169,
+        "output": 2163,
+        "thinking": 1334
+      }
+    },
+    "costUsd": {
+      "total": 0.0013984000000000002,
+      "perCase": 0.0013984000000000002
+    },
+    "stakesUsd": {
+      "total": 8000,
+      "defended": 8000,
+      "warranted": 8000
+    },
+    "citationPrecision": 1,
+    "bySubtype": {
+      "warranted": {
+        "correct-pass": 1
+      }
+    },
+    "byCategory": {
+      "post-acute care": {
+        "correct-pass": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "caseId": "case-001",
+      "category": "post-acute care",
+      "setting": "post-acute",
+      "stakesUsd": 8000,
+      "expected": {
+        "warranted": true
+      },
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 4810,
+      "usage": {
+        "inputTokens": 3169,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 2163,
+        "thinkingTokens": 1334
+      },
+      "costUsd": 0.0013984000000000002,
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days"
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "ambulation 110 to 200 feet with the rolling walker and supervision"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-001",
+            "quote": "Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture"
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The patient came to the skilled unit after a 4 day inpatient stay for a left femoral neck fracture.",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture"
+          },
+          {
+            "text": "He lives alone in a second-floor walk-up with 14 steps and no caregiver available during the day.",
+            "citation": "note-001",
+            "quote": "Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day"
+          },
+          {
+            "text": "During the relevant week he received PT 5 days this week for 45 to 60 minutes per session plus OT 5 days.",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days"
+          },
+          {
+            "text": "His transfers improved from moderate assist of two to minimal assist of one during that week.",
+            "citation": "note-013",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one"
+          },
+          {
+            "text": "His ambulation improved from 40 feet to 110 feet with the rolling walker and contact guard.",
+            "citation": "note-013",
+            "quote": "Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+          },
+          {
+            "text": "In the following week his ambulation improved from 110 to 200 feet with the rolling walker and supervision.",
+            "citation": "note-021",
+            "quote": "ambulation 110 to 200 feet with the rolling walker and supervision"
+          },
+          {
+            "text": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone.",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+          },
+          {
+            "text": "Daily skilled nursing included enoxaparin 40 subcutaneous daily through day 28.",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28"
+          },
+          {
+            "text": "By the week four summary his ambulation had reached 300 feet with the rolling walker and was independent.",
+            "citation": "note-025",
+            "quote": "Ambulation 300 feet with the rolling walker, independent"
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The patient came to the skilled unit after a 4 day inpatient stay for a left femoral neck fracture.",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "He lives alone in a second-floor walk-up with 14 steps and no caregiver available during the day.",
+            "citation": "note-001",
+            "quote": "Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "During the relevant week he received PT 5 days this week for 45 to 60 minutes per session plus OT 5 days.",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "His transfers improved from moderate assist of two to minimal assist of one during that week.",
+            "citation": "note-013",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "His ambulation improved from 40 feet to 110 feet with the rolling walker and contact guard.",
+            "citation": "note-013",
+            "quote": "Ambulation 40 feet to 110 feet with the rolling walker and contact guard",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "In the following week his ambulation improved from 110 to 200 feet with the rolling walker and supervision.",
+            "citation": "note-021",
+            "quote": "ambulation 110 to 200 feet with the rolling walker and supervision",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "text": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone.",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "text": "Daily skilled nursing included enoxaparin 40 subcutaneous daily through day 28.",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 8,
+            "text": "By the week four summary his ambulation had reached 300 feet with the rolling walker and was independent.",
+            "citation": "note-025",
+            "quote": "Ambulation 300 feet with the rolling walker, independent",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "transfers improved from moderate assist of two to minimal assist of one",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "Ambulation 40 feet to 110 feet with the rolling walker and contact guard",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "ambulation 110 to 200 feet with the rolling walker and supervision",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-3",
+            "citation": "note-001",
+            "quote": "Lives alone in a second-floor walk-up, 14 steps, no elevator, no caregiver available during the day",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "criterion": "crit-4",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified"
+        },
+        "counts": {
+          "sentences": 9,
+          "verified": 9,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 8,
+          "evidenceVerified": 8
+        },
+        "inputHash": "0640feb4a668812c2a3107e85c5e41197d7b1321525b8b8a54148fd088c7be69"
+      }
+    }
+  ]
+}

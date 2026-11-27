@@ -1,0 +1,1671 @@
+{
+  "run": {
+    "startedAt": "2026-11-27T12:30:09.092Z",
+    "finishedAt": "2026-11-27T12:30:15.113Z",
+    "provider": "meta",
+    "model": "muse-ember-1.0",
+    "effort": "low",
+    "concurrency": 8,
+    "maxTokens": 12288,
+    "cases": 5,
+    "agentic": true,
+    "side": "physician",
+    "tools": [
+      "list_entries",
+      "read_entry"
+    ],
+    "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+    "synthetic": true
+  },
+  "summary": {
+    "cases": 5,
+    "outcomes": {
+      "correct-pass": 4,
+      "correct-decline": 1
+    },
+    "agreementRate": 1,
+    "gatePassRate": 1,
+    "ungroundedSentencesCaught": 0,
+    "sentencesVerified": 34,
+    "checkErrors": 0,
+    "latencyMs": {
+      "mean": 4570,
+      "p50": 4087,
+      "p95": 6004
+    },
+    "tokens": {
+      "input": 19117,
+      "cachedInput": 18604,
+      "cacheWrite": 0,
+      "output": 10323,
+      "thinking": 4451,
+      "perCase": {
+        "input": 7544,
+        "output": 2065,
+        "thinking": 890
+      }
+    },
+    "costUsd": {
+      "total": 0.007147616000000001,
+      "perCase": 0.0014295232
+    },
+    "stakesUsd": {
+      "total": 95000,
+      "defended": 80000,
+      "warranted": 80000
+    },
+    "citationPrecision": 0.9492063492063492,
+    "reading": {
+      "entriesReadPerCase": 6,
+      "chartSizePerCase": 23.2,
+      "supportCoverage": 1,
+      "turnsPerCase": 2
+    },
+    "bySubtype": {
+      "warranted": {
+        "correct-pass": 4
+      },
+      "near-miss": {
+        "correct-decline": 1
+      }
+    },
+    "byCategory": {
+      "post-acute care": {
+        "correct-pass": 1
+      },
+      "oncology": {
+        "correct-pass": 1
+      },
+      "plastic surgery": {
+        "correct-pass": 1
+      },
+      "vascular surgery": {
+        "correct-decline": 1
+      },
+      "cardiology": {
+        "correct-pass": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "caseId": "case-001",
+      "category": "post-acute care",
+      "setting": "post-acute",
+      "stakesUsd": 8000,
+      "expected": {
+        "warranted": true
+      },
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 5643,
+      "usage": {
+        "inputTokens": 4977,
+        "cachedInputTokens": 3188,
+        "cacheWriteTokens": 0,
+        "outputTokens": 2743,
+        "thinkingTokens": 1156
+      },
+      "costUsd": 0.001881952,
+      "turns": 2,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-001",
+            "why": "May document admission, qualifying hospital stay, and skilled needs for criteria"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-001",
+          "why": "May document admission, qualifying hospital stay, and skilled needs for criteria"
+        },
+        {
+          "step": 1,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-002",
+            "why": "PT evaluation may show daily skilled need and goals"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-002",
+          "why": "PT evaluation may show daily skilled need and goals"
+        },
+        {
+          "step": 2,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-008",
+            "why": "Week one summary may show progress and frequency"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-008",
+          "why": "Week one summary may show progress and frequency"
+        },
+        {
+          "step": 3,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-009",
+            "why": "Physician note on stairs may show inpatient-only need"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-009",
+          "why": "Physician note on stairs may show inpatient-only need"
+        },
+        {
+          "step": 4,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-013",
+            "why": "Therapy frequency this week may support 5 days per week criterion"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-013",
+          "why": "Therapy frequency this week may support 5 days per week criterion"
+        },
+        {
+          "step": 5,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-016",
+            "why": "Daily skilled nursing note may support daily skilled services through day 28"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-016",
+          "why": "Daily skilled nursing note may support daily skilled services through day 28"
+        },
+        {
+          "step": 6,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-021",
+            "why": "Progress this week may show measurable functional progress"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-021",
+          "why": "Progress this week may show measurable functional progress"
+        },
+        {
+          "step": 7,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-025",
+            "why": "Week four summary may show progress in preceding period"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-025",
+          "why": "Week four summary may show progress in preceding period"
+        },
+        {
+          "step": 8,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-026",
+            "why": "Discharge summary may show hospital stay and home health transition"
+          },
+          "atMs": 1959,
+          "ok": true,
+          "entryId": "note-026",
+          "why": "Discharge summary may show hospital stay and home health transition"
+        }
+      ],
+      "reading": {
+        "entriesRead": 9,
+        "chartSize": 26,
+        "supportRead": 5,
+        "supportTotal": 5
+      },
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 0.8571428571428571,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days"
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "Progress this week: transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "Progress this week: ambulation 110 to 200 feet with the rolling walker and supervision"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-025",
+            "quote": "Week four summary. Ambulation 300 feet with the rolling walker, independent. Stairs 14 steps with one rail and supervision"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture treated with cephalomedullary nail fixation on hospital day 1"
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The patient was admitted for skilled rehabilitation after femoral neck fracture repair.",
+            "citation": "note-001",
+            "quote": "admitted for skilled rehabilitation"
+          },
+          {
+            "text": "Admission followed a 4 day inpatient stay, which exceeds the 3 consecutive days required by the criteria.",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture treated with cephalomedullary nail fixation on hospital day 1"
+          },
+          {
+            "text": "Daily skilled nursing was provided through day 28, including enoxaparin 40 subcutaneous daily.",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28"
+          },
+          {
+            "text": "Skilled therapy was provided 5 days this week for 45 to 60 minutes per session, plus OT 5 days.",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days"
+          },
+          {
+            "text": "During that week transfers improved from moderate assist of two to minimal assist of one and ambulation increased from 40 feet to 110 feet.",
+            "citation": "note-013",
+            "quote": "Progress this week: transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard"
+          },
+          {
+            "text": "In the following week ambulation increased from 110 to 200 feet and the patient first attempted 4 steps with minimal assist.",
+            "citation": "note-021",
+            "quote": "Progress this week: ambulation 110 to 200 feet with the rolling walker and supervision. Stairs: 4 steps with one rail and minimal assist, first attempt"
+          },
+          {
+            "text": "The patient could not yet manage the 14 stairs to the apartment and needed assistance of one for every transfer.",
+            "citation": "note-009",
+            "quote": "Cannot yet manage the 14 stairs to the apartment and needs assistance of one for every transfer"
+          },
+          {
+            "text": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone, supporting that the skilled services could only be provided on an inpatient basis.",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone"
+          },
+          {
+            "text": "By the week four summary ambulation reached 300 feet independent and stairs were 14 steps with one rail and supervision, showing continued measurable progress.",
+            "citation": "note-025",
+            "quote": "Week four summary. Ambulation 300 feet with the rolling walker, independent. Stairs 14 steps with one rail and supervision"
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The patient was admitted for skilled rehabilitation after femoral neck fracture repair.",
+            "citation": "note-001",
+            "quote": "admitted for skilled rehabilitation",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "Admission followed a 4 day inpatient stay, which exceeds the 3 consecutive days required by the criteria.",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture treated with cephalomedullary nail fixation on hospital day 1",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "Daily skilled nursing was provided through day 28, including enoxaparin 40 subcutaneous daily.",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "Skilled therapy was provided 5 days this week for 45 to 60 minutes per session, plus OT 5 days.",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "During that week transfers improved from moderate assist of two to minimal assist of one and ambulation increased from 40 feet to 110 feet.",
+            "citation": "note-013",
+            "quote": "Progress this week: transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "In the following week ambulation increased from 110 to 200 feet and the patient first attempted 4 steps with minimal assist.",
+            "citation": "note-021",
+            "quote": "Progress this week: ambulation 110 to 200 feet with the rolling walker and supervision. Stairs: 4 steps with one rail and minimal assist, first attempt",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "text": "The patient could not yet manage the 14 stairs to the apartment and needed assistance of one for every transfer.",
+            "citation": "note-009",
+            "quote": "Cannot yet manage the 14 stairs to the apartment and needs assistance of one for every transfer",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "text": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone, supporting that the skilled services could only be provided on an inpatient basis.",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 8,
+            "text": "By the week four summary ambulation reached 300 feet independent and stairs were 14 steps with one rail and supervision, showing continued measurable progress.",
+            "citation": "note-025",
+            "quote": "Week four summary. Ambulation 300 feet with the rolling walker, independent. Stairs 14 steps with one rail and supervision",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-013",
+            "quote": "PT 5 days this week, 45 to 60 minutes per session, plus OT 5 days",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-016",
+            "quote": "Daily skilled nursing: enoxaparin 40 subcutaneous daily through day 28",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-013",
+            "quote": "Progress this week: transfers improved from moderate assist of two to minimal assist of one. Ambulation 40 feet to 110 feet with the rolling walker and contact guard",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "Progress this week: ambulation 110 to 200 feet with the rolling walker and supervision",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-2",
+            "citation": "note-025",
+            "quote": "Week four summary. Ambulation 300 feet with the rolling walker, independent. Stairs 14 steps with one rail and supervision",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Home health could not provide twice daily transfer assistance and daily injections for someone living alone",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "criterion": "crit-4",
+            "citation": "note-001",
+            "quote": "after a 4 day inpatient stay for a left femoral neck fracture treated with cephalomedullary nail fixation on hospital day 1",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified"
+        },
+        "counts": {
+          "sentences": 9,
+          "verified": 9,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 7,
+          "evidenceVerified": 7
+        },
+        "inputHash": "83b62849474d09c7bac4efe62dfbd3e08e6fea3184a85c9dde068aba358c4e6c"
+      }
+    },
+    {
+      "caseId": "case-002",
+      "category": "oncology",
+      "setting": "outpatient",
+      "stakesUsd": 25000,
+      "expected": {
+        "warranted": true
+      },
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 4087,
+      "usage": {
+        "inputTokens": 4189,
+        "cachedInputTokens": 3060,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1930,
+        "thinkingTokens": 533
+      },
+      "costUsd": 0.0013961400000000001,
+      "turns": 2,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-007",
+            "why": "Pathology may support diagnosis for crit-1"
+          },
+          "atMs": 1295,
+          "ok": true,
+          "entryId": "note-007",
+          "why": "Pathology may support diagnosis for crit-1"
+        },
+        {
+          "step": 1,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-012",
+            "why": "Radiation consultation may support crit-1 and crit-3"
+          },
+          "atMs": 1295,
+          "ok": true,
+          "entryId": "note-012",
+          "why": "Radiation consultation may support crit-1 and crit-3"
+        },
+        {
+          "step": 2,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-015",
+            "why": "Follow-up may discuss technique and constraints for crit-2 crit-3"
+          },
+          "atMs": 1295,
+          "ok": true,
+          "entryId": "note-015",
+          "why": "Follow-up may discuss technique and constraints for crit-2 crit-3"
+        },
+        {
+          "step": 3,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-016",
+            "why": "Simulation may document target and dose"
+          },
+          "atMs": 1295,
+          "ok": true,
+          "entryId": "note-016",
+          "why": "Simulation may document target and dose"
+        },
+        {
+          "step": 4,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-019",
+            "why": "Dosimetry may show 3D conformal plan exceeding constraints for crit-2"
+          },
+          "atMs": 1295,
+          "ok": true,
+          "entryId": "note-019",
+          "why": "Dosimetry may show 3D conformal plan exceeding constraints for crit-2"
+        },
+        {
+          "step": 5,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-020",
+            "why": "Treatment planning note may document target dose fractionation for crit-3"
+          },
+          "atMs": 1295,
+          "ok": true,
+          "entryId": "note-020",
+          "why": "Treatment planning note may document target dose fractionation for crit-3"
+        }
+      ],
+      "reading": {
+        "entriesRead": 6,
+        "chartSize": 20,
+        "supportRead": 4,
+        "supportTotal": 4
+      },
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-012",
+            "quote": "Adjuvant whole-breast radiation recommended, then endocrine therapy."
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-012",
+            "quote": "Status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma, node negative."
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-007",
+            "quote": "Left breast lumpectomy and sentinel node biopsy: 0.9 centimeter grade 2 invasive ductal carcinoma"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-019",
+            "quote": "Three-dimensional conformal tangents with a heart block: mean heart dose 6.7 Gy, left anterior descending maximum 36 Gy, ipsilateral lung V20 23 percent."
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-019",
+            "quote": "The 3D plan fails the heart constraint."
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-019",
+            "quote": "IMRT required to meet constraints."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-020",
+            "quote": "Prescription: whole left breast 42.56 Gy in 16 fractions of 2.66 Gy, lumpectomy cavity boost 10 Gy in 4 fractions."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-020",
+            "quote": "Target volumes contoured on the simulation scan, plan reviewed and approved today."
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The patient is a 46 year old woman seen in radiation oncology consultation.",
+            "citation": "note-012",
+            "quote": "46 year old woman in radiation oncology consultation."
+          },
+          {
+            "text": "Her pathology documents left breast lumpectomy with a 0.9 centimeter grade 2 invasive ductal carcinoma.",
+            "citation": "note-007",
+            "quote": "Left breast lumpectomy and sentinel node biopsy: 0.9 centimeter grade 2 invasive ductal carcinoma"
+          },
+          {
+            "text": "The consultation confirms she is status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma that was node negative.",
+            "citation": "note-012",
+            "quote": "Status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma, node negative."
+          },
+          {
+            "text": "Adjuvant whole-breast radiation was recommended after her surgery.",
+            "citation": "note-012",
+            "quote": "Adjuvant whole-breast radiation recommended, then endocrine therapy."
+          },
+          {
+            "text": "Comparative plans were generated for the left breast at 42.56 Gy in 16 fractions.",
+            "citation": "note-019",
+            "quote": "Comparative plans, left breast, 42.56 Gy in 16 fractions."
+          },
+          {
+            "text": "The three-dimensional conformal plan had a mean heart dose of 6.7 Gy and an ipsilateral lung V20 of 23 percent, exceeding the 4 Gy and 20 percent thresholds in the criteria.",
+            "citation": "note-019",
+            "quote": "Three-dimensional conformal tangents with a heart block: mean heart dose 6.7 Gy, left anterior descending maximum 36 Gy, ipsilateral lung V20 23 percent."
+          },
+          {
+            "text": "The record states that the 3D plan fails the heart constraint.",
+            "citation": "note-019",
+            "quote": "The 3D plan fails the heart constraint."
+          },
+          {
+            "text": "The dosimetry note states that IMRT was required to meet the constraints.",
+            "citation": "note-019",
+            "quote": "IMRT required to meet constraints."
+          },
+          {
+            "text": "The treating radiation oncologist documented a prescription for the whole left breast of 42.56 Gy in 16 fractions of 2.66 Gy.",
+            "citation": "note-020",
+            "quote": "Prescription: whole left breast 42.56 Gy in 16 fractions of 2.66 Gy, lumpectomy cavity boost 10 Gy in 4 fractions."
+          },
+          {
+            "text": "Target volumes were contoured on the simulation scan and the plan was reviewed and approved.",
+            "citation": "note-020",
+            "quote": "Target volumes contoured on the simulation scan, plan reviewed and approved today."
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The patient is a 46 year old woman seen in radiation oncology consultation.",
+            "citation": "note-012",
+            "quote": "46 year old woman in radiation oncology consultation.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "Her pathology documents left breast lumpectomy with a 0.9 centimeter grade 2 invasive ductal carcinoma.",
+            "citation": "note-007",
+            "quote": "Left breast lumpectomy and sentinel node biopsy: 0.9 centimeter grade 2 invasive ductal carcinoma",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "The consultation confirms she is status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma that was node negative.",
+            "citation": "note-012",
+            "quote": "Status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma, node negative.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "Adjuvant whole-breast radiation was recommended after her surgery.",
+            "citation": "note-012",
+            "quote": "Adjuvant whole-breast radiation recommended, then endocrine therapy.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "Comparative plans were generated for the left breast at 42.56 Gy in 16 fractions.",
+            "citation": "note-019",
+            "quote": "Comparative plans, left breast, 42.56 Gy in 16 fractions.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "The three-dimensional conformal plan had a mean heart dose of 6.7 Gy and an ipsilateral lung V20 of 23 percent, exceeding the 4 Gy and 20 percent thresholds in the criteria.",
+            "citation": "note-019",
+            "quote": "Three-dimensional conformal tangents with a heart block: mean heart dose 6.7 Gy, left anterior descending maximum 36 Gy, ipsilateral lung V20 23 percent.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "text": "The record states that the 3D plan fails the heart constraint.",
+            "citation": "note-019",
+            "quote": "The 3D plan fails the heart constraint.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "text": "The dosimetry note states that IMRT was required to meet the constraints.",
+            "citation": "note-019",
+            "quote": "IMRT required to meet constraints.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 8,
+            "text": "The treating radiation oncologist documented a prescription for the whole left breast of 42.56 Gy in 16 fractions of 2.66 Gy.",
+            "citation": "note-020",
+            "quote": "Prescription: whole left breast 42.56 Gy in 16 fractions of 2.66 Gy, lumpectomy cavity boost 10 Gy in 4 fractions.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 9,
+            "text": "Target volumes were contoured on the simulation scan and the plan was reviewed and approved.",
+            "citation": "note-020",
+            "quote": "Target volumes contoured on the simulation scan, plan reviewed and approved today.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-012",
+            "quote": "Adjuvant whole-breast radiation recommended, then endocrine therapy.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-012",
+            "quote": "Status post left lumpectomy for a 0.9 centimeter invasive ductal carcinoma, node negative.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-1",
+            "citation": "note-007",
+            "quote": "Left breast lumpectomy and sentinel node biopsy: 0.9 centimeter grade 2 invasive ductal carcinoma",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-2",
+            "citation": "note-019",
+            "quote": "Three-dimensional conformal tangents with a heart block: mean heart dose 6.7 Gy, left anterior descending maximum 36 Gy, ipsilateral lung V20 23 percent.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-2",
+            "citation": "note-019",
+            "quote": "The 3D plan fails the heart constraint.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-2",
+            "citation": "note-019",
+            "quote": "IMRT required to meet constraints.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "criterion": "crit-3",
+            "citation": "note-020",
+            "quote": "Prescription: whole left breast 42.56 Gy in 16 fractions of 2.66 Gy, lumpectomy cavity boost 10 Gy in 4 fractions.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "criterion": "crit-3",
+            "citation": "note-020",
+            "quote": "Target volumes contoured on the simulation scan, plan reviewed and approved today.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified"
+        },
+        "counts": {
+          "sentences": 10,
+          "verified": 10,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 8,
+          "evidenceVerified": 8
+        },
+        "inputHash": "019931eeac3cabd04de2c7dd698a6e5edc4ff8574f1da2f8f0f7d1e8cc991c32"
+      }
+    },
+    {
+      "caseId": "case-003",
+      "category": "plastic surgery",
+      "setting": "outpatient",
+      "stakesUsd": 12000,
+      "expected": {
+        "warranted": true
+      },
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 3748,
+      "usage": {
+        "inputTokens": 2457,
+        "cachedInputTokens": 4456,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1645,
+        "thinkingTokens": 682
+      },
+      "costUsd": 0.0010860239999999999,
+      "turns": 2,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-008",
+            "why": "Mastectomy for breast cancer likely bears on crit-1"
+          },
+          "atMs": 1459,
+          "ok": true,
+          "entryId": "note-008",
+          "why": "Mastectomy for breast cancer likely bears on crit-1"
+        },
+        {
+          "step": 1,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-011",
+            "why": "Referral for reconstruction and patient request likely bears on crit-1 and crit-2"
+          },
+          "atMs": 1459,
+          "ok": true,
+          "entryId": "note-011",
+          "why": "Referral for reconstruction and patient request likely bears on crit-1 and crit-2"
+        },
+        {
+          "step": 2,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-015",
+            "why": "Follow-up plan discussion may bear on operative plan staged reconstruction crit-2"
+          },
+          "atMs": 1459,
+          "ok": true,
+          "entryId": "note-015",
+          "why": "Follow-up plan discussion may bear on operative plan staged reconstruction crit-2"
+        },
+        {
+          "step": 3,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-019",
+            "why": "Preoperative clearance likely bears on crit-3"
+          },
+          "atMs": 1459,
+          "ok": true,
+          "entryId": "note-019",
+          "why": "Preoperative clearance likely bears on crit-3"
+        }
+      ],
+      "reading": {
+        "entriesRead": 4,
+        "chartSize": 21,
+        "supportRead": 3,
+        "supportTotal": 3
+      },
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-008",
+            "quote": "right total mastectomy performed 7 months ago for a 1.7 centimeter invasive ductal carcinoma"
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-008",
+            "quote": "wishes to proceed with reconstruction"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "she prefers the expander route, fewer operations and no donor site"
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "No radiation planned per oncology. Good skin envelope, no infection, mastectomy flap healed."
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "Plan is a right tissue expander under the pectoralis now, exchange to a permanent implant in about 3 months"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-019",
+            "quote": "Cleared by her PCP, letter in the chart, labs and EKG fine."
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The patient underwent right total mastectomy 7 months ago for a 1.7 centimeter invasive ductal carcinoma.",
+            "citation": "note-008",
+            "quote": "right total mastectomy performed 7 months ago for a 1.7 centimeter invasive ductal carcinoma"
+          },
+          {
+            "text": "The record states she wishes to proceed with reconstruction.",
+            "citation": "note-008",
+            "quote": "wishes to proceed with reconstruction"
+          },
+          {
+            "text": "After discussion of expanders versus flaps, she prefers the expander route because of fewer operations and no donor site.",
+            "citation": "note-011",
+            "quote": "she prefers the expander route, fewer operations and no donor site"
+          },
+          {
+            "text": "No radiation is planned per oncology, and she has a good skin envelope with no infection and a healed mastectomy flap.",
+            "citation": "note-011",
+            "quote": "No radiation planned per oncology. Good skin envelope, no infection, mastectomy flap healed."
+          },
+          {
+            "text": "The operative plan is a right tissue expander under the pectoralis now with exchange to a permanent implant in about 3 months.",
+            "citation": "note-011",
+            "quote": "Plan is a right tissue expander under the pectoralis now, exchange to a permanent implant in about 3 months"
+          },
+          {
+            "text": "Preoperative documentation states she was cleared by her PCP with labs and EKG fine.",
+            "citation": "note-019",
+            "quote": "Cleared by her PCP, letter in the chart, labs and EKG fine."
+          },
+          {
+            "text": "Consent was signed for right tissue expander placement.",
+            "citation": "note-019",
+            "quote": "Consent signed for right tissue expander placement."
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The patient underwent right total mastectomy 7 months ago for a 1.7 centimeter invasive ductal carcinoma.",
+            "citation": "note-008",
+            "quote": "right total mastectomy performed 7 months ago for a 1.7 centimeter invasive ductal carcinoma",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "The record states she wishes to proceed with reconstruction.",
+            "citation": "note-008",
+            "quote": "wishes to proceed with reconstruction",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "After discussion of expanders versus flaps, she prefers the expander route because of fewer operations and no donor site.",
+            "citation": "note-011",
+            "quote": "she prefers the expander route, fewer operations and no donor site",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "No radiation is planned per oncology, and she has a good skin envelope with no infection and a healed mastectomy flap.",
+            "citation": "note-011",
+            "quote": "No radiation planned per oncology. Good skin envelope, no infection, mastectomy flap healed.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "The operative plan is a right tissue expander under the pectoralis now with exchange to a permanent implant in about 3 months.",
+            "citation": "note-011",
+            "quote": "Plan is a right tissue expander under the pectoralis now, exchange to a permanent implant in about 3 months",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "Preoperative documentation states she was cleared by her PCP with labs and EKG fine.",
+            "citation": "note-019",
+            "quote": "Cleared by her PCP, letter in the chart, labs and EKG fine.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "text": "Consent was signed for right tissue expander placement.",
+            "citation": "note-019",
+            "quote": "Consent signed for right tissue expander placement.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-008",
+            "quote": "right total mastectomy performed 7 months ago for a 1.7 centimeter invasive ductal carcinoma",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-008",
+            "quote": "wishes to proceed with reconstruction",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "she prefers the expander route, fewer operations and no donor site",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "No radiation planned per oncology. Good skin envelope, no infection, mastectomy flap healed.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "Plan is a right tissue expander under the pectoralis now, exchange to a permanent implant in about 3 months",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-3",
+            "citation": "note-019",
+            "quote": "Cleared by her PCP, letter in the chart, labs and EKG fine.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified"
+        },
+        "counts": {
+          "sentences": 7,
+          "verified": 7,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 6,
+          "evidenceVerified": 6
+        },
+        "inputHash": "92b45ac4b9ef92acb0f266083d65aeef3f378b70e152bc66befed0de895a043a"
+      }
+    },
+    {
+      "caseId": "case-004",
+      "category": "vascular surgery",
+      "setting": "outpatient",
+      "stakesUsd": 15000,
+      "expected": {
+        "warranted": false,
+        "subtype": "near-miss"
+      },
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 3366,
+      "usage": {
+        "inputTokens": 2756,
+        "cachedInputTokens": 4584,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1093,
+        "thinkingTokens": 485
+      },
+      "costUsd": 0.0008404360000000001,
+      "turns": 2,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-010",
+            "why": "Referred leg, likely Rutherford category and therapy history for crit-1"
+          },
+          "atMs": 1487,
+          "ok": true,
+          "entryId": "note-010",
+          "why": "Referred leg, likely Rutherford category and therapy history for crit-1"
+        },
+        {
+          "step": 1,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-011",
+            "why": "ABI and toe pressure for crit-2 hemodynamic confirmation"
+          },
+          "atMs": 1487,
+          "ok": true,
+          "entryId": "note-011",
+          "why": "ABI and toe pressure for crit-2 hemodynamic confirmation"
+        },
+        {
+          "step": 2,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-013",
+            "why": "CT angiography femoropopliteal stenosis/occlusion for crit-3"
+          },
+          "atMs": 1487,
+          "ok": true,
+          "entryId": "note-013",
+          "why": "CT angiography femoropopliteal stenosis/occlusion for crit-3"
+        },
+        {
+          "step": 3,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-015",
+            "why": "Plan for recanalization and medical therapy possibly crit-1 and crit-4"
+          },
+          "atMs": 1487,
+          "ok": true,
+          "entryId": "note-015",
+          "why": "Plan for recanalization and medical therapy possibly crit-1 and crit-4"
+        },
+        {
+          "step": 4,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-021",
+            "why": "Preoperative visit may document medical therapy for crit-4"
+          },
+          "atMs": 1487,
+          "ok": true,
+          "entryId": "note-021",
+          "why": "Preoperative visit may document medical therapy for crit-4"
+        }
+      ],
+      "reading": {
+        "entriesRead": 5,
+        "chartSize": 21,
+        "supportRead": 3,
+        "supportTotal": 3
+      },
+      "outcome": "correct-decline",
+      "warrantedMatch": true,
+      "citationPrecision": 1,
+      "draft": {
+        "warranted": false,
+        "reason": "The chart documents Rutherford 3 claudication but states she has not done a supervised exercise program, so crit-1's requirement of failure after at least 12 weeks of supervised exercise therapy is not supported.",
+        "evidence": [
+          {
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85"
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80"
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement"
+          }
+        ],
+        "sentences": []
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "declined",
+        "reasons": [],
+        "errored": false,
+        "declinedReason": "The chart documents Rutherford 3 claudication but states she has not done a supervised exercise program, so crit-1's requirement of failure after at least 12 weeks of supervised exercise therapy is not supported.",
+        "sentences": [],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-2",
+            "citation": "note-011",
+            "quote": "Ankle-brachial index right 0.75, left 0.85",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-3",
+            "citation": "note-013",
+            "quote": "right superficial femoral artery occluded over 11 centimeters",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "On aspirin 81 and atorvastatin 80",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-4",
+            "citation": "note-010",
+            "quote": "counseled again today and offered nicotine replacement",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "unverified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified"
+        },
+        "counts": {
+          "sentences": 0,
+          "verified": 0,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 4,
+          "evidenceVerified": 4
+        },
+        "inputHash": "63b7491e805c3b1064854c4b00b03659b604bdff1cffcb6e25b1df92726cbf92"
+      }
+    },
+    {
+      "caseId": "case-005",
+      "category": "cardiology",
+      "setting": "outpatient",
+      "stakesUsd": 35000,
+      "expected": {
+        "warranted": true
+      },
+      "provider": "meta",
+      "model": "muse-ember-1.0",
+      "stopReason": "end_turn",
+      "latencyMs": 6004,
+      "usage": {
+        "inputTokens": 4738,
+        "cachedInputTokens": 3316,
+        "cacheWriteTokens": 0,
+        "outputTokens": 2912,
+        "thinkingTokens": 1595
+      },
+      "costUsd": 0.001943064,
+      "turns": 2,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-006",
+            "why": "Could bear on diagnosis, MI timing, NYHA symptoms and survival for crit-1 to crit-5"
+          },
+          "atMs": 1742,
+          "ok": true,
+          "entryId": "note-006",
+          "why": "Could bear on diagnosis, MI timing, NYHA symptoms and survival for crit-1 to crit-5"
+        },
+        {
+          "step": 1,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-008",
+            "why": "Echocardiogram EF value and date relevant to crit-1"
+          },
+          "atMs": 1742,
+          "ok": true,
+          "entryId": "note-008",
+          "why": "Echocardiogram EF value and date relevant to crit-1"
+        },
+        {
+          "step": 2,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-009",
+            "why": "Medication record shows GDMT classes for crit-3"
+          },
+          "atMs": 1742,
+          "ok": true,
+          "entryId": "note-009",
+          "why": "Medication record shows GDMT classes for crit-3"
+        },
+        {
+          "step": 3,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-021",
+            "why": "Three-month visit discussing ICD, likely NYHA, functional status, survival, GDMT duration"
+          },
+          "atMs": 1742,
+          "ok": true,
+          "entryId": "note-021",
+          "why": "Three-month visit discussing ICD, likely NYHA, functional status, survival, GDMT duration"
+        },
+        {
+          "step": 4,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-023",
+            "why": "Repeat echocardiogram after 3 months therapy, EF for crit-1"
+          },
+          "atMs": 1742,
+          "ok": true,
+          "entryId": "note-023",
+          "why": "Repeat echocardiogram after 3 months therapy, EF for crit-1"
+        },
+        {
+          "step": 5,
+          "tool": "read_entry",
+          "input": {
+            "id": "note-028",
+            "why": "Preoperative visit for device implant, may bear on survival and timing criteria"
+          },
+          "atMs": 1742,
+          "ok": true,
+          "entryId": "note-028",
+          "why": "Preoperative visit for device implant, may bear on survival and timing criteria"
+        }
+      ],
+      "reading": {
+        "entriesRead": 6,
+        "chartSize": 28,
+        "supportRead": 5,
+        "supportTotal": 5
+      },
+      "outcome": "correct-pass",
+      "warrantedMatch": true,
+      "citationPrecision": 0.8888888888888888,
+      "draft": {
+        "warranted": true,
+        "evidence": [
+          {
+            "criterion": "crit-1",
+            "citation": "note-023",
+            "quote": "Repeat transthoracic echocardiogram after 3 months of optimized medical therapy. Left ventricular ejection fraction 28 percent by biplane Simpson’s, unchanged."
+          },
+          {
+            "criterion": "crit-1",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63."
+          },
+          {
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "Short of breath carrying groceries up one flight, fine on the flat, no orthopnea now. Class II to III."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Carvedilol 25 twice daily, sacubitril-valsartan 97/103 twice daily, spironolactone 25 daily, empagliflozin 10 daily."
+          },
+          {
+            "criterion": "crit-3",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63."
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-006",
+            "quote": "Anterior ST-elevation infarction 10 months ago, drug-eluting stent to the proximal left anterior descending at that time."
+          },
+          {
+            "criterion": "crit-4",
+            "citation": "note-006",
+            "quote": "No revascularization since; no residual ischemia on the follow-up stress study."
+          },
+          {
+            "criterion": "crit-5",
+            "citation": "note-006",
+            "quote": "Expected survival well over a year."
+          },
+          {
+            "criterion": "crit-5",
+            "citation": "note-006",
+            "quote": "No other life-limiting illness, independent, still working."
+          }
+        ],
+        "sentences": [
+          {
+            "text": "The repeat echocardiogram after 3 months of optimized medical therapy showed a left ventricular ejection fraction of 28 percent.",
+            "citation": "note-023",
+            "quote": "Repeat transthoracic echocardiogram after 3 months of optimized medical therapy. Left ventricular ejection fraction 28 percent by biplane Simpson’s, unchanged."
+          },
+          {
+            "text": "She was documented as Class II to III, with shortness of breath carrying groceries up one flight while fine on the flat.",
+            "citation": "note-021",
+            "quote": "Short of breath carrying groceries up one flight, fine on the flat, no orthopnea now. Class II to III."
+          },
+          {
+            "text": "She had completed 92 days on full guideline-directed therapy at target doses and was tolerating it.",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63."
+          },
+          {
+            "text": "Her regimen included carvedilol, sacubitril-valsartan, spironolactone, and empagliflozin at the doses listed in the record.",
+            "citation": "note-009",
+            "quote": "Carvedilol 25 twice daily, sacubitril-valsartan 97/103 twice daily, spironolactone 25 daily, empagliflozin 10 daily."
+          },
+          {
+            "text": "Her anterior ST-elevation infarction was 10 months ago, which places it more than 40 days before implantation.",
+            "citation": "note-006",
+            "quote": "Anterior ST-elevation infarction 10 months ago, drug-eluting stent to the proximal left anterior descending at that time."
+          },
+          {
+            "text": "There has been no revascularization since the infarction, so the timing after any revascularization is satisfied.",
+            "citation": "note-006",
+            "quote": "No revascularization since; no residual ischemia on the follow-up stress study."
+          },
+          {
+            "text": "The record states expected survival well over a year.",
+            "citation": "note-006",
+            "quote": "Expected survival well over a year."
+          },
+          {
+            "text": "She was independent and still working, with no other life-limiting illness.",
+            "citation": "note-006",
+            "quote": "No other life-limiting illness, independent, still working."
+          }
+        ]
+      },
+      "gate": {
+        "litmus": "build/src/litmus.ts v1.7 (2026-11-02): exact-quote referential gate from the LITMUS papers; compound number words read as one number; a sentence whose unsourced tokens all live in another chart entry is returned as needs-citation naming that entry, still blocked; a side is a hard token wherever it names a side, written left, right, L, R, Lt, or Rt, and a side a source carries only inside an idiom is not an admissible source; the words one and zero are counts; a date written with a month name is a date; the day and month of a date are not admissible as bare numbers; a thousands-separated figure is one number and digits outside ASCII are digits; the letter of an alphanumeric code and the code system named before a code are part of the code; a quote of stopwords alone and an empty sentence are refuted; the article a or an before a unit is a count of one, an ordinal word is the number it names, a Roman numeral after a grading word is the number it names with its substage, and a number keeps the side the sources pair it with",
+        "verdict": "pass",
+        "reasons": [],
+        "errored": false,
+        "sentences": [
+          {
+            "index": 0,
+            "text": "The repeat echocardiogram after 3 months of optimized medical therapy showed a left ventricular ejection fraction of 28 percent.",
+            "citation": "note-023",
+            "quote": "Repeat transthoracic echocardiogram after 3 months of optimized medical therapy. Left ventricular ejection fraction 28 percent by biplane Simpson’s, unchanged.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "text": "She was documented as Class II to III, with shortness of breath carrying groceries up one flight while fine on the flat.",
+            "citation": "note-021",
+            "quote": "Short of breath carrying groceries up one flight, fine on the flat, no orthopnea now. Class II to III.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "text": "She had completed 92 days on full guideline-directed therapy at target doses and was tolerating it.",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "text": "Her regimen included carvedilol, sacubitril-valsartan, spironolactone, and empagliflozin at the doses listed in the record.",
+            "citation": "note-009",
+            "quote": "Carvedilol 25 twice daily, sacubitril-valsartan 97/103 twice daily, spironolactone 25 daily, empagliflozin 10 daily.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "text": "Her anterior ST-elevation infarction was 10 months ago, which places it more than 40 days before implantation.",
+            "citation": "note-006",
+            "quote": "Anterior ST-elevation infarction 10 months ago, drug-eluting stent to the proximal left anterior descending at that time.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "text": "There has been no revascularization since the infarction, so the timing after any revascularization is satisfied.",
+            "citation": "note-006",
+            "quote": "No revascularization since; no residual ischemia on the follow-up stress study.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "text": "The record states expected survival well over a year.",
+            "citation": "note-006",
+            "quote": "Expected survival well over a year.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "text": "She was independent and still working, with no other life-limiting illness.",
+            "citation": "note-006",
+            "quote": "No other life-limiting illness, independent, still working.",
+            "reason": "verified: quote found in the cited entry; every hard token sourced from the entry, the criteria, the denial, or the case facts",
+            "status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "index": 0,
+            "criterion": "crit-1",
+            "citation": "note-023",
+            "quote": "Repeat transthoracic echocardiogram after 3 months of optimized medical therapy. Left ventricular ejection fraction 28 percent by biplane Simpson’s, unchanged.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 1,
+            "criterion": "crit-1",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 2,
+            "criterion": "crit-2",
+            "citation": "note-021",
+            "quote": "Short of breath carrying groceries up one flight, fine on the flat, no orthopnea now. Class II to III.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 3,
+            "criterion": "crit-3",
+            "citation": "note-009",
+            "quote": "Carvedilol 25 twice daily, sacubitril-valsartan 97/103 twice daily, spironolactone 25 daily, empagliflozin 10 daily.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 4,
+            "criterion": "crit-3",
+            "citation": "note-021",
+            "quote": "92 days on full guideline-directed therapy at target doses, tolerating, potassium 4.4, blood pressure 102 over 63.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 5,
+            "criterion": "crit-4",
+            "citation": "note-006",
+            "quote": "Anterior ST-elevation infarction 10 months ago, drug-eluting stent to the proximal left anterior descending at that time.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 6,
+            "criterion": "crit-4",
+            "citation": "note-006",
+            "quote": "No revascularization since; no residual ischemia on the follow-up stress study.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 7,
+            "criterion": "crit-5",
+            "citation": "note-006",
+            "quote": "Expected survival well over a year.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          },
+          {
+            "index": 8,
+            "criterion": "crit-5",
+            "citation": "note-006",
+            "quote": "No other life-limiting illness, independent, still working.",
+            "reason": "verified: quote found in the cited entry",
+            "status": "verified"
+          }
+        ],
+        "criteria": {
+          "crit-1": "verified",
+          "crit-2": "verified",
+          "crit-3": "verified",
+          "crit-4": "verified",
+          "crit-5": "verified"
+        },
+        "counts": {
+          "sentences": 8,
+          "verified": 8,
+          "unresolved": 0,
+          "refuted": 0,
+          "needsCitation": 0,
+          "error": 0,
+          "evidence": 9,
+          "evidenceVerified": 9
+        },
+        "inputHash": "b93cabf2acfcab1c3b50abe6bd1865e01e66ce32321d9879946d2d4e3e184513"
+      }
+    }
+  ]
+}

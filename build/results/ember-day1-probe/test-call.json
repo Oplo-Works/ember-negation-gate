@@ -1,0 +1,15 @@
+{
+  "model": "muse-ember-1.0",
+  "stopReason": "end_turn",
+  "latencyMs": 1393,
+  "usage": {
+    "input": 24,
+    "output": 146,
+    "thinking": 126
+  },
+  "contentBlockTypes": [
+    "redacted_thinking",
+    "text"
+  ],
+  "text": "I am Muse Ember, and I received your message."
+}

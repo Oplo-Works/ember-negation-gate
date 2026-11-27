@@ -1,5 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { buildRequest, gateSources, classify, expectedFor, INSTRUCTIONS_PAYER, mapWithConcurrency, resolveOutDir, resultFileName, runCase, summarize, type CaseResult } from '../src/harness.js';
 import type { Provider, ProposeRequest, ProposeResult } from '../src/provider.js';
 import type { Appeal } from '../src/schema.js';
@@ -320,7 +321,7 @@ describe('the payer side: the same gate pointed at the insurer', () => {
     const name = resultFileName({ label: 'meta', model: 'muse-spark-1.3', effort: 'low', agentic: false, chart: false, startedAt: '2026-10-30T07:00:00.000Z', side: 'payer' });
     assert.equal(name, 'meta-muse-spark-1.3-low-payer-2026-10-30T07-00-00-000Z.json');
     assert.equal(resultFileName({ label: 'meta', model: 'muse-spark-1.3', effort: 'low', agentic: false, chart: false, startedAt: '2026-10-30T07:00:00.000Z' }), 'meta-muse-spark-1.3-low-2026-10-30T07-00-00-000Z.json');
-    assert.equal(resolveOutDir('/repo/build/src', undefined, 'payer'), '/repo/build/src/../results/payer'.replace('/src/../', '/'));
-    assert.equal(resolveOutDir('/repo/build/src', undefined), '/repo/build/results');
+    assert.equal(resolveOutDir('/repo/build/src', undefined, 'payer'), join('/repo/build/src', '..', 'results', 'payer'));
+    assert.equal(resolveOutDir('/repo/build/src', undefined), join('/repo/build/src', '..', 'results'));
   });
 });

@@ -16,7 +16,8 @@ describe('harness output location', () => {
   });
 
   test('an absolute --out-dir is kept as given', () => {
-    assert.equal(resolveOutDir('/repo/build/src', '/tmp/elsewhere'), '/tmp/elsewhere');
+    const abs = resolve('/tmp/elsewhere');
+    assert.equal(resolveOutDir('/repo/build/src', abs), abs);
   });
 
   test('the result file name carries label, model, effort, mode flags, and the start stamp', () => {

@@ -31,7 +31,7 @@ const request: ProposeRequest = {
 
 const providers: Provider[] = [];
 const metaKey = env('MODEL_API_KEY');
-if (metaKey) providers.push(messagesProvider({ label: 'meta', baseURL: 'https://api.meta.ai', authToken: metaKey, model: 'muse-spark-1.3' }));
+if (metaKey) providers.push(messagesProvider({ label: 'meta', baseURL: 'https://api.meta.ai', authToken: metaKey, model: 'muse-ember-1.0' }));
 const basetenKey = env('BASETEN_API_KEY');
 if (basetenKey) {
   for (const model of ['meta-models/muse-spark-open-1026', 'meta-models/muse-spark-open']) {
